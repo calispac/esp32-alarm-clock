@@ -34,9 +34,15 @@ jobs:
             docker run --rm --user root -v "$PWD:/project" -w /project kicad/kicad:9.0 sh -ec '
               kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts -o "$2/" "$1"
               kicad-cli pcb export drill --excellon-separate-th -o "$2/" "$1"
-            ' sh "$pcb" "gerbers/$board" < /dev/null
+              # Both sides at real size. The back is mirrored, to look like the board seen from behind.
+              kicad-cli pcb export pdf --mode-single --black-and-white -l F.Mask,F.SilkS,Edge.Cuts -o "paper/$3-1.pdf" "$1"
+              kicad-cli pcb export pdf --mode-single --black-and-white --mirror -l B.Mask,B.SilkS,Edge.Cuts -o "paper/$3-2.pdf" "$1"
+            ' sh "$pcb" "gerbers/$board" "$board" < /dev/null
             zip -j "dist/pcb-$board.zip" "gerbers/$board"/*
           done
+          pip install pypdf==6.*
+          python -c 'import sys, pypdf; pdf = pypdf.PdfWriter(); [pdf.append(f) for f in sys.argv[2:]]; pdf.write(sys.argv[1])' \
+            dist/boards-print-1-to-1.pdf paper/*.pdf
 
       - name: Install FreeCAD
         run: |
@@ -95,5 +101,7 @@ jobs:
               gh release edit "$GITHUB_REF_NAME" --notes-file all-notes.md
             fi
           else
-            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+            # A dash means a pre-release, such as v1.0-alpha.1.
+            if [[ $GITHUB_REF_NAME == *-* ]]; then prerelease=true; else prerelease=false; fi
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease=$prerelease --title "$GITHUB_REF_NAME" --notes-file notes.md
           fi
