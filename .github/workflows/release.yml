@@ -1,0 +1,99 @@
+name: Release
+
+# Every new tag builds the files to make the clock and publishes them as a GitHub release.
+on:
+  push:
+    tags: ["**"]
+  # Build without publishing when the release itself changes.
+  pull_request:
+    paths: [".github/workflows/release.yml", ".github/release-notes.md"]
+
+permissions:
+  contents: read
+
+env:
+  ESPHOME_VERSION: 2026.12.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: mkdir dist
+
+      - name: Check the boards
+        run: kicad/check.sh
+      - name: Export the boards
+        run: |
+          find kicad -name '*.kicad_pcb' | while read -r pcb; do
+            board=$(basename "$pcb" .kicad_pcb)
+            # The output folder belongs to root, like the user in the container.
+            docker run --rm --user root -v "$PWD:/project" -w /project kicad/kicad:9.0 sh -ec '
+              kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts -o "$2/" "$1"
+              kicad-cli pcb export drill --excellon-separate-th -o "$2/" "$1"
+            ' sh "$pcb" "gerbers/$board" < /dev/null
+            zip -j "dist/pcb-$board.zip" "gerbers/$board"/*
+          done
+
+      - name: Install FreeCAD
+        run: |
+          curl -fsSL https://github.com/mamba-org/micromamba-releases/releases/download/2.3.0-1/micromamba-linux-64 -o "$RUNNER_TEMP/micromamba"
+          chmod +x "$RUNNER_TEMP/micromamba"
+          "$RUNNER_TEMP/micromamba" create -y -q -r "$RUNNER_TEMP/mamba" -n freecad -c conda-forge freecad=1.0
+      - name: Export the enclosure
+        run: |
+          rm 3d/*.3mf
+          EXPORT=1 "$RUNNER_TEMP/micromamba" run -r "$RUNNER_TEMP/mamba" -n freecad freecadcmd 3d/check.py
+          cp 3d/*.3mf dist/
+
+      - name: Pack the ESPHome files
+        working-directory: esphome
+        run: git ls-files -z . ':!test_*' ':!.gitignore' | xargs -0 zip ../dist/esphome.zip
+      - name: Compile the firmware from the packed files
+        run: |
+          pip install "esphome==$ESPHOME_VERSION"
+          unzip dist/esphome.zip -d "$RUNNER_TEMP/esphome"
+          cd "$RUNNER_TEMP/esphome"
+          sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" secrets.example.yaml > secrets.yaml
+          esphome compile alarm-clock.yaml
+
+      - name: Write the release notes
+        run: |
+          notes=$(cat .github/release-notes.md)
+          notes=${notes//@TAG@/"$GITHUB_REF_NAME"}
+          echo "${notes//@ESPHOME_VERSION@/"$ESPHOME_VERSION"}" > notes.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            dist
+            notes.md
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+      - name: Publish the release
+        run: |
+          # A tag made on the "New release" page of GitHub already has a release: add to it.
+          if body=$(gh release view "$GITHUB_REF_NAME" --json body -q .body); then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            if ! grep -qF "$(head -1 notes.md)" <<< "$body"; then
+              printf '%s\n\n%s\n' "$body" "$(cat notes.md)" > all-notes.md
+              gh release edit "$GITHUB_REF_NAME" --notes-file all-notes.md
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+          fi

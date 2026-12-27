@@ -18,6 +18,9 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
 | [`kicad/alarm-clock-buttons/`](kicad/alarm-clock-buttons) | Buttons board, see the [schematic as an image](docs/schematic-buttons.png) |
 
+To build one, download the files of the latest [release](https://github.com/calispac/esp32-alarm-clock/releases): boards
+to order, enclosure to print and firmware, with the instructions.
+
 ## Bill of materials
 
 Every part is through-hole, so you can solder the boards by hand.
@@ -182,6 +185,19 @@ checks when the files change:
 - `kicad/check.sh`: the schematics, the boards, and that both match. Needs Docker and jq.
 - `freecadcmd 3d/check.py`: the enclosure rebuilds without error and matches the 3MF files. Needs FreeCAD 1.0. After a
   change to the model, run it with `EXPORT=1` to write the 3MF and STEP files again.
+
+## Make a release
+
+Push a new tag, with any name:
+
+```sh
+git tag v1.0
+git push origin v1.0
+```
+
+After about 10 minutes, GitHub Actions publishes a release with the files built from that tag: the Gerber and drill files of
+each board, the 3MF files and the ESPHome files. If a check fails, nothing is published. The instructions of the release are in
+[`.github/release-notes.md`](.github/release-notes.md).
 
 ## Pinout
 
