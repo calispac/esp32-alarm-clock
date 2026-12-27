@@ -348,7 +348,7 @@ def build(step):
         y = yb + ROWS["j"]
         d.parts += [line(7.2, y + 7, 6.2, y + 10, "#555", 3), line(8.8, y + 7, 9.8, y + 10, "#555", 3),
                     circle(8, y + 12, 2.6, "#4a4d54"), circle(8, y + 12, 1.9, "#2b2d32"), circle(8, y + 12, 0.8, "#6d7078"),
-                    text(8, y + 15.1, "Speaker, 4 to 8 ohm", 13, bold=True),
+                    text(8, y + 15.1, "Speaker, 4 ohm, 3 W", 13, bold=True),
                     rect(4.2, y - 0.6, 7.6, 8.1, "#2b4f9e", 0.3, 'stroke="#1b3268" stroke-width="2"'),
                     rect(6.4, y + 5.6, 3.2, 1.8, "#3fa35b", 0.1), circle(7.2, y + 6.5, 0.4, "#c9ccd1"), circle(8.8, y + 6.5, 0.4, "#c9ccd1"),
                     text(8, y + 3.7, "J2 MAX98357A", 13, "#fff", bold=True), text(8, y + 4.7, "amplifier", 12, "#fff")]

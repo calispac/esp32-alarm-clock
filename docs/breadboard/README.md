@@ -8,8 +8,7 @@ so each step adds to the previous one. The [list of every wire](wires.md) gives 
 
 ## Before you start
 
-- **Firmware:** this wiring is for the [ESPHome prototype](../../README.md#try-the-esphome-prototype). The C++ firmware
-  still expects an analog keypad and does not set the contrast.
+- **Firmware:** [flash the clock with ESPHome](../../README.md#build-and-flash-the-firmware) first, over USB.
 - **Power:** use USB **or** the 5 V supply of step 5, never both. Unplug the 5 V supply before you plug in the USB
   cable: some ESP32 boards would send its current to the computer.
 - **ESP32:** it covers almost every hole of a breadboard, so it sits next to the boards. Use female jumper wires
