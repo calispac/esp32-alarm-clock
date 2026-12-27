@@ -302,7 +302,7 @@ def build(step):
         for col, sw, label, pin, ref, color, lane, side in (
                 (5, 7, "Brightness", "D13", "J5", "#8c564b", 4, None), (13, 5, "Previous", "D14", "J5", "#e377c2", 5, None),
                 (21, 4, "Volume down", "D33", "J5", "#17a2b8", 6, None), (29, 3, "Volume up", "D32", "J5", "#9467bd", 7, None),
-                (37, 2, "Set", "D35", "J5", "#2ca02c", 5, None), (45, 1, "On/Off", "D34", "J5", "#1f77b4", 3, None),
+                (37, 2, "Set", "D35", "J5", "#2ca02c", 5, None), (45, 1, "Play/Stop", "D34", "J5", "#1f77b4", 3, None),
                 (53, 6, "Next", "D23", "J6", "#bcbd22", None, 41.5)):
             r = c = sw
             d.place(f"SW{sw}", "A", p1=f"f{col}", p2=f"f{col+2}")
@@ -327,7 +327,7 @@ def build(step):
                 d.wire(esp(pin, ref), ("A", f"j{col}"), color,
                        [(38, down(0)), (side, down(0)), (side, up(2)), (col, up(2))], label)
 
-        # Snooze, between Set and On/Off
+        # Snooze, between Set and Play/Stop
         d.place("SW8", "A", p1="f44", p2="f42")
         d.links += [(d.take(("A", f"e{c}")), ("A", f"f{c}")) for c in (42, 44)]
         d.place("R10b", "A", p2="a44", p1="a40")

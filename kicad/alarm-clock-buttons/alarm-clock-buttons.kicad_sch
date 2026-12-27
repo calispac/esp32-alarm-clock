@@ -3263,7 +3263,7 @@
 				)
 			)
 		)
-		(property "Value" "On/Off"
+		(property "Value" "Play/Stop"
 			(at 35.56 121.92 0)
 			(effects
 				(font

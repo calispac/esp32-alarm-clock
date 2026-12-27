@@ -28,7 +28,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
 | 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
-| 1 | Small 4 to 8 ohm speaker | not on the schematics |
+| 1 | Speaker, 4 ohm, 3 W, 50 mm in diameter, 26 mm high (JS50-1776-1) | not on the schematics |
 | 10 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW10 |
 | 10 | 1 kohm resistor | R2 and R12 (main), R3 to R10 (buttons) |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 (main) |
@@ -44,9 +44,10 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
 | 2 | 1x10 female header, 2.54 mm, and 10 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
 | 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
-| 12 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate) | H1 to H4 |
+| 16 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate, 4 for the speaker) | H1 to H4 |
 | 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
-| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps and the snooze bar | `3d/*.3mf` |
+| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar and the speaker ring | `3d/*.3mf` |
+| 4 | Adhesive rubber pad, 10 mm in diameter, **3 mm thick or more** | not on the schematics |
 
 ## Assembly
 
@@ -57,13 +58,18 @@ The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the pla
 1. Solder both [boards](docs/boards.png). The LCD goes on the front of the main board, all the other parts on the back.
 2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
 3. Plug the LCD into its socket and screw it to the spacers.
-4. Glue the speaker behind the grille.
+4. Solder two wires to the speaker and put the ring over its magnet, with the slot over the terminals. Bring both in
+   through the middle of the enclosure, then slide them sideways under the screw post, into the round collar behind the
+   grille. Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
 5. Put the caps and the snooze bar in their holes from the inside, in the order of the labels on the buttons board.
+   Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next. The front row is Set, the
+   snooze bar, Brightness.
    Screw the buttons board under them, with the hex key through the open back.
 6. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
 7. Screw in the main board, then plug in the ESP32 (USB towards the speaker), the amplifier and the DHT22.
 8. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
    pulled out. Close the back plate.
+9. Stick the 4 pads in the round recesses under the clock. The recesses are 2 mm deep.
 
 ![The caps and the snooze bar](docs/caps.png)
 
@@ -103,7 +109,7 @@ Each button has its own pin and connects it to GND:
 
 | Button | GPIO | Action |
 |---|---|---|
-| On/Off | 34 | Start or stop the radio |
+| Play/Stop | 34 | Start or stop the radio |
 | Set | 35 | Set the alarms, see [Alarms](#alarms) |
 | Volume up | 32 | Louder |
 | Volume down | 33 | Quieter |
@@ -127,7 +133,7 @@ On       MTWTF--       M T[W]T F - -
 
 | Button | Time page | Days page | While an alarm rings |
 |---|---|---|---|
-| On/Off | Switch the alarm on or off | Add or remove the selected day | Stop (also during a snooze) |
+| Play/Stop | Switch the alarm on or off | Add or remove the selected day | Stop (also during a snooze) |
 | Set | Next page | Next page | Snooze for 9 minutes |
 | Volume up, down | Hour + or - (hold to go faster) | | Snooze |
 | Previous, Next | Minute - or + (hold to go faster) | Select a day | Snooze |
@@ -196,8 +202,11 @@ checks when the files change:
 - The two pin rows of your ESP32 board: they are 25.4 mm apart here.
 - The LCD: its front must be 21.5 mm in front of the main board (11 mm spacers).
 - The push buttons: the pins must be 6.5 x 4.5 mm apart, and the stem 3.5 mm in diameter.
-- The speaker: there is room for 50 mm in diameter and 30 mm in depth.
+- The speaker: the ring fits a rim of 2 to 4 mm and passes over a magnet of up to 46 mm in diameter.
 
 ## License
 
 GPL v3, see [LICENSE](LICENSE).
+
+The gear on the back plate is the [open source hardware logo](https://oshwa.org/resources/open-source-hardware-logo/)
+by Macklin Chaffee, CC BY-SA.

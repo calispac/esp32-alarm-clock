@@ -44,7 +44,7 @@
 | Set | ESP32 D35 | A j37 |
 | R3 | A j41 | A rail + (column 41) |
 | SW1 | A j47 | A rail − (column 47) |
-| On/Off | ESP32 D34 | A j45 |
+| Play/Stop | ESP32 D34 | A j45 |
 | R8 | A j49 | A rail + (column 49) |
 | SW6 | A j55 | A rail − (column 55) |
 | Next | ESP32 D23 | A j53 |

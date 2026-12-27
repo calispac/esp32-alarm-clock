@@ -13,9 +13,10 @@ import MeshPart
 import Part
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAPS = ["OnOff", "Set", "VolumeUp", "VolumeDown", "Previous", "Next", "Brightness"]
+CAPS = ["VolumeDown", "VolumeUp", "Previous", "PlayStop", "Next", "Set", "Brightness"]
 # Name of the file: bodies in FreeCAD
-PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS] + ["SnoozeBar"]}
+PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS] + ["SnoozeBar"],
+         "SpeakerRing": ["SpeakerRing"]}
 
 
 def check():
@@ -33,8 +34,9 @@ def check():
             problems.append(f"{label}: each part must be one valid solid")
             continue
         shape = Part.makeCompound(shapes)
-        if label == "Caps":  # printed with the logo down, no support needed
-            shape.rotate(FreeCAD.Vector(), FreeCAD.Vector(1, 0, 0), 180)
+        # Turn the parts the way they are printed, without support: logos down, flat side of the ring down.
+        angle = {"Caps": 180, "SpeakerRing": -90}.get(label, 0)
+        shape.rotate(FreeCAD.Vector(), FreeCAD.Vector(1, 0, 0), angle)
         path = os.path.join(HERE, f"alarm-clock-{label}.3mf")
         if os.environ.get("EXPORT"):
             MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.05, AngularDeflection=0.2).write(path)

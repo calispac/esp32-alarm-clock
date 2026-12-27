@@ -190,7 +190,7 @@ script:
 # they need a resistor to 3.3 V (never 5 V).
 binary_sensor:
   - platform: gpio
-    id: button_on_off
+    id: button_play_stop
     pin: {number: GPIO34, mode: INPUT, inverted: true}
     filters: &debounce
       - delayed_on: 20ms

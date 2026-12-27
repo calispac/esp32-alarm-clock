@@ -171,7 +171,7 @@ script:
           alarm->make_call().set_time(time / 60, time % 60, 0).perform();
       - script.execute: close_alarm_page
 
-  # On/Off: the alarm on a time page, the selected day on a days page.
+  # Play/Stop: the alarm on a time page, the selected day on a days page.
   - id: toggle_alarm
     then:
       - lambda: |-
