@@ -21,7 +21,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Conn_01x09_Socket"
+			(property "Value" "Conn_01x10_Socket"
 				(at 1.27 -2.5399 0)
 				(effects
 					(font
@@ -31,7 +31,7 @@
 					(hide yes)
 				)
 			)
-			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical"
+			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical"
 				(at 0 0 0)
 				(effects
 					(font
@@ -49,7 +49,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x09, script generated"
+			(property "Description" "Generic connector, single row, 01x10, script generated"
 				(at 0 0 0)
 				(effects
 					(font
@@ -193,6 +193,18 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy -1.27 -5.08) (xy -0.508 -5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(arc
 					(start 0 17.272)
 					(mid -0.5058 17.78)
@@ -293,6 +305,18 @@
 					(start 0 -3.048)
 					(mid -0.5058 -2.54)
 					(end 0 -2.032)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -5.588)
+					(mid -0.5058 -5.08)
+					(end 0 -4.572)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -448,7 +472,7 @@
 				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "GND"
+					(name "KEY_8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -456,6 +480,24 @@
 						)
 					)
 					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3802,7 +3844,7 @@
 	)
 	(symbol
 		(lib_name "Buttons_Cable")
-		(lib_id "Connector:Conn_01x09_Socket")
+		(lib_id "Connector:Conn_01x10_Socket")
 		(at 222.25 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3830,7 +3872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
 			(at 222.25 121.92 0)
 			(effects
 				(font
@@ -3883,6 +3925,9 @@
 		)
 		(pin "9"
 			(uuid "3d9c5c66-dad9-4937-a380-2fe824001d32")
+		)
+		(pin "10"
+			(uuid "e97008c2-2f2a-47bd-a8a9-f52dac5a371f")
 		)
 		(instances
 			(project "alarm-clock-buttons"
@@ -4074,28 +4119,6 @@
 			(type default)
 		)
 		(uuid "50537107-19a1-43ec-839f-628946cfdf60")
-	)
-	(global_label "GND"
-		(shape input)
-		(at 207.01 124.46 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "21c019c2-ebb7-4bde-8f46-0dad2f8a6aaf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 200.154 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -4637,6 +4660,670 @@
 		(uuid "72688a30-3fa3-44c6-9ec8-6f3ba75f171f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 99.5657 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(label "KEY_8"
+		(at 207.01 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "823788fe-d285-4c43-b755-1e6f6ec7cf80")
+	)
+	(wire
+		(pts
+			(xy 207.01 127.0) (xy 217.17 127.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f71f63e-0fad-4126-b1f3-75f856de25d8")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 207.01 127 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "36aa7451-023b-4bf1-91a4-2f185e0a8dda")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 200.154 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(rectangle
+		(start 12.7 27.94)
+		(end 125.73 86.36)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid 6bdc7907-5c66-461c-a8e2-fa2adcef8aa9)
+	)
+	(text "Snooze bar: any of the three buttons"
+		(exclude_from_sim no)
+		(at 36.83 31.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c4a21355-53ee-4c17-abda-4a11cbeeac3d")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 45.72 40.64 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1f03e25e-6c94-43af-be2d-0edfc2693d5b")
+		(property "Reference" "R10"
+			(at 45.72 35.56 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 45.72 38.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+			(at 26.67 125.222 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 45.72 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 45.72 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d3fde8da-69ce-40b3-b16d-623bae84fb9d")
+		)
+		(pin "2"
+			(uuid "d301d12a-daca-4d52-988f-38ebc33525f7")
+		)
+		(instances
+			(project "alarm-clock-buttons"
+				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 35.56 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "186af60e-31be-4844-afbd-540d4aa654a2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 28.704 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 35.56 40.64) (xy 41.91 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8cf8a8d-581a-4feb-a4d5-728713513c37")
+	)
+	(wire
+		(pts
+			(xy 49.53 40.64) (xy 60.96 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "171b2ab0-564b-45bc-8ab6-313043ce8c18")
+	)
+	(label "KEY_8"
+		(at 52.07 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c85a0e69-1681-4573-94a8-ecbf928889d0")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "32084e7b-5c2e-4231-b990-0c2b5bf9c48b")
+		(property "Reference" "SW8"
+			(at 73.66 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Snooze"
+			(at 73.66 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+			(at 35.56 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "136d7dcd-85db-4bc4-82e0-2ba226a356c4")
+		)
+		(pin "2"
+			(uuid "781001b1-3448-4413-b626-0cfa0a5d0fea")
+		)
+		(instances
+			(project "alarm-clock-buttons"
+				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
+					(reference "SW8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 60.96 40.64) (xy 68.58 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd000d9a-391e-49ec-8352-33754df4cf1c")
+	)
+	(wire
+		(pts
+			(xy 78.74 40.64) (xy 88.9 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cbd987f-996d-4985-9287-30363bd98819")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4bfc37df-ccb0-4383-8ca0-be9012aebff6")
+		(property "Reference" "SW9"
+			(at 73.66 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Snooze"
+			(at 73.66 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+			(at 35.56 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f79c080b-d6ba-4caa-a26c-420069f6b891")
+		)
+		(pin "2"
+			(uuid "7aae5790-986f-4699-a3e4-887850125fa9")
+		)
+		(instances
+			(project "alarm-clock-buttons"
+				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
+					(reference "SW9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 60.96 50.8) (xy 68.58 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8af5a440-681a-4853-b6cd-02d715048015")
+	)
+	(wire
+		(pts
+			(xy 78.74 50.8) (xy 88.9 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4baaa9c-6ae8-4cd1-be05-33e09d5938f2")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 73.66 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "26406bfa-eba3-4642-8268-80882c83ceab")
+		(property "Reference" "SW10"
+			(at 73.66 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Snooze"
+			(at 73.66 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+			(at 35.56 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
+			(at 35.56 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "affb599d-fd80-454d-b4ac-6ef181d52584")
+		)
+		(pin "2"
+			(uuid "91994dee-e34c-4ef8-b222-f6fdd1dced5a")
+		)
+		(instances
+			(project "alarm-clock-buttons"
+				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
+					(reference "SW10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 60.96 60.96) (xy 68.58 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b18e6bd-fd7f-489b-83b1-c7ea2363911c")
+	)
+	(wire
+		(pts
+			(xy 78.74 60.96) (xy 88.9 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "168efc4d-6507-49c4-9946-fe90e751a7ce")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 73.66 72.39 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5e4918ff-3e50-4e7c-a7f3-2d5754653484")
+		(property "Reference" "C8"
+			(at 73.66 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 73.66 68.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
+			(at 31.75 116.5352 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 73.66 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 73.66 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ea679ab1-c24d-42f2-968e-f2c2c9c743a6")
+		)
+		(pin "2"
+			(uuid "172cbda0-fef5-4a2f-aff2-c40d8bfef36f")
+		)
+		(instances
+			(project "alarm-clock-buttons"
+				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 60.96 72.39) (xy 69.85 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40c82956-c646-4797-95f6-a135105b6127")
+	)
+	(wire
+		(pts
+			(xy 77.47 72.39) (xy 88.9 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8317cb8-efd0-4b92-876f-46261879b2ac")
+	)
+	(wire
+		(pts
+			(xy 60.96 40.64) (xy 60.96 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b5098aa-fe71-4f03-9cfb-d7739b1921dd")
+	)
+	(wire
+		(pts
+			(xy 60.96 50.8) (xy 60.96 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fc8ce6e-ba4d-4df4-93b9-220db925bf73")
+	)
+	(wire
+		(pts
+			(xy 60.96 60.96) (xy 60.96 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af32ebff-d82f-462a-a1ae-da9880182ef1")
+	)
+	(junction
+		(at 60.96 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "47342bbf-868b-4dbe-acc8-6c28561114dd")
+	)
+	(junction
+		(at 60.96 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "41399f43-06a7-4847-b226-26f507ac70c0")
+	)
+	(wire
+		(pts
+			(xy 88.9 40.64) (xy 88.9 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "937cb33b-345d-4819-8dce-9a61df0cd915")
+	)
+	(wire
+		(pts
+			(xy 88.9 50.8) (xy 88.9 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ebd1f66-79a7-4936-b1bf-c089f5fea28b")
+	)
+	(wire
+		(pts
+			(xy 88.9 60.96) (xy 88.9 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45100aea-615b-4854-9f46-c24e772c8c75")
+	)
+	(junction
+		(at 88.9 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fb96e191-d66d-4511-bf16-1b7153f038b0")
+	)
+	(junction
+		(at 88.9 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ca7c0088-53e6-4859-b217-e2a9a5f8f459")
+	)
+	(junction
+		(at 60.96 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3dce320c-ec1e-4b73-bf55-03a7fdcad908")
+	)
+	(junction
+		(at 88.9 72.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e9688717-267f-4713-9e83-f6c6cdaad467")
+	)
+	(wire
+		(pts
+			(xy 88.9 72.39) (xy 96.52 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d699f936-cb33-477c-b16f-eaa5e58712f0")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 96.52 72.39 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "706518e8-6c17-4d93-a32c-929661ca3548")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 103.376 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)

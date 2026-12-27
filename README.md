@@ -12,6 +12,8 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | Folder | Content |
 |---|---|
 | [`esphome/`](esphome) | Firmware (ESPHome), for Home Assistant |
+| [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
+| [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
 | [`kicad/alarm-clock-buttons/`](kicad/alarm-clock-buttons) | Buttons board, see the [schematic as an image](docs/schematic-buttons.png) |
@@ -27,24 +29,24 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Small 4 to 8 ohm speaker | not on the schematics |
-| 7 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW7 |
-| 9 | 1 kohm resistor | R2 to R9, R12 |
-| 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 |
+| 10 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW10 |
+| 10 | 1 kohm resistor | R2 and R12 (main), R3 to R10 (buttons) |
+| 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 (main) |
 | 2 | 220 ohm resistor | R11, R13 |
 | 1 | 2N3904 NPN transistor (dims the LCD backlight) | Q1 |
-| 7 | 0.1 uF ceramic capacitor | C1 to C7 |
-| 1 | 10 uF electrolytic capacitor, 5 mm in diameter (LCD contrast) | C8 |
+| 8 | 0.1 uF ceramic capacitor | C1 to C8 (buttons) |
+| 1 | 10 uF electrolytic capacitor, 5 mm in diameter (LCD contrast) | C8 (main) |
 | 1 | 470 uF electrolytic capacitor, 10 V or more, 8 mm in diameter | C9 |
 | 1 | 1N5819 Schottky diode | D1 |
 | 2 | 1x15 female header, 2.54 mm | J5, J6 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
 | 1 | 1x4 female header, 2.54 mm | U5 |
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
-| 2 | 1x9 female header, 2.54 mm, and 9 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
+| 2 | 1x10 female header, 2.54 mm, and 10 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
 | 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
 | 12 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate) | H1 to H4 |
 | 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
-| 1 | 3D-printed enclosure: body, closing (back plate) and 7 button caps | `3d/*.3mf` |
+| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps and the snooze bar | `3d/*.3mf` |
 
 ## Assembly
 
@@ -56,18 +58,20 @@ The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the pla
 2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
 3. Plug the LCD into its socket and screw it to the spacers.
 4. Glue the speaker behind the grille.
-5. Put the caps in their holes from the inside, in the order of the labels on the buttons board. Screw the buttons board
-   under them, with the hex key through the open back.
+5. Put the caps and the snooze bar in their holes from the inside, in the order of the labels on the buttons board.
+   Screw the buttons board under them, with the hex key through the open back.
 6. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
 7. Screw in the main board, then plug in the ESP32 (USB towards the speaker), the amplifier and the DHT22.
 8. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
    pulled out. Close the back plate.
 
-![The caps](docs/caps.png)
+![The caps and the snooze bar](docs/caps.png)
 
 The caps sit on the stems of the buttons. A collar keeps them in the enclosure and stops them from turning. **Print one cap
 first**: its hole is made for a stem of 3.5 mm. To change the diameter of the stem or the height of the buttons (12 and 13 mm
 also fit), use the `Boards` spreadsheet of the FreeCAD model: the caps and the screw posts follow.
+
+The snooze bar rests on three push buttons in parallel: pressing it anywhere closes at least one.
 
 **Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate and
 **unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
@@ -106,6 +110,7 @@ Each button has its own pin and connects it to GND:
 | Previous | 14 | Previous station |
 | Next | 23 | Next station |
 | Brightness | 13 | Dim the screen |
+| Snooze bar (three buttons in parallel) | 36 | Snooze while an alarm rings |
 
 ### Alarms
 
@@ -127,6 +132,7 @@ On       MTWTF--       M T[W]T F - -
 | Volume up, down | Hour + or - (hold to go faster) | | Snooze |
 | Previous, Next | Minute - or + (hold to go faster) | Select a day | Snooze |
 | Brightness | Dim the screen | Dim the screen | Snooze |
+| Snooze bar | | | Snooze |
 
 - The alarm plays the selected station at the `Alarm volume` set in Home Assistant. If the radio is silent for 15
   seconds, for example without Wi-Fi, the clock beeps instead. It stops by itself after one hour.
@@ -144,7 +150,7 @@ is very small, so the sound is limited to 24 kHz and may still skip.
 While it plays, the screen shows the time, the time left in the song, and the title, artist and album as
 scrolling text. The LCD has no accents: `é` becomes `e`, and letters it does not know become `?`.
 
-GPIO 34 and 35 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
+GPIO 34, 35 and 36 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
 pins use the internal pull-up.
 
 ## Tests
