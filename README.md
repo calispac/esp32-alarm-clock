@@ -10,6 +10,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | Folder | Content |
 |---|---|
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
+| [`esphome/`](esphome) | ESPHome prototype for Home Assistant (no alarms yet) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Schematic and PCB (KiCad) |
 
@@ -49,6 +50,40 @@ pio device monitor
 
 `secrets.h` is ignored by git. Never commit it.
 
+## Try the ESPHome prototype
+
+This prototype may replace the C++ firmware. It tests the sound, screen, buttons and
+DHT22 on the ESP-WROOM-32 board. It has no alarms yet. The wiring is the same as the
+[C++ firmware](#firmware-pinout), except the buttons below.
+
+```sh
+pip install esphome
+cd esphome
+cp secrets.example.yaml secrets.yaml   # then enter your own values
+esphome run alarm-clock.yaml           # first time: with the board plugged in by USB
+```
+
+`secrets.yaml` is ignored by git. Never commit it.
+
+The clock gets its time and time zone from Home Assistant. When it is down, the clock asks an internet
+time server, then your router (if the router provides the time). If you live outside Switzerland, also set
+`timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
+
+Each button has its own pin and connects it to GND:
+
+| Button | GPIO | Action |
+|---|---|---|
+| On/Off | 34 | Start or stop the radio |
+| Set | 35 | None yet, reserved for the alarms |
+| Volume up | 32 | Louder |
+| Volume down | 33 | Quieter |
+| Previous | 14 | Previous station |
+| Next | 23 | Next station |
+| Brightness | 13 | Dim the screen |
+
+GPIO 34 and 35 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
+pins use the internal pull-up.
+
 ## Tests
 
 Unit tests run on your computer, without a board. You need a C++ compiler (such as g++).
@@ -58,7 +93,8 @@ cd firmware
 pio test -e native
 ```
 
-GitHub Actions runs these tests and builds the firmware on every pull request.
+GitHub Actions runs these tests and builds the firmware and the ESPHome prototype on every
+pull request.
 
 ## Firmware pinout
 
@@ -78,10 +114,15 @@ Actions runs it when `kicad/` changes. It fails until the PCB problems are fixed
 
 **Do not manufacture the PCB as it is.**
 
-- The buttons (R3 to R9) and the DHT22 data line (R2) are pulled up to 5 V, but ESP32 pins only accept 3.3 V.
+- The PCB does not follow the schematic yet. In the schematic, the buttons are pulled up to 3.3 V and Next
+  (SW6) is on GPIO 23. On the PCB, they are still pulled up to 5 V, which ESP32 pins do not accept, and
+  Next is still on GPIO 12, which can stop the ESP32 from starting.
+- The DHT22 data line (R2) is still pulled up to 5 V.
 - Pin 3 of J5 is connected to 5 V. On common 30-pin ESP32 boards, this pin is GPIO39 (VN).
 - The amplifier connector J2 is not connected on the PCB.
-- The firmware reads one analog keypad, while the PCB has seven separate buttons.
+- The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per
+  button.
+- BCLK and LRC of the amplifier are swapped between the schematic (26, 27) and both firmwares (27, 26).
 - `kicad/alarm-clock-buttons` is an empty project.
 
 ## License
