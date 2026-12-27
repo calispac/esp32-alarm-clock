@@ -193,15 +193,16 @@ checks when the files change:
 
 ## Make a release
 
-Push a new tag, with any name:
+Push a new tag, with any name. A dash in the name, such as `v1.0-alpha.1`, makes a pre-release:
 
 ```sh
+git switch main && git pull
 git tag v1.0
 git push origin v1.0
 ```
 
 After about 10 minutes, GitHub Actions publishes a release with the files built from that tag: the Gerber and drill files of
-each board, the 3MF files and the ESPHome files. If a check fails, nothing is published. The instructions of the release are in
+each board, a PDF of the boards at real size, the 3MF files and the ESPHome files. If a check fails, nothing is published. The instructions of the release are in
 [`.github/release-notes.md`](.github/release-notes.md).
 
 ## Pinout
@@ -217,8 +218,9 @@ each board, the 3MF files and the ESPHome files. If a check fails, nothing is pu
 
 ## Known issues
 
-**The boards and the enclosure have not been built or tested yet.** Before ordering the boards, print them on paper at
-100 % scale and place your parts on them. Check above all:
+**The boards and the enclosure have not been built or tested yet.** Before ordering the boards, print
+`boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your
+parts on the paper. Check above all:
 
 - The two pin rows of your ESP32 board: they are 25.4 mm apart here.
 - The LCD: its front must be 21.5 mm in front of the main board (11 mm spacers).
