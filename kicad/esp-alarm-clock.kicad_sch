@@ -5,33 +5,36 @@
 	(uuid "224889b9-41c5-4847-8e93-3dfea72fa5a5")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Conn_01x16_Socket_1"
+		(symbol "power:PWR_FLAG"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 1.016)
+				(offset 0)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J5"
-				(at 1.27 0.0001 0)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
-				)
-			)
-			(property "Value" "Conn_01x16_Socket"
-				(at 1.27 -2.5399 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
 					(hide yes)
 				)
 			)
-			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical"
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -49,7 +52,316 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x16, script generated"
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_BJT:2N3904"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 5.08 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "2N3904"
+				(at 5.08 -1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+				(at 5.08 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, TO-92"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Device" "NPN"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=E 2=B 3=C"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "NPN Transistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "2N3904_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "2N3904_1_1"
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "ESP32_Left"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J5"
+				(at 1.27 0.0001 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Conn_01x15_Socket"
+				(at 1.27 -2.5399 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+					(hide yes)
+				)
+			)
+			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x15, script generated"
 				(at 0 0 0)
 				(effects
 					(font
@@ -84,7 +396,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x16_Socket_1_1_1"
+			(symbol "ESP32_Left_1_1"
 				(polyline
 					(pts
 						(xy -1.27 17.78) (xy -0.508 17.78)
@@ -256,18 +568,6 @@
 				(polyline
 					(pts
 						(xy -1.27 -17.78) (xy -0.508 -17.78)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -20.32) (xy -0.508 -20.32)
 					)
 					(stroke
 						(width 0.1524)
@@ -457,18 +757,6 @@
 						(type none)
 					)
 				)
-				(arc
-					(start 0 -20.828)
-					(mid -0.5058 -20.32)
-					(end 0 -19.812)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
 					(at -5.08 17.78 0)
 					(length 3.81)
@@ -508,7 +796,7 @@
 				(pin passive line
 					(at -5.08 12.7 0)
 					(length 3.81)
-					(name "VIN"
+					(name "VN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -526,7 +814,7 @@
 				(pin passive line
 					(at -5.08 10.16 0)
 					(length 3.81)
-					(name "Pin_4"
+					(name "D34"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -544,7 +832,7 @@
 				(pin passive line
 					(at -5.08 7.62 0)
 					(length 3.81)
-					(name "Pin_5"
+					(name "D35"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -562,7 +850,7 @@
 				(pin passive line
 					(at -5.08 5.08 0)
 					(length 3.81)
-					(name "Pin_6"
+					(name "D32"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -580,7 +868,7 @@
 				(pin passive line
 					(at -5.08 2.54 0)
 					(length 3.81)
-					(name "Pin_7"
+					(name "D33"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -598,7 +886,7 @@
 				(pin passive line
 					(at -5.08 0 0)
 					(length 3.81)
-					(name "Pin_8"
+					(name "D25"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -616,7 +904,7 @@
 				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "Pin_9"
+					(name "D26"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -634,7 +922,7 @@
 				(pin passive line
 					(at -5.08 -5.08 0)
 					(length 3.81)
-					(name "Pin_10"
+					(name "D27"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -652,7 +940,7 @@
 				(pin passive line
 					(at -5.08 -7.62 0)
 					(length 3.81)
-					(name "Pin_11"
+					(name "D14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -670,7 +958,7 @@
 				(pin passive line
 					(at -5.08 -10.16 0)
 					(length 3.81)
-					(name "Pin_12"
+					(name "D12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -688,7 +976,7 @@
 				(pin passive line
 					(at -5.08 -12.7 0)
 					(length 3.81)
-					(name "Pin_13"
+					(name "D13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -706,7 +994,7 @@
 				(pin passive line
 					(at -5.08 -15.24 0)
 					(length 3.81)
-					(name "Pin_14"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -724,7 +1012,7 @@
 				(pin passive line
 					(at -5.08 -17.78 0)
 					(length 3.81)
-					(name "Pin_15"
+					(name "VIN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -739,31 +1027,12 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -20.32 0)
-					(length 3.81)
-					(name "Pin_16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x07_Socket"
+		(symbol "MAX98357A_Breakout"
 			(pin_names
 				(offset 1.016)
-				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -777,7 +1046,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Adafruit MAX95357A"
+			(property "Value" "Adafruit MAX98357A"
 				(at 1.27 -1.2699 0)
 				(effects
 					(font
@@ -839,7 +1108,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x07_Socket_1_1"
+			(symbol "MAX98357A_Breakout_1_1"
 				(polyline
 					(pts
 						(xy -1.27 7.62) (xy -0.508 7.62)
@@ -1011,14 +1280,14 @@
 				(pin passive line
 					(at -5.08 7.62 0)
 					(length 3.81)
-					(name "Pin_1"
+					(name "LRC"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "LRC"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1029,14 +1298,14 @@
 				(pin passive line
 					(at -5.08 5.08 0)
 					(length 3.81)
-					(name "Pin_2"
+					(name "BCLK"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "BLCK"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1047,14 +1316,14 @@
 				(pin passive line
 					(at -5.08 2.54 0)
 					(length 3.81)
-					(name "Pin_3"
+					(name "DIN"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "DIN"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1065,14 +1334,14 @@
 				(pin passive line
 					(at -5.08 0 0)
 					(length 3.81)
-					(name "Pin_4"
+					(name "GAIN"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "GAIN"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1083,14 +1352,14 @@
 				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "Pin_5"
+					(name "SD"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "SD"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1101,14 +1370,14 @@
 				(pin passive line
 					(at -5.08 -5.08 0)
 					(length 3.81)
-					(name "Pin_6"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "GND"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1119,14 +1388,14 @@
 				(pin passive line
 					(at -5.08 -7.62 0)
 					(length 3.81)
-					(name "Pin_7"
+					(name "VIN"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "VIN"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1137,31 +1406,33 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x16_Socket"
+		(symbol "ESP32_Right"
 			(pin_names
 				(offset 1.016)
-				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J"
-				(at 0 20.32 0)
+			(property "Reference" "J5"
+				(at 1.27 0.0001 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "Conn_01x16_Socket"
-				(at 0 -22.86 0)
+			(property "Value" "Conn_01x15_Socket"
+				(at 1.27 -2.5399 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
+					(hide yes)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1179,7 +1450,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x16, script generated"
+			(property "Description" "Generic connector, single row, 01x15, script generated"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1214,7 +1485,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x16_Socket_1_1"
+			(symbol "ESP32_Right_1_1"
 				(polyline
 					(pts
 						(xy -1.27 17.78) (xy -0.508 17.78)
@@ -1386,18 +1657,6 @@
 				(polyline
 					(pts
 						(xy -1.27 -17.78) (xy -0.508 -17.78)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -20.32) (xy -0.508 -20.32)
 					)
 					(stroke
 						(width 0.1524)
@@ -1587,22 +1846,10 @@
 						(type none)
 					)
 				)
-				(arc
-					(start 0 -20.828)
-					(mid -0.5058 -20.32)
-					(end 0 -19.812)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
 					(at -5.08 17.78 0)
 					(length 3.81)
-					(name "Pin_1"
+					(name "D23"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1620,7 +1867,7 @@
 				(pin passive line
 					(at -5.08 15.24 0)
 					(length 3.81)
-					(name "Pin_2"
+					(name "D22"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1638,7 +1885,7 @@
 				(pin passive line
 					(at -5.08 12.7 0)
 					(length 3.81)
-					(name "Pin_3"
+					(name "TX0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1656,7 +1903,7 @@
 				(pin passive line
 					(at -5.08 10.16 0)
 					(length 3.81)
-					(name "Pin_4"
+					(name "RX0"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1674,7 +1921,7 @@
 				(pin passive line
 					(at -5.08 7.62 0)
 					(length 3.81)
-					(name "Pin_5"
+					(name "D21"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1692,7 +1939,7 @@
 				(pin passive line
 					(at -5.08 5.08 0)
 					(length 3.81)
-					(name "Pin_6"
+					(name "D19"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1710,7 +1957,7 @@
 				(pin passive line
 					(at -5.08 2.54 0)
 					(length 3.81)
-					(name "Pin_7"
+					(name "D18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1728,7 +1975,7 @@
 				(pin passive line
 					(at -5.08 0 0)
 					(length 3.81)
-					(name "Pin_8"
+					(name "D5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1746,7 +1993,7 @@
 				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "Pin_9"
+					(name "D17/TX2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1764,7 +2011,7 @@
 				(pin passive line
 					(at -5.08 -5.08 0)
 					(length 3.81)
-					(name "Pin_10"
+					(name "D16/RX2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1782,7 +2029,7 @@
 				(pin passive line
 					(at -5.08 -7.62 0)
 					(length 3.81)
-					(name "Pin_11"
+					(name "D4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1800,7 +2047,7 @@
 				(pin passive line
 					(at -5.08 -10.16 0)
 					(length 3.81)
-					(name "Pin_12"
+					(name "D2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1818,7 +2065,7 @@
 				(pin passive line
 					(at -5.08 -12.7 0)
 					(length 3.81)
-					(name "Pin_13"
+					(name "D15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1836,7 +2083,7 @@
 				(pin passive line
 					(at -5.08 -15.24 0)
 					(length 3.81)
-					(name "Pin_14"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1854,7 +2101,7 @@
 				(pin passive line
 					(at -5.08 -17.78 0)
 					(length 3.81)
-					(name "Pin_15"
+					(name "3V3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1862,24 +2109,6 @@
 						)
 					)
 					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -20.32 0)
-					(length 3.81)
-					(name "Pin_16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2647,7 +2876,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin passive line
 					(at 10.16 7.62 180)
 					(length 2.54)
 					(name "LED(+)"
@@ -2665,7 +2894,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin passive line
 					(at 10.16 5.08 180)
 					(length 2.54)
 					(name "LED(-)"
@@ -3510,9 +3739,9 @@
 		)
 		(uuid "06332819-55df-41e0-857d-8e733a99a19d")
 	)
-	(text "9 dB / 12 dB / 15 dB"
+	(text "R10 only: 15 dB\nNeither: 9 dB"
 		(exclude_from_sim no)
-		(at 195.072 34.798 0)
+		(at 192.024 34.29 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3520,9 +3749,9 @@
 		)
 		(uuid "545cb813-ac15-4aee-9bd9-802c79b06128")
 	)
-	(text "3dB / 6dB / 9dB"
+	(text "R1 only: 3 dB"
 		(exclude_from_sim no)
-		(at 197.866 21.844 0)
+		(at 192.024 24.13 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3530,9 +3759,9 @@
 		)
 		(uuid "aa1aac41-6f87-44b3-bbac-c791dbe33b72")
 	)
-	(text "ESP32-DetKit-Wroom 32D"
+	(text "ESP32 DevKit V1 (ESP-WROOM-32), 30 pins, USB at the VIN / 3V3 end"
 		(exclude_from_sim no)
-		(at 27.94 22.86 0)
+		(at 66.04 22.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3572,8 +3801,8 @@
 	)
 	(text_box "LCD Screen"
 		(exclude_from_sim no)
-		(at 232.41 82.55 0)
-		(size 48.514 72.39)
+		(at 200.66 82.55 0)
+		(size 80.264 72.39)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -3765,12 +3994,6 @@
 		(uuid "b7485d72-fa8a-49e2-9cd9-78768dd3a04f")
 	)
 	(junction
-		(at 269.24 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bd940694-959e-4bfd-bb43-61910f9c6a87")
-	)
-	(junction
 		(at 46.99 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3851,16 +4074,8 @@
 		(uuid "6d75620b-b731-4f92-afc3-9da37ba84350")
 	)
 	(no_connect
-		(at 77.47 71.12)
-		(uuid "6d84a575-f0fd-477f-969c-f430ae66d00b")
-	)
-	(no_connect
 		(at 78.74 132.08)
 		(uuid "76cdaf3c-296a-4021-b180-1589342a453d")
-	)
-	(no_connect
-		(at 77.47 63.5)
-		(uuid "789ccf72-0415-472e-834f-2bcaf8526907")
 	)
 	(no_connect
 		(at 53.34 60.96)
@@ -3897,10 +4112,6 @@
 	(no_connect
 		(at 137.16 132.08)
 		(uuid "cd31835f-668a-4bad-a47f-03853420da65")
-	)
-	(no_connect
-		(at 53.34 71.12)
-		(uuid "cf8f35da-8903-4834-b183-bf0559f81b07")
 	)
 	(no_connect
 		(at 241.3 115.57)
@@ -4924,16 +5135,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 113.03) (xy 269.24 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a27049bb-2910-4839-994e-4c5a52f5e83b")
-	)
-	(wire
-		(pts
 			(xy 236.22 143.51) (xy 251.46 143.51)
 		)
 		(stroke
@@ -4981,26 +5182,6 @@
 			(type default)
 		)
 		(uuid "aaeeaf75-360d-4203-ab15-d81e49a71d64")
-	)
-	(wire
-		(pts
-			(xy 27.94 38.1) (xy 27.94 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab7e9bec-bfcb-4805-93e4-f48f816f8a51")
-	)
-	(wire
-		(pts
-			(xy 27.94 38.1) (xy 53.34 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acaa8e29-5022-48c6-a2b2-7d8043d2e3c9")
 	)
 	(wire
 		(pts
@@ -5822,7 +6003,7 @@
 		)
 		(uuid "4778fd32-97c9-4b3c-bc1f-fc6cb1ba1bc8")
 	)
-	(label "SPKR_I2S_BCLK"
+	(label "SPKR_I2S_LRC"
 		(at 27.94 53.34 180)
 		(effects
 			(font
@@ -5892,7 +6073,7 @@
 		)
 		(uuid "7364ac0b-3fe1-44c6-afc6-c03eccb32af9")
 	)
-	(label "SPKR_I2S_LRC"
+	(label "SPKR_I2S_BCLK"
 		(at 27.94 55.88 180)
 		(effects
 			(font
@@ -6002,16 +6183,6 @@
 		)
 		(uuid "9993d226-4c90-4b7d-8aa8-76bc2e105666")
 	)
-	(label "ESP_VIN"
-		(at 251.46 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a0d1e346-d59b-4e21-a50a-617e7f293004")
-	)
 	(label "ESP_D34"
 		(at 44.45 40.64 0)
 		(effects
@@ -6072,16 +6243,6 @@
 		)
 		(uuid "b78daa27-2c26-4d9b-af57-abb809778e2f")
 	)
-	(label "ESP_VIN"
-		(at 228.6 38.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bebd3e07-af58-4741-a8c3-54b1462983b7")
-	)
 	(label "KEY_1"
 		(at 22.86 132.08 0)
 		(effects
@@ -6111,16 +6272,6 @@
 			(justify left bottom)
 		)
 		(uuid "cbc974b9-1b33-40b3-a976-1930f107a85e")
-	)
-	(label ""
-		(at 58.42 34.29 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d3f177d9-cf87-4812-acb1-d8590fd14cb5")
 	)
 	(label "ESP_TX0"
 		(at 85.09 38.1 0)
@@ -6342,7 +6493,7 @@
 			)
 		)
 	)
-	(global_label "+5V"
+	(global_label "+3V3"
 		(shape input)
 		(at 144.78 27.94 0)
 		(fields_autoplaced yes)
@@ -6360,28 +6511,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "+5V"
-		(shape input)
-		(at 27.94 35.56 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e207d08f-ea32-4f83-b83f-7e9d2223ceea")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 21.0843 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 				(hide yes)
 			)
 		)
@@ -7293,6 +7422,7 @@
 		)
 	)
 	(symbol
+		(lib_name "MAX98357A_Breakout")
 		(lib_id "Connector:Conn_01x07_Socket")
 		(at 242.57 30.48 0)
 		(unit 1)
@@ -7303,7 +7433,7 @@
 		(fields_autoplaced yes)
 		(uuid "4cc64ad4-9f25-4f58-b54a-1b181842723d")
 		(property "Reference" "J2"
-			(at 243.84 29.2099 0)
+			(at 242.57 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7311,8 +7441,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Adafruit MAX95357A"
-			(at 243.84 31.7499 0)
+		(property "Value" "Adafruit MAX98357A"
+			(at 242.57 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7347,25 +7477,25 @@
 				(hide yes)
 			)
 		)
-		(pin "GAIN"
+		(pin "4"
 			(uuid "f700a308-fd5b-44bb-a4b1-e10e3dbb46da")
 		)
-		(pin "GND"
+		(pin "2"
 			(uuid "049fe9a7-a2c4-4f23-aea5-b448aa1d01f8")
 		)
-		(pin "LRC"
+		(pin "7"
 			(uuid "b25dd320-303e-48f5-b707-ef2240f35cfe")
 		)
-		(pin "DIN"
+		(pin "5"
 			(uuid "39a81a7c-f659-409a-8998-63c3682342ec")
 		)
-		(pin "BLCK"
+		(pin "6"
 			(uuid "05dcacef-62ed-4977-b009-5c46b69f15c3")
 		)
-		(pin "VIN"
+		(pin "1"
 			(uuid "3a5eb542-6b11-4995-b395-94602313abb7")
 		)
-		(pin "SD"
+		(pin "3"
 			(uuid "2341ef2f-89e2-4b3e-b606-1731f6f32af0")
 		)
 		(instances
@@ -8525,8 +8655,8 @@
 		)
 	)
 	(symbol
-		(lib_name "Conn_01x16_Socket_1")
-		(lib_id "Connector:Conn_01x16_Socket")
+		(lib_name "ESP32_Left")
+		(lib_id "Connector:Conn_01x15_Socket")
 		(at 58.42 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8554,7 +8684,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
 			(at 58.42 50.8 0)
 			(effects
 				(font
@@ -8572,7 +8702,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x16, script generated"
+		(property "Description" "Generic connector, single row, 01x15, script generated"
 			(at 58.42 50.8 0)
 			(effects
 				(font
@@ -8625,9 +8755,6 @@
 		)
 		(pin "14"
 			(uuid "7d614a3d-3c0b-4ecb-9997-7328979c29b5")
-		)
-		(pin "16"
-			(uuid "1b55eb8e-e553-4ee1-a129-651a871faefe")
 		)
 		(instances
 			(project ""
@@ -8841,7 +8968,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x16_Socket")
+		(lib_name "ESP32_Right")
+		(lib_id "Connector:Conn_01x15_Socket")
 		(at 72.39 50.8 0)
 		(mirror y)
 		(unit 1)
@@ -8870,7 +8998,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x16_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
 			(at 72.39 50.8 0)
 			(effects
 				(font
@@ -8888,7 +9016,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x16, script generated"
+		(property "Description" "Generic connector, single row, 01x15, script generated"
 			(at 72.39 50.8 0)
 			(effects
 				(font
@@ -8941,9 +9069,6 @@
 		)
 		(pin "14"
 			(uuid "7d614a3d-3c0b-4ecb-9997-7328979c29b6")
-		)
-		(pin "16"
-			(uuid "1b55eb8e-e553-4ee1-a129-651a871faeff")
 		)
 		(instances
 			(project ""
@@ -9438,6 +9563,636 @@
 				)
 			)
 		)
+	)
+	(no_connect
+		(at 53.34 38.1)
+		(uuid "141a1cdd-75f9-481a-8843-5d432ecd22fc")
+	)
+	(wire
+		(pts
+			(xy 27.94 68.58) (xy 44.45 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e362d11-83ca-47f9-858b-2ad745f9271a")
+	)
+	(global_label "+5V"
+		(shape input)
+		(at 27.94 68.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "62964847-babb-4112-9a8a-d6e0ecb0297b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 21.0843 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 27.94 66.04) (xy 44.45 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eaf378e3-de80-4aed-884c-45bf646d35a7")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 27.94 66.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8f282aa8-5553-4189-bf60-5a4f217b9813")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 21.0843 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V"
+		(shape input)
+		(at 251.46 91.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3fd32c87-57db-4a38-8de8-8b3968f08706")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 244.604 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V"
+		(shape input)
+		(at 226.06 41.91 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ef73fd2e-1c5a-40f1-9edb-6dc45ca487e8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 232.916 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 85.09 63.5) (xy 99.06 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "002d4cc0-1072-419e-9b60-dd416829079a")
+	)
+	(label "LCD_BL"
+		(at 99.06 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "892bd918-5cd4-4633-ad4a-2bc22e876625")
+	)
+	(label "LCD_K"
+		(at 261.62 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "166217cd-be73-4fda-9a2d-59482e49117d")
+	)
+	(wire
+		(pts
+			(xy 203.2 120.65) (xy 207.01 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43fb9bfe-0148-4c66-8528-5bf05f981527")
+	)
+	(label "LCD_BL"
+		(at 203.2 120.65 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "37a7934b-2556-4170-9330-c7feaaac1300")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 210.82 120.65 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5f11de4d-4213-4dbd-ac4f-ba79d869cc0a")
+		(property "Reference" "R12"
+			(at 210.82 116.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 210.82 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+			(at 50.8 125.222 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 210.82 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 210.82 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9e0b296d-424e-4f60-b7f9-16c4afaf3195")
+		)
+		(pin "2"
+			(uuid "3da157aa-e1c0-4b7e-8958-45d9a418c689")
+		)
+		(instances
+			(project "esp-alarm-clock"
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:2N3904")
+		(at 219.71 120.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "845020c8-4d33-4378-8841-40268d277920")
+		(property "Reference" "Q1"
+			(at 227.33 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2N3904"
+			(at 227.33 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+			(at 50.8 125.222 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+			(at 219.71 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "NPN transistor"
+			(at 219.71 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1ecd1e5f-7a68-464a-8637-3945eb261b06")
+		)
+		(pin "2"
+			(uuid "fdb7c3d7-aa7d-4b30-946f-4f31c9f430b8")
+		)
+		(pin "3"
+			(uuid "98d05b83-6ea5-4d4b-9d4f-ce96e3b3af7f")
+		)
+		(instances
+			(project "esp-alarm-clock"
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 222.25 115.57) (xy 222.25 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76116584-c718-40ba-80ed-fff8f3cf43d3")
+	)
+	(label "LCD_K"
+		(at 222.25 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f38ea973-31f4-429d-bcb5-a531fbb4e693")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 222.25 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3f395f62-5d28-43bc-8d56-36621b998085")
+		(property "Reference" "#PWR06"
+			(at 222.25 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 222.25 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 222.25 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 222.25 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 222.25 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c2dfe904-19fc-475e-b910-1fc7855f6a1c")
+		)
+		(instances
+			(project ""
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 115.57 166.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3a9f0395-1e2a-4ab6-ab29-687c6b283e88")
+		(property "Reference" "#FLG01"
+			(at 115.57 164.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 115.57 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 115.57 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 115.57 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c4316104-4067-465f-a8d5-54fd749cb2bf")
+		)
+		(instances
+			(project "esp-alarm-clock"
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 115.57 176.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "39b80b6c-6b7f-4c23-88c5-ad417c7aa7d7")
+		(property "Reference" "#FLG02"
+			(at 115.57 174.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 115.57 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 115.57 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 115.57 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "22b02b9a-1fd4-491b-b07c-ba3cbd95ca0e")
+		)
+		(instances
+			(project "esp-alarm-clock"
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 151.13 172.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "39e80413-783a-4164-87cf-83e0c24dd001")
+		(property "Reference" "#FLG03"
+			(at 151.13 170.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 151.13 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 151.13 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 151.13 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "dc7b0e2f-38b6-46be-a09d-953aa8a4ed87")
+		)
+		(instances
+			(project "esp-alarm-clock"
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 151.13 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ef116a2a-68e5-4a8c-a22f-196bbaf52555")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 157.986 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 115.57 166.37) (xy 125.73 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60bd7e96-5bec-4922-83dd-901aa9b7bde0")
+	)
+	(wire
+		(pts
+			(xy 115.57 176.53) (xy 130.81 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb93f742-c814-4f35-9c84-7f53c6f41787")
 	)
 	(sheet_instances
 		(path "/"
