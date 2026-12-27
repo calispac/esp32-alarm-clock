@@ -31,7 +31,11 @@ ota:
 network:
   enable_high_performance: false
 
+# Time comes from Home Assistant on the local network. The internet time server
+# keeps the clock right when Home Assistant is down.
 time:
+  - platform: homeassistant
+    timezone: Europe/Zurich
   - platform: sntp
     id: clock_time
     timezone: Europe/Zurich
