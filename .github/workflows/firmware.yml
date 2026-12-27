@@ -41,6 +41,10 @@ jobs:
       - run: pip install esphome==2026.12.2
       - name: Test the LCD text
         run: g++ -Wall test_lcd_text.cpp -o /tmp/test && /tmp/test
+      - name: Test the alarm days
+        run: g++ -Wall test_alarm_days.cpp -o /tmp/test && /tmp/test
+      - name: Test the alarms
+        run: esphome compile test_alarms.yaml && python test_alarms.py
       - name: Compile the prototype
         run: |
           sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" secrets.example.yaml > secrets.yaml
