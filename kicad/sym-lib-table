@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 0)
+  (lib (name "esp-alarm-clock-eagle-import")(type "KiCad")(uri "${KIPRJMOD}/esp-alarm-clock-eagle-import.kicad_sym")(options "")(descr ""))
+)
