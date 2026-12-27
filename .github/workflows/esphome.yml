@@ -1,4 +1,4 @@
-name: Firmware
+name: ESPHome
 
 on:
   push:
@@ -10,29 +10,11 @@ permissions:
 
 defaults:
   run:
-    working-directory: firmware
+    working-directory: esphome
 
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-      - run: pip install platformio
-      - name: Unit tests
-        run: pio test -e native
-      - name: Build the firmware
-        run: |
-          cp include/secrets.example.h include/secrets.h
-          pio run
-
   esphome:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: esphome
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -45,7 +27,7 @@ jobs:
         run: g++ -Wall test_alarm_days.cpp -o /tmp/test && /tmp/test
       - name: Test the alarms
         run: esphome compile test_alarms.yaml && python test_alarms.py
-      - name: Compile the prototype
+      - name: Compile the firmware
         run: |
           sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" secrets.example.yaml > secrets.yaml
           esphome compile alarm-clock.yaml

@@ -11,9 +11,9 @@ Work in progress: see [Known issues](#known-issues) before building one.
 
 | Folder | Content |
 |---|---|
+| [`esphome/`](esphome) | Firmware (ESPHome), for Home Assistant |
 | [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
-| [`esphome/`](esphome) | ESPHome prototype for Home Assistant |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
 | [`kicad/alarm-clock-buttons/`](kicad/alarm-clock-buttons) | Buttons board, see the [schematic as an image](docs/schematic-buttons.png) |
@@ -48,8 +48,6 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
 | 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps and the snooze bar | `3d/*.3mf` |
 
-The current firmware also expects an analog keypad and a light sensor, which are not on the boards.
-
 ## Assembly
 
 ![Exploded view, with simplified shapes for the parts](docs/exploded.png)
@@ -82,22 +80,8 @@ The snooze bar rests on three push buttons in parallel: pressing it anywhere clo
 
 ## Build and flash the firmware
 
-You need [PlatformIO](https://platformio.org/install/cli).
-
-```sh
-cd firmware
-cp include/secrets.example.h include/secrets.h   # then enter your Wi-Fi name and password
-pio run -t upload
-pio device monitor
-```
-
-`secrets.h` is ignored by git. Never commit it.
-
-## Try the ESPHome prototype
-
-This prototype may replace the C++ firmware. It has the radio, two alarms, the screen, the buttons and the
-DHT22 on the ESP-WROOM-32 board. The alarms have not been tried on the real clock yet. The wiring is the same as the
-[C++ firmware](#firmware-pinout), except the buttons below.
+The firmware uses [ESPHome](https://esphome.io) and runs on the ESP-WROOM-32 board. The alarms have not been tried on
+the real clock yet: keep another alarm clock for now. See also the [pinout](#pinout).
 
 ```sh
 pip install esphome
@@ -171,38 +155,38 @@ pins use the internal pull-up.
 
 ## Tests
 
-Unit tests run on your computer, without a board. You need a C++ compiler (such as g++).
+The tests run on your computer, without a board. You need a C++ compiler (such as g++).
 
 ```sh
-cd firmware
-pio test -e native
+cd esphome
+g++ -Wall test_lcd_text.cpp -o /tmp/test && /tmp/test
+g++ -Wall test_alarm_days.cpp -o /tmp/test && /tmp/test
 ```
 
-The ESPHome alarms are tested on Linux with a fake radio, by pressing the buttons and waiting for the sound:
+The alarms are tested on Linux with a fake radio, by pressing the buttons and waiting for the sound:
 
 ```sh
 cd esphome
 esphome compile test_alarms.yaml && python test_alarms.py
 ```
 
-GitHub Actions runs these tests and builds the firmware and the ESPHome prototype on every
-pull request. It also runs these two checks when the files change:
+GitHub Actions runs these tests and builds the firmware on every pull request. It also runs these two
+checks when the files change:
 
 - `kicad/check.sh`: the schematics, the boards, and that both match. Needs Docker and jq.
 - `freecadcmd 3d/check.py`: the enclosure rebuilds without error and matches the 3MF files. Needs FreeCAD 1.0. After a
   change to the model, run it with `EXPORT=1` to write the 3MF and STEP files again.
 
-## Firmware pinout
+## Pinout
 
 | Function | GPIO |
 |---|---|
 | LCD RS, EN, D4, D5, D6, D7 | 19, 18, 5, 17, 16, 4 |
 | LCD backlight | 15 |
 | DHT22 data | 21 |
-| LCD contrast (ESPHome only) | 22 |
+| LCD contrast | 22 |
 | Amplifier DOUT, BCLK, LRC | 25, 27, 26 |
-| Analog keypad | 34 |
-| Light sensor | 35 |
+| Buttons | see [above](#build-and-flash-the-firmware) |
 
 ## Known issues
 
@@ -214,9 +198,6 @@ pull request. It also runs these two checks when the files change:
 - The push buttons: the pins must be 6.5 x 4.5 mm apart, and the stem 3.5 mm in diameter.
 - The speaker: there is room for 50 mm in diameter and 30 mm in depth.
 
-The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per button.
-
 ## License
 
-GPL v3, see [LICENSE](LICENSE). The libraries in `firmware/lib/` and the Adafruit files in
-`kicad/adafruit/` keep their own licenses.
+GPL v3, see [LICENSE](LICENSE).
