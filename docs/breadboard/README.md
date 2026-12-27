@@ -1,0 +1,48 @@
+# Breadboard wiring
+
+Two 830-point breadboards, with the ESP32 between them. **Board A runs on 3.3 V, board B on 5 V:** never
+join their + rails. They share GND through the ESP32.
+
+Build one step at a time, with the USB cable unplugged. Parts and wires keep the same holes in every drawing,
+so each step adds to the previous one. The [list of every wire](wires.md) gives the exact holes.
+
+## Before you start
+
+- **Firmware:** this wiring is for the [ESPHome prototype](../../README.md#try-the-esphome-prototype). The C++ firmware
+  still expects an analog keypad.
+- **ESP32:** it covers almost every hole of a breadboard, so it sits next to the boards. Use female jumper wires
+  on its pins, or an ESP32 expansion board. Follow the names printed on your board.
+- **Rails:** some breadboards cut the power rails in the middle. The short jumpers at columns 31 to 33 join both halves.
+- **Buttons:** drawn as common 6 mm push buttons with four legs. For the C&K PVA1 of the PCB, check with a
+  multimeter that columns *n* and *n + 2* only connect when you press.
+- **DHT22:** drawn as the bare sensor with four pins. A module with three pins may have another order, and often
+  has its own resistor: then leave R2 out.
+- **Amplifier:** drawn as the Adafruit board. Other MAX98357A boards may have another pin order: follow the names. GAIN and SD stay
+  free (9 dB gain).
+
+## 1. Screen
+
+Turn RV1 until the characters show.
+
+![Screen wiring](1-screen.svg)
+
+## 2. Buttons
+
+![Button wiring](2-buttons.svg)
+
+## 3. Sound
+
+![Amplifier wiring](3-sound.svg)
+
+## 4. Temperature and humidity
+
+![DHT22 wiring](4-sensor.svg)
+
+## Complete
+
+![Complete wiring](complete.svg)
+
+## Change the drawings
+
+[`draw.py`](draw.py) makes the drawings and the wire list. It needs only Python, and stops if a drawing does not
+match the schematic. Its first lines give the commands.
