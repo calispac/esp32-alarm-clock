@@ -1,4 +1,5 @@
-# Bench prototype for the ESP-WROOM-32 board, wired like firmware/src/main.cpp.
+# Bench prototype for the ESP-WROOM-32 board. Wired like firmware/src/main.cpp, except
+# the buttons: each one has its own pin.
 # Alarms are not implemented yet: do not rely on it to wake you up.
 
 substitutions:
@@ -135,45 +136,49 @@ script:
 
 # --- Buttons -----------------------------------------------------------------
 
-# Each button is independent. For now they all read the shared analog keypad.
-# With one pin per button, only the platform and lambda lines change:
-#   platform: gpio
-#   pin: {number: GPIOxx, inverted: true}
-# Values are from firmware/src/main.cpp. Not used yet: CONNECT 350, PRESET 2402, SCAN 2816.
+# Each button connects its pin to GND. GPIO34 and GPIO35 have no internal pull-up:
+# they need a resistor to 3.3 V (never 5 V).
 binary_sensor:
-  - platform: template
+  - platform: gpio
+    id: button_on_off
+    pin: {number: GPIO34, mode: INPUT, inverted: true}
+    filters: &debounce
+      - delayed_on: 20ms
+    on_press:
+      - script.execute: toggle_radio
+  # Reserved for the alarm settings. The log shows when it is pressed.
+  - platform: gpio
+    id: button_set
+    pin: {number: GPIO35, mode: INPUT, inverted: true}
+    filters: *debounce
+  - platform: gpio
     id: button_volume_up
-    lambda: return fabsf(id(keypad).state - 800) < 50;
+    pin: {number: GPIO32, mode: INPUT_PULLUP, inverted: true}
+    filters: *debounce
     on_press:
       - media_player.volume_up: radio
-  - platform: template
+  - platform: gpio
     id: button_volume_down
-    lambda: return fabsf(id(keypad).state - 1218) < 50;
+    pin: {number: GPIO33, mode: INPUT_PULLUP, inverted: true}
+    filters: *debounce
     on_press:
       - media_player.volume_down: radio
-  - platform: template
-    id: button_tune_up
-    lambda: return fabsf(id(keypad).state - 1570) < 50;
-    on_press:
-      - select.next: station
-  - platform: template
-    id: button_tune_down
-    lambda: return fabsf(id(keypad).state - 1973) < 50;
+  - platform: gpio
+    id: button_previous
+    pin: {number: GPIO14, mode: INPUT_PULLUP, inverted: true}
+    filters: *debounce
     on_press:
       - select.previous: station
-  - platform: template
-    id: button_source
-    lambda: return fabsf(id(keypad).state - 3335) < 50;
+  - platform: gpio
+    id: button_next
+    pin: {number: GPIO23, mode: INPUT_PULLUP, inverted: true}
+    filters: *debounce
     on_press:
-      - script.execute: toggle_radio
-  - platform: template
-    id: button_play
-    lambda: return fabsf(id(keypad).state - 3845) < 50;
-    on_press:
-      - script.execute: toggle_radio
-  - platform: template
-    id: button_snooze
-    lambda: return fabsf(id(keypad).state - 4095) < 50;
+      - select.next: station
+  - platform: gpio
+    id: button_brightness
+    pin: {number: GPIO13, mode: INPUT_PULLUP, inverted: true}
+    filters: *debounce
     on_press:
       - light.turn_on:
           id: backlight
@@ -183,21 +188,6 @@ binary_sensor:
             return level < 0.2f ? 1.0f : level;
 
 sensor:
-  # The log shows the raw value of each press.
-  - platform: adc
-    id: keypad
-    pin: GPIO34
-    attenuation: 12db
-    raw: true
-    internal: true
-    accuracy_decimals: 0
-    update_interval: 30ms
-    filters:
-      - median:
-          window_size: 3
-          send_every: 1
-      - delta: 15
-
   - platform: dht
     pin: GPIO21
     model: DHT22

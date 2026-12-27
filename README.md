@@ -52,8 +52,9 @@ pio device monitor
 
 ## Try the ESPHome prototype
 
-This prototype may replace the C++ firmware. It uses the same wiring and tests the sound, screen,
-buttons and DHT22 on the ESP-WROOM-32 board. It has no alarms yet.
+This prototype may replace the C++ firmware. It tests the sound, screen, buttons and
+DHT22 on the ESP-WROOM-32 board. It has no alarms yet. The wiring is the same as the
+[C++ firmware](#firmware-pinout), except the buttons below.
 
 ```sh
 pip install esphome
@@ -68,15 +69,20 @@ The clock gets its time and time zone from Home Assistant. When it is down, the 
 time server, then your router (if the router provides the time). If you live outside Switzerland, also set
 `timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
 
-| Button | Action |
-|---|---|
-| Source, Play | Start or stop the radio |
-| Volume up, down | Change the volume |
-| Tune up, down | Next or previous station |
-| Snooze | Dim the screen |
+Each button has its own pin and connects it to GND:
 
-If a button does nothing, press it and read the `keypad` value in the log, then put it in that
-button's `lambda` in `alarm-clock.yaml`.
+| Button | GPIO | Action |
+|---|---|---|
+| On/Off | 34 | Start or stop the radio |
+| Set | 35 | None yet, reserved for the alarms |
+| Volume up | 32 | Louder |
+| Volume down | 33 | Quieter |
+| Previous | 14 | Previous station |
+| Next | 23 | Next station |
+| Brightness | 13 | Dim the screen |
+
+GPIO 34 and 35 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
+pins use the internal pull-up.
 
 ## Tests
 
@@ -108,9 +114,9 @@ pull request.
 - The buttons (R3 to R9) and the DHT22 data line (R2) are pulled up to 5 V, but ESP32 pins only accept 3.3 V.
 - Pin 3 of J5 is connected to 5 V. On common 30-pin ESP32 boards, this pin is GPIO39 (VN).
 - The amplifier connector J2 is not connected on the PCB.
-- The firmware reads one analog keypad, while the PCB has seven separate buttons.
-  The next version keeps one pin per button. Suggested pins, free once the keypad is gone: GPIO 13, 14, 22, 23,
-  32, 33 and 34, each pulled up to 3.3 V. Avoid GPIO 12: pulled up, it can stop the ESP32 from starting.
+- The C++ firmware reads one analog keypad, while the PCB has seven separate buttons. The ESPHome
+  prototype uses the button pins of the PCB, except Next.
+- The Next button (SW6) is on GPIO 12. Its pull-up can stop the ESP32 from starting: move it to GPIO 23.
 - `kicad/alarm-clock-buttons` is an empty project.
 
 ## License
