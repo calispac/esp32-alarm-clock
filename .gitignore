@@ -1,0 +1,15 @@
+# Identifiants Wi-Fi : ne jamais les committer
+include/secrets.h
+
+# PlatformIO / ESP-IDF
+.pio
+build/
+
+# IDE
+.idea/
+
+# KiCad / FreeCAD
+*-backups/
+fp-info-cache
+*.kicad_prl
+*.FCBak
