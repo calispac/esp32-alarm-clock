@@ -495,7 +495,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Conn_01x09_Socket"
+			(property "Value" "Conn_01x10_Socket"
 				(at 1.27 -2.5399 0)
 				(effects
 					(font
@@ -505,7 +505,7 @@
 					(hide yes)
 				)
 			)
-			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical"
+			(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical"
 				(at 0 0 0)
 				(effects
 					(font
@@ -523,7 +523,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x09, script generated"
+			(property "Description" "Generic connector, single row, 01x10, script generated"
 				(at 0 0 0)
 				(effects
 					(font
@@ -667,6 +667,18 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy -1.27 -5.08) (xy -0.508 -5.08)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(arc
 					(start 0 17.272)
 					(mid -0.5058 17.78)
@@ -767,6 +779,18 @@
 					(start 0 -3.048)
 					(mid -0.5058 -2.54)
 					(end 0 -2.032)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -5.588)
+					(mid -0.5058 -5.08)
+					(end 0 -4.572)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -922,7 +946,7 @@
 				(pin passive line
 					(at -5.08 -2.54 0)
 					(length 3.81)
-					(name "GND"
+					(name "KEY_8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -930,6 +954,24 @@
 						)
 					)
 					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4209,10 +4251,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e9445696-781a-41b7-a101-2e80452fe59e")
-	)
-	(no_connect
-		(at 53.34 35.56)
-		(uuid "265b8568-58dd-4b72-863c-5e9035d8579c")
 	)
 	(no_connect
 		(at 241.3 123.19)
@@ -7719,7 +7757,7 @@
 	)
 	(symbol
 		(lib_name "Buttons_Cable")
-		(lib_id "Connector:Conn_01x09_Socket")
+		(lib_id "Connector:Conn_01x10_Socket")
 		(at 70 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7747,7 +7785,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
 			(at 70 124.46 0)
 			(effects
 				(font
@@ -7800,6 +7838,9 @@
 		)
 		(pin "9"
 			(uuid "41a43240-a418-48b5-90bc-e0ff297a7160")
+		)
+		(pin "10"
+			(uuid "48472382-70dc-4e91-8857-ed7ade872e02")
 		)
 		(instances
 			(project ""
@@ -7991,28 +8032,6 @@
 			(type default)
 		)
 		(uuid "9126a4e3-bcfe-4ded-b6ec-2cd9ee249934")
-	)
-	(global_label "GND"
-		(shape input)
-		(at 54.76 127 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e6d3a9e3-e08e-4f20-ac7d-9f2dafc192f3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 47.9043 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
 	)
 	(wire
 		(pts
@@ -8681,6 +8700,78 @@
 				(hide yes)
 			)
 		)
+	)
+	(label "KEY_8"
+		(at 54.76 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0d532063-9c54-4b32-9f7e-b03f62122853")
+	)
+	(wire
+		(pts
+			(xy 54.76 129.54) (xy 64.92 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0b47ba8-2391-4a26-ad54-59150e620437")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 54.76 129.54 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c85fed8d-d3a6-4f69-b2ec-08f4bae151b0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 47.9043 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 27.94 35.56) (xy 53.34 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b01c0300-4fbf-407e-82e1-08a365816458")
+	)
+	(label "KEY_8"
+		(at 27.94 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4053e760-535e-48f8-acbb-283d71f73364")
+	)
+	(label "ESP_VP"
+		(at 44.45 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddb04dce-5bac-4233-837a-b095d8e47239")
 	)
 	(sheet_instances
 		(path "/"
