@@ -11,6 +11,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 
 | Folder | Content |
 |---|---|
+| [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
 | [`esphome/`](esphome) | ESPHome prototype for Home Assistant |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
