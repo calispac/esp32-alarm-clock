@@ -81,6 +81,10 @@ Each button has its own pin and connects it to GND:
 | Next | 23 | Next station |
 | Brightness | 13 | Dim the screen |
 
+The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
+which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
+is very small, so the sound is limited to 24 kHz and may still skip.
+
 GPIO 34 and 35 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
 pins use the internal pull-up.
 
