@@ -74,8 +74,8 @@ The clock gets its time and time zone from Home Assistant. If you live outside S
 | Tune up, down | Next or previous station |
 | Snooze | Dim the screen |
 
-If a button does nothing, press it and read the `keypad` value in the log, then adjust its range in
-`alarm-clock.yaml`.
+If a button does nothing, press it and read the `keypad` value in the log, then put it in that
+button's `lambda` in `alarm-clock.yaml`.
 
 ## Tests
 
@@ -108,6 +108,8 @@ pull request.
 - Pin 3 of J5 is connected to 5 V. On common 30-pin ESP32 boards, this pin is GPIO39 (VN).
 - The amplifier connector J2 is not connected on the PCB.
 - The firmware reads one analog keypad, while the PCB has seven separate buttons.
+  The next version keeps one pin per button. Suggested pins, free once the keypad is gone: GPIO 13, 14, 22, 23,
+  32, 33 and 34, each pulled up to 3.3 V. Avoid GPIO 12: pulled up, it can stop the ESP32 from starting.
 - `kicad/alarm-clock-buttons` is an empty project.
 
 ## License

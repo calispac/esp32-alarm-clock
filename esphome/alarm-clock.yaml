@@ -122,8 +122,55 @@ script:
 
 # --- Buttons -----------------------------------------------------------------
 
+# Each button is independent. For now they all read the shared analog keypad.
+# With one pin per button, only the platform and lambda lines change:
+#   platform: gpio
+#   pin: {number: GPIOxx, inverted: true}
+# Values are from firmware/src/main.cpp. Not used yet: CONNECT 350, PRESET 2402, SCAN 2816.
+binary_sensor:
+  - platform: template
+    id: button_volume_up
+    lambda: return fabsf(id(keypad).state - 800) < 50;
+    on_press:
+      - media_player.volume_up: radio
+  - platform: template
+    id: button_volume_down
+    lambda: return fabsf(id(keypad).state - 1218) < 50;
+    on_press:
+      - media_player.volume_down: radio
+  - platform: template
+    id: button_tune_up
+    lambda: return fabsf(id(keypad).state - 1570) < 50;
+    on_press:
+      - select.next: station
+  - platform: template
+    id: button_tune_down
+    lambda: return fabsf(id(keypad).state - 1973) < 50;
+    on_press:
+      - select.previous: station
+  - platform: template
+    id: button_source
+    lambda: return fabsf(id(keypad).state - 3335) < 50;
+    on_press:
+      - script.execute: toggle_radio
+  - platform: template
+    id: button_play
+    lambda: return fabsf(id(keypad).state - 3845) < 50;
+    on_press:
+      - script.execute: toggle_radio
+  - platform: template
+    id: button_snooze
+    lambda: return fabsf(id(keypad).state - 4095) < 50;
+    on_press:
+      - light.turn_on:
+          id: backlight
+          brightness: !lambda |-
+            // Dim by a quarter, then back to full.
+            float level = id(backlight).remote_values.get_brightness() - 0.25f;
+            return level < 0.2f ? 1.0f : level;
+
 sensor:
-  # Ten buttons share one analog pin. The log shows the raw value of each press.
+  # The log shows the raw value of each press.
   - platform: adc
     id: keypad
     pin: GPIO34
@@ -136,42 +183,7 @@ sensor:
       - median:
           window_size: 3
           send_every: 1
-      - delta: 40
-    # Ranges: measured value +/- 50, from firmware/src/main.cpp.
-    # Not used yet: CONNECT 350, PRESET 2402, SCAN 2816.
-    on_value_range:
-      - above: 750   # VOLUME_UP
-        below: 850
-        then:
-          - media_player.volume_up: radio
-      - above: 1168  # VOLUME_DOWN
-        below: 1268
-        then:
-          - media_player.volume_down: radio
-      - above: 1520  # TUNE_UP
-        below: 1620
-        then:
-          - select.next: station
-      - above: 1923  # TUNE_DOWN
-        below: 2023
-        then:
-          - select.previous: station
-      - above: 3285  # SOURCE
-        below: 3385
-        then:
-          - script.execute: toggle_radio
-      - above: 3795  # PLAY
-        below: 3895
-        then:
-          - script.execute: toggle_radio
-      - above: 4045  # SNOOZE
-        then:
-          - light.turn_on:
-              id: backlight
-              brightness: !lambda |-
-                // Dim by a quarter, then back to full.
-                float level = id(backlight).remote_values.get_brightness() - 0.25f;
-                return level < 0.2f ? 1.0f : level;
+      - delta: 15
 
   - platform: dht
     pin: GPIO21
