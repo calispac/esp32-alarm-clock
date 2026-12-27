@@ -1,0 +1,25 @@
+name: FreeCAD
+
+on:
+  push:
+    branches: [main]
+    paths: ["3d/**", ".github/workflows/freecad.yml"]
+  pull_request:
+    paths: ["3d/**", ".github/workflows/freecad.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install FreeCAD
+        run: |
+          curl -fsSL https://github.com/mamba-org/micromamba-releases/releases/download/2.3.0-1/micromamba-linux-64 -o "$RUNNER_TEMP/micromamba"
+          chmod +x "$RUNNER_TEMP/micromamba"
+          "$RUNNER_TEMP/micromamba" create -y -q -r "$RUNNER_TEMP/mamba" -n freecad -c conda-forge freecad=1.0
+      - name: Rebuild and check the enclosure
+        run: |
+          "$RUNNER_TEMP/micromamba" run -r "$RUNNER_TEMP/mamba" -n freecad freecadcmd 3d/check.py
