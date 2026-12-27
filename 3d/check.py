@@ -10,9 +10,12 @@ import traceback
 import FreeCAD
 import Mesh
 import MeshPart
+import Part
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PARTS = {"Body": "Body", "Body001": "Closing"}  # name in FreeCAD: name of the file
+CAPS = ["OnOff", "Set", "VolumeUp", "VolumeDown", "Previous", "Next", "Brightness"]
+# Name of the file: bodies in FreeCAD
+PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS]}
 
 
 def check():
@@ -24,15 +27,18 @@ def check():
     for obj in doc.Objects:
         if "Invalid" in obj.State:
             problems.append(f"{obj.Label}: {obj.getStatusString()}")
-    for name, label in PARTS.items():
-        shape = doc.getObject(name).Shape
-        if shape.isNull() or not shape.isValid() or len(shape.Solids) != 1:
-            problems.append(f"{label}: must be one valid solid")
+    for label, names in PARTS.items():
+        shapes = [doc.getObject(name).Shape for name in names]
+        if any(s.isNull() or not s.isValid() or len(s.Solids) != 1 for s in shapes):
+            problems.append(f"{label}: each part must be one valid solid")
             continue
+        shape = Part.makeCompound(shapes)
+        if label == "Caps":  # printed with the logo down, no support needed
+            shape.rotate(FreeCAD.Vector(), FreeCAD.Vector(1, 0, 0), 180)
         path = os.path.join(HERE, f"alarm-clock-{label}.3mf")
         if os.environ.get("EXPORT"):
             MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.05, AngularDeflection=0.2).write(path)
-            if name == "Body":
+            if label == "Body":
                 shape.exportStep(path.replace(".3mf", ".step"))
         mesh = Mesh.Mesh(path)
         if not mesh.isSolid():

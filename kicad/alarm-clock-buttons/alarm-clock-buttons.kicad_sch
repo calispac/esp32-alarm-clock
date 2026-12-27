@@ -937,295 +937,156 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Switch:SW_Push_Dual"
-			(pin_names
-				(offset 1.016)
+		(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 				(hide yes)
 			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "SW"
-				(at 0 7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SW_Push_Dual"
-				(at 0 -6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Push button switch, generic, symbol, four pins"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "switch normally-open pushbutton push-button"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "SW_Push_Dual_0_1"
-				(circle
-					(center -2.032 2.54)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -2.032 -2.54)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 3.81) (xy 0 5.588)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 3.048) (xy 0 3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.032) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.016) (xy 0 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0.508) (xy 0 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -0.508) (xy 0 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 2.54)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 -2.54)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 3.81) (xy -2.54 3.81)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -1.27) (xy -2.54 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 2.54)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 2.54)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "SW_Push_Dual_1_1"
-				(rectangle
-					(start -3.175 5.715)
-					(end 3.175 -4.445)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(embedded_fonts no)
 		)
+		(property "Datasheet" "~"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 		(symbol "power:GND"
 			(power)
 			(pin_numbers
@@ -1327,10 +1188,6 @@
 			)
 			(embedded_fonts no)
 		)
-	)
-	(no_connect
-		(at 176.53 132.08)
-		(uuid "be633a08-a99d-465c-8a1c-b96d124f786b")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1789,8 +1646,8 @@
 		(uuid "9303b345-3512-40ba-818d-136940983e95")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 59.69 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 59.69 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1814,7 +1671,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 59.69 121.92 0)
 			(effects
 				(font
@@ -1832,7 +1689,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 59.69 129.54 0)
 			(effects
 				(font
@@ -1843,12 +1700,6 @@
 		)
 		(pin "2"
 			(uuid "8b8a4a17-507e-48a0-9c67-6e281832a424")
-		)
-		(pin "4"
-			(uuid "cca53439-48e0-47e5-bade-133ac094bb37")
-		)
-		(pin "3"
-			(uuid "6bfb136e-afa7-4b86-931d-238152e3364e")
 		)
 		(pin "1"
 			(uuid "016013af-55f8-4bd6-bd13-aacbe0c84cfa")
@@ -1960,8 +1811,8 @@
 		(uuid "2e57d545-a973-4263-b188-a9a22f9f7108")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 156.21 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 156.21 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1985,7 +1836,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 156.21 121.92 0)
 			(effects
 				(font
@@ -2003,7 +1854,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 156.21 129.54 0)
 			(effects
 				(font
@@ -2014,12 +1865,6 @@
 		)
 		(pin "2"
 			(uuid "a6161f11-fe24-44b7-be77-5f75b5ce6c25")
-		)
-		(pin "4"
-			(uuid "71be6c31-dedb-4723-9378-915632837ee5")
-		)
-		(pin "3"
-			(uuid "50187ce4-ff66-47d9-8541-3d604251598a")
 		)
 		(pin "1"
 			(uuid "6c02d231-50c2-4988-a4c4-08686dcfc232")
@@ -2140,8 +1985,8 @@
 		(uuid "c835eb49-df73-4315-b1cf-3ab4c8bdf741")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 107.95 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 107.95 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2165,7 +2010,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 107.95 121.92 0)
 			(effects
 				(font
@@ -2183,7 +2028,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 107.95 129.54 0)
 			(effects
 				(font
@@ -2194,12 +2039,6 @@
 		)
 		(pin "2"
 			(uuid "e2ba1f91-694f-4016-a2e8-4c748e3a0251")
-		)
-		(pin "4"
-			(uuid "96511978-fafe-4409-8658-1ce1bc6981bc")
-		)
-		(pin "3"
-			(uuid "45827e60-e3d0-4eae-8ff4-79e7af606c46")
 		)
 		(pin "1"
 			(uuid "2eec780c-b583-4e12-bced-6f9ec7a705c3")
@@ -2311,10 +2150,6 @@
 		)
 		(uuid "96654cf5-703b-4bd0-95aa-e9c1e30f9af4")
 	)
-	(no_connect
-		(at 186.69 132.08)
-		(uuid "f7cf3213-b173-45aa-a609-e157c3b1157b")
-	)
 	(wire
 		(pts
 			(xy 102.87 115.57) (xy 102.87 127)
@@ -2404,10 +2239,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2a7dd1ac-b4b0-43dc-b9ea-a52d65bb670b")
-	)
-	(no_connect
-		(at 137.16 132.08)
-		(uuid "cd31835f-668a-4bad-a47f-03853420da65")
 	)
 	(label "KEY_7"
 		(at 168.91 132.08 0)
@@ -2569,10 +2400,6 @@
 		)
 		(uuid "5fcb3378-8fe6-4d68-88c8-9edb4cc773a0")
 	)
-	(no_connect
-		(at 30.48 132.08)
-		(uuid "6d75620b-b731-4f92-afc3-9da37ba84350")
-	)
 	(wire
 		(pts
 			(xy 190.5 142.24) (xy 190.5 138.43)
@@ -2662,8 +2489,8 @@
 		(uuid "d5c57904-f67b-48e3-af07-ef86936e51a4")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 83.82 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 83.82 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2687,7 +2514,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 83.82 121.92 0)
 			(effects
 				(font
@@ -2705,7 +2532,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 83.82 129.54 0)
 			(effects
 				(font
@@ -2716,12 +2543,6 @@
 		)
 		(pin "2"
 			(uuid "0c2b341b-64b8-4df6-a2c6-7ea8fdb707f6")
-		)
-		(pin "4"
-			(uuid "ceab09c8-5388-4016-9e02-e2d0902387f1")
-		)
-		(pin "3"
-			(uuid "12bbd0e7-cd00-44ed-ae11-7a6ae99d5ac5")
 		)
 		(pin "1"
 			(uuid "66ab3f98-9dc7-4e57-9fd9-aaba260e5328")
@@ -2736,8 +2557,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 132.08 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 132.08 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2761,7 +2582,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 132.08 121.92 0)
 			(effects
 				(font
@@ -2779,7 +2600,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 132.08 129.54 0)
 			(effects
 				(font
@@ -2790,12 +2611,6 @@
 		)
 		(pin "2"
 			(uuid "044e7f64-d4ee-4d26-935b-8a66f392d3f1")
-		)
-		(pin "4"
-			(uuid "10d8f6c6-f580-4794-b14b-e9f48ffff3ce")
-		)
-		(pin "3"
-			(uuid "549e82a2-e64b-45c7-aba4-3948731e2c2e")
 		)
 		(pin "1"
 			(uuid "c6f1baaf-5583-4bd1-ba05-04a0aee07095")
@@ -2846,8 +2661,8 @@
 		(uuid "057f2683-bbee-4575-9a89-a7e7f49f5a96")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 181.61 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 181.61 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2871,7 +2686,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 181.61 121.92 0)
 			(effects
 				(font
@@ -2889,7 +2704,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 181.61 129.54 0)
 			(effects
 				(font
@@ -2900,12 +2715,6 @@
 		)
 		(pin "2"
 			(uuid "9a3aa37f-94f9-4daa-87fa-79c4a57529d6")
-		)
-		(pin "4"
-			(uuid "172cd50e-27a3-4ef4-85ff-a14bc4293f36")
-		)
-		(pin "3"
-			(uuid "d87662de-5fab-4a1c-b817-a1ddca4f5eb4")
 		)
 		(pin "1"
 			(uuid "76075cf1-725d-415a-bb3f-3de8ba43311b")
@@ -3221,10 +3030,6 @@
 		)
 		(uuid "710e8ebb-b544-46e7-8cb6-e43e5ac766c7")
 	)
-	(no_connect
-		(at 78.74 132.08)
-		(uuid "76cdaf3c-296a-4021-b180-1589342a453d")
-	)
 	(wire
 		(pts
 			(xy 40.64 115.57) (xy 40.64 127)
@@ -3399,8 +3204,8 @@
 		(uuid "31d653f2-2ee4-4826-8a01-89a35314a121")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push_Dual")
-		(at 35.56 129.54 0)
+		(lib_id "Switch:SW_Push")
+		(at 35.56 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3424,7 +3229,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 35.56 121.92 0)
 			(effects
 				(font
@@ -3442,7 +3247,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, symbol, four pins"
+		(property "Description" "Push button TS-D001, 6 x 6 mm, 10 mm high, round stem"
 			(at 35.56 129.54 0)
 			(effects
 				(font
@@ -3453,12 +3258,6 @@
 		)
 		(pin "2"
 			(uuid "7cc80432-bd93-43f0-b9f8-a3d1be573204")
-		)
-		(pin "4"
-			(uuid "d564e368-d143-42a0-aff1-2a96dd90a4a7")
-		)
-		(pin "3"
-			(uuid "61fe8d22-9191-4ac9-b16f-6f162b52972c")
 		)
 		(pin "1"
 			(uuid "8fce378f-2d9f-4258-865e-11afc18acb66")
@@ -3598,10 +3397,6 @@
 		)
 		(uuid "eb6e377c-447a-44c4-a609-f7b5a400b49c")
 	)
-	(no_connect
-		(at 54.61 132.08)
-		(uuid "448f7974-ff74-4ffa-8bcd-d976c3ec8e34")
-	)
 	(junction
 		(at 22.86 104.14)
 		(diameter 0)
@@ -3722,10 +3517,6 @@
 		(color 0 0 0 0)
 		(uuid "27c17b0a-2724-48e5-be2e-be5caeb2abae")
 	)
-	(no_connect
-		(at 88.9 132.08)
-		(uuid "6bf37680-7a6e-4953-82cd-2f970b7b6500")
-	)
 	(rectangle
 		(start 12.7 95.25)
 		(end 195.58 149.86)
@@ -3747,10 +3538,6 @@
 			(type default)
 		)
 		(uuid "38f283f5-5f15-40e0-bc87-f80e2c701967")
-	)
-	(no_connect
-		(at 161.29 132.08)
-		(uuid "ccec93fc-8389-4b88-a8e6-eb94802ae83f")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3830,10 +3617,6 @@
 		)
 		(uuid "08682778-dd5c-427f-95df-337a747e806e")
 	)
-	(no_connect
-		(at 64.77 132.08)
-		(uuid "95b97519-2eb0-439d-873b-95fab017bec6")
-	)
 	(wire
 		(pts
 			(xy 168.91 132.08) (xy 168.91 129.54)
@@ -3853,14 +3636,6 @@
 			(type default)
 		)
 		(uuid "0e134b54-1d8c-42fc-bbe0-d0be5b2679d6")
-	)
-	(no_connect
-		(at 102.87 132.08)
-		(uuid "c570c0f4-4dd4-4f37-bab4-12cd25397020")
-	)
-	(no_connect
-		(at 151.13 132.08)
-		(uuid "1bd09aae-59c2-4573-80a2-963e5c06679a")
 	)
 	(wire
 		(pts
@@ -3985,10 +3760,6 @@
 		)
 		(uuid "5c312c32-8b16-4a2f-a6c4-c729eb1870b6")
 	)
-	(no_connect
-		(at 113.03 132.08)
-		(uuid "8b6e9b5e-3534-41bc-9569-c90c9493c9b7")
-	)
 	(wire
 		(pts
 			(xy 190.5 127) (xy 190.5 138.43)
@@ -4009,10 +3780,6 @@
 		)
 		(uuid "78de1510-6309-482b-a34b-26e796e917a1")
 	)
-	(no_connect
-		(at 40.64 132.08)
-		(uuid "e809de5b-720d-4874-b0ae-62d3398521a3")
-	)
 	(wire
 		(pts
 			(xy 111.76 115.57) (xy 113.03 115.57)
@@ -4032,10 +3799,6 @@
 			(type default)
 		)
 		(uuid "5787e905-ceb3-4fdc-a816-b4d93b084c06")
-	)
-	(no_connect
-		(at 127 132.08)
-		(uuid "db6d4b8b-6a1b-4579-929e-0e52292c865e")
 	)
 	(symbol
 		(lib_name "Buttons_Cable")

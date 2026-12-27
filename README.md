@@ -28,7 +28,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Small 4 to 8 ohm speaker | not on the schematics |
-| 7 | Momentary push button, C&K PVA1 **OA** H1 (the EE version latches: do not use it) | SW1 to SW7 |
+| 7 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW7 |
 | 9 | 1 kohm resistor | R2 to R9, R12 |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 |
 | 2 | 220 ohm resistor | R11, R13 |
@@ -45,7 +45,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
 | 12 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate) | H1 to H4 |
 | 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
-| 1 | 3D-printed enclosure: body and closing (back plate) | `3d/*.3mf` |
+| 1 | 3D-printed enclosure: body, closing (back plate) and 7 button caps | `3d/*.3mf` |
 
 The current firmware also expects an analog keypad and a light sensor, which are not on the boards.
 
@@ -59,17 +59,18 @@ The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the pla
 2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
 3. Plug the LCD into its socket and screw it to the spacers.
 4. Glue the speaker behind the grille.
-5. Screw the buttons board under the top of the enclosure, with the hex key through the open back.
+5. Put the caps in their holes from the inside, in the order of the labels on the buttons board. Screw the buttons board
+   under them, with the hex key through the open back.
 6. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
 7. Screw in the main board, then plug in the ESP32 (USB towards the speaker), the amplifier and the DHT22.
 8. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
    pulled out. Close the back plate.
 
-The keys are part of the enclosure: thin tongues that bend and press the buttons, with engraved logos.
+![The caps](docs/caps.png)
 
-![The keys](docs/keys.png)
-
-If your buttons have another height, change it in the `Boards` spreadsheet of the FreeCAD model: the screw posts follow.
+The caps sit on the stems of the buttons. A collar keeps them in the enclosure and stops them from turning. **Print one cap
+first**: its hole is made for a stem of 3.5 mm. To change the diameter of the stem or the height of the buttons (12 and 13 mm
+also fit), use the `Boards` spreadsheet of the FreeCAD model: the caps and the screw posts follow.
 
 **Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate and
 **unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
@@ -165,6 +166,7 @@ pull request. It also runs these two checks when the files change:
 
 - The two pin rows of your ESP32 board: they are 25.4 mm apart here.
 - The LCD: its front must be 21.5 mm in front of the main board (11 mm spacers).
+- The push buttons: the pins must be 6.5 x 4.5 mm apart, and the stem 3.5 mm in diameter.
 - The speaker: there is room for 50 mm in diameter and 30 mm in depth.
 
 The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per button.
