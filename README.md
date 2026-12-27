@@ -47,9 +47,10 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
 | 2 | 1x10 female header, 2.54 mm, and 10 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
 | 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
-| 16 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate, 4 for the speaker) | H1 to H4 |
+| 14 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 for the main board, 2 for the buttons board, 4 for the back plate, 4 for the speaker) | H1 to H4 |
+| 2 | M3 x 16 mm hex socket screw, for the spacers of the buttons board | H1, H4 |
 | 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
-| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar and the speaker ring | `3d/*.3mf` |
+| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar, the speaker ring and 2 spacers | `3d/*.3mf` |
 | 4 | Adhesive rubber pad, 10 mm in diameter, **3 mm thick or more** | not on the schematics |
 
 ## Assembly
@@ -62,17 +63,21 @@ The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the pla
 2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
 3. Plug the LCD into its socket and screw it to the spacers.
 4. Solder two wires to the speaker and put the ring over its magnet, with the slot over the terminals. Bring both in
-   through the middle of the enclosure, then slide them sideways under the screw post, into the round collar behind the
+   through the middle of the enclosure, then slide them sideways under the screw posts, into the round collar behind the
    grille. Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
-5. Put the caps and the snooze bar in their holes from the inside, in the order of the labels on the buttons board.
-   Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next. The front row is Set, the
-   snooze bar, Brightness.
-   Screw the buttons board under them, with the hex key through the open back.
-6. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
-7. Screw in the main board, then plug in the ESP32 (USB towards the speaker), the amplifier and the DHT22.
-8. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
+5. Screw in the main board, **without the ESP32, the amplifier and the DHT22**. It does not fit past the buttons board, so it
+   goes first.
+6. Turn the clock upside down. Put the caps and the snooze bar in their holes from the inside, in the order of the labels
+   on the buttons board. Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next. The front
+   row is Set, the snooze bar, Brightness.
+7. Slide the buttons board under them. On the side of the speaker, screw it to the two posts. On the side of the screen, put
+   a printed spacer between the board and the enclosure at each hole, and use the 16 mm screws. The hex key goes in
+   through the open back.
+8. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3. Then plug in the ESP32
+   (USB towards the speaker), the amplifier and the DHT22.
+9. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
    pulled out. Close the back plate.
-9. Stick the 4 pads in the round recesses under the clock. The recesses are 2 mm deep.
+10. Stick the 4 pads in the round recesses under the clock. The recesses are 2 mm deep.
 
 ![The caps and the snooze bar](docs/caps.png)
 

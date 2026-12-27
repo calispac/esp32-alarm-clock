@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CAPS = ["VolumeDown", "VolumeUp", "Previous", "PlayStop", "Next", "Set", "Brightness"]
 # Name of the file: bodies in FreeCAD
 PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS] + ["SnoozeBar"],
-         "SpeakerRing": ["SpeakerRing"]}
+         "SpeakerRing": ["SpeakerRing"], "Spacers": ["Spacer1", "Spacer2"]}
 
 
 def check():
