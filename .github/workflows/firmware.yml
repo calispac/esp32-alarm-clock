@@ -27,3 +27,19 @@ jobs:
         run: |
           cp include/secrets.example.h include/secrets.h
           pio run
+
+  esphome:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: esphome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install esphome==2026.12.2
+      - name: Compile the prototype
+        run: |
+          sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" secrets.example.yaml > secrets.yaml
+          esphome compile alarm-clock.yaml

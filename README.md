@@ -10,6 +10,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | Folder | Content |
 |---|---|
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
+| [`esphome/`](esphome) | ESPHome prototype for Home Assistant (no alarms yet) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Schematic and PCB (KiCad) |
 
@@ -49,6 +50,30 @@ pio device monitor
 
 `secrets.h` is ignored by git. Never commit it.
 
+## Try the ESPHome prototype
+
+This prototype may replace the C++ firmware. It uses the same wiring and tests the sound, screen,
+buttons and DHT22 on the ESP-WROOM-32 board. It has no alarms yet.
+
+```sh
+pip install esphome
+cd esphome
+cp secrets.example.yaml secrets.yaml   # then enter your own values
+esphome run alarm-clock.yaml           # first time: with the board plugged in by USB
+```
+
+`secrets.yaml` is ignored by git. Never commit it.
+
+| Button | Action |
+|---|---|
+| Source, Play | Start or stop the radio |
+| Volume up, down | Change the volume |
+| Tune up, down | Next or previous station |
+| Snooze | Dim the screen |
+
+If a button does nothing, press it and read the `keypad` value in the log, then adjust its range in
+`alarm-clock.yaml`.
+
 ## Tests
 
 Unit tests run on your computer, without a board. You need a C++ compiler (such as g++).
@@ -58,7 +83,8 @@ cd firmware
 pio test -e native
 ```
 
-GitHub Actions runs these tests and builds the firmware on every pull request.
+GitHub Actions runs these tests and builds the firmware and the ESPHome prototype on every
+pull request.
 
 ## Firmware pinout
 
