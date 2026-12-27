@@ -155,4 +155,4 @@ parts on it. Check above all that the two pin rows of your ESP32 board fit: they
 
 ## License
 
-GPL v3, see [LICENSE](LICENSE). The Adafruit files in `kicad/adafruit/` keep their own license.
+GPL v3, see [LICENSE](LICENSE).
