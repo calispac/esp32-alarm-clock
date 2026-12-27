@@ -48,6 +48,9 @@
 | R8 | A j49 | A rail + (column 49) |
 | SW6 | A j55 | A rail − (column 55) |
 | Next | ESP32 D23 | A j53 |
+| R10b | A e40 | A rail + (column 40) |
+| SW8 | A j42 | A rail − (column 42) |
+| Snooze | ESP32 VP | A j44 |
 | Amplifier VIN | B f5 | B rail + (column 5) |
 | Amplifier GND | B f6 | B rail − (column 6) |
 | Amplifier DIN | ESP32 D25 | B f9 |

@@ -31,6 +31,9 @@ C8 has a direction: the stripe is the minus side.
 
 ## 2. Buttons
 
+The snooze bar of the clock presses three buttons in parallel. One is enough here (SW8), on the pin marked **VP** (GPIO 36).
+R10b and C8b are R10 and C8 of the buttons board: the main board has its own R10 and C8.
+
 ![Button wiring](2-buttons.svg)
 
 ## 3. Sound
