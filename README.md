@@ -64,6 +64,9 @@ esphome run alarm-clock.yaml           # first time: with the board plugged in b
 
 `secrets.yaml` is ignored by git. Never commit it.
 
+The clock gets its time and time zone from Home Assistant. If you live outside Switzerland, also set
+`timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
+
 | Button | Action |
 |---|---|
 | Source, Play | Start or stop the radio |

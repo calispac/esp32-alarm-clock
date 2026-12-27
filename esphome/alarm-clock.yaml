@@ -1,6 +1,10 @@
 # Bench prototype for the ESP-WROOM-32 board, wired like firmware/src/main.cpp.
 # Alarms are not implemented yet: do not rely on it to wake you up.
 
+substitutions:
+  # Your time zone, used until Home Assistant sends its own.
+  timezone: Europe/Zurich
+
 esphome:
   name: alarm-clock
   friendly_name: Alarm Clock
@@ -31,14 +35,13 @@ ota:
 network:
   enable_high_performance: false
 
-# Time comes from Home Assistant on the local network. The internet time server
-# keeps the clock right when Home Assistant is down.
+# Time and time zone come from Home Assistant on the local network. The internet
+# time server keeps the clock right when Home Assistant is down.
 time:
   - platform: homeassistant
-    timezone: Europe/Zurich
   - platform: sntp
     id: clock_time
-    timezone: Europe/Zurich
+    timezone: ${timezone}
     servers: ch.pool.ntp.org
 
 # --- Sound -------------------------------------------------------------------
