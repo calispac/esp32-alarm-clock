@@ -15,7 +15,7 @@ import Part
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAPS = ["OnOff", "Set", "VolumeUp", "VolumeDown", "Previous", "Next", "Brightness"]
 # Name of the file: bodies in FreeCAD
-PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS]}
+PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS] + ["SnoozeBar"]}
 
 
 def check():

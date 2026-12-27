@@ -187,7 +187,7 @@ script:
 
 # --- Buttons -----------------------------------------------------------------
 
-# Each button connects its pin to GND. GPIO34 and GPIO35 have no internal pull-up:
+# Each button connects its pin to GND. GPIO34, GPIO35 and GPIO36 have no internal pull-up:
 # they need a resistor to 3.3 V (never 5 V).
 binary_sensor:
   - platform: gpio
@@ -281,6 +281,17 @@ binary_sensor:
                   // Dim by a quarter, then back to full.
                   float level = id(backlight).remote_values.get_brightness() - 0.25f;
                   return level < 0.2f ? 1.0f : level;
+  # Three push buttons in parallel under a long bar.
+  - platform: gpio
+    id: button_snooze
+    pin: {number: GPIO36, mode: INPUT, inverted: true}
+    filters: *debounce
+    on_press:
+      - if:
+          condition:
+            script.is_running: ring_alarm
+          then:
+            - script.execute: snooze_alarm
 
 sensor:
   - platform: dht
