@@ -49,6 +49,17 @@ pio device monitor
 
 `secrets.h` is ignored by git. Never commit it.
 
+## Tests
+
+Unit tests run on your computer, without a board. You need a C++ compiler (such as g++).
+
+```sh
+cd firmware
+pio test -e native
+```
+
+GitHub Actions runs these tests and builds the firmware on every pull request.
+
 ## Firmware pinout
 
 | Function | GPIO |
