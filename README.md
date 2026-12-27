@@ -111,12 +111,15 @@ pull request.
 
 **Do not manufacture the PCB as it is.**
 
-- The buttons (R3 to R9) and the DHT22 data line (R2) are pulled up to 5 V, but ESP32 pins only accept 3.3 V.
+- The PCB does not follow the schematic yet. In the schematic, the buttons are pulled up to 3.3 V and Next
+  (SW6) is on GPIO 23. On the PCB, they are still pulled up to 5 V, which ESP32 pins do not accept, and
+  Next is still on GPIO 12, which can stop the ESP32 from starting.
+- The DHT22 data line (R2) is still pulled up to 5 V.
 - Pin 3 of J5 is connected to 5 V. On common 30-pin ESP32 boards, this pin is GPIO39 (VN).
 - The amplifier connector J2 is not connected on the PCB.
-- The C++ firmware reads one analog keypad, while the PCB has seven separate buttons. The ESPHome
-  prototype uses the button pins of the PCB, except Next.
-- The Next button (SW6) is on GPIO 12. Its pull-up can stop the ESP32 from starting: move it to GPIO 23.
+- The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per
+  button.
+- BCLK and LRC of the amplifier are swapped between the schematic (26, 27) and both firmwares (27, 26).
 - `kicad/alarm-clock-buttons` is an empty project.
 
 ## License
