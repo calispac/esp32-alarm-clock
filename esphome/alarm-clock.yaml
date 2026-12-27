@@ -1,10 +1,22 @@
 # Bench prototype for the ESP-WROOM-32 board. Wired like firmware/src/main.cpp, except
 # the buttons: each one has its own pin.
-# Alarms are not implemented yet: do not rely on it to wake you up.
+# Not tried on the real clock yet: keep another alarm clock for now.
 
 substitutions:
   # Your time zone, used until Home Assistant sends its own.
   timezone: Europe/Zurich
+  # Your radio stations, as many as you like: name on the screen (up to 16 letters), then MP3 stream address.
+  stations:
+    Premiere: http://stream.srg-ssr.ch/srgssr/la-1ere/mp3/128
+    Espace 2: http://stream.srg-ssr.ch/srgssr/espace-2/mp3/128
+    Couleur 3: http://stream.srg-ssr.ch/srgssr/couleur3/mp3/128
+    Option Musique: http://stream.srg-ssr.ch/srgssr/option-musique/mp3/128
+    Swiss Classic: http://stream.srg-ssr.ch/srgssr/rsc_fr/mp3/128
+    Swiss Jazz: http://stream.srg-ssr.ch/srgssr/rsj/mp3/128
+    Swiss Pop: http://stream.srg-ssr.ch/srgssr/rsp/mp3/128
+
+packages:
+  alarms: !include alarms.yaml
 
 esphome:
   name: alarm-clock
@@ -12,9 +24,15 @@ esphome:
   includes:
     - <esp_sntp.h>
     - lcd_text.h
+    - alarm_days.h
+  on_boot:
+    # Lets the alarm notice that the radio is silent, whatever the reason.
+    - lambda: id(amplifier).add_audio_output_callback([](uint32_t, int64_t) { id(last_sound) = millis(); });
 
 esp32:
   board: esp32dev
+  # Stopping a radio that does not answer can block for several seconds: do not reboot during an alarm.
+  watchdog_timeout: 30s
   framework:
     type: esp-idf
     sdkconfig_options:
@@ -83,7 +101,14 @@ speaker:
 # Makes the clock a speaker in Music Assistant (2.11 or newer).
 sendspin:
 
+# The alarm plays this when the radio does not work.
+audio_file:
+  - id: beep
+    file: beep.wav
+
 media_source:
+  - platform: audio_file
+    id: local_sound
   - platform: audio_http
     id: direct_radio
     buffer_size: 20000
@@ -105,7 +130,7 @@ media_player:
     media_pipeline:
       speaker: amplifier
       format: MP3
-      sources: [direct_radio, music_assistant]
+      sources: [direct_radio, music_assistant, local_sound]
 
 select:
   - platform: template
@@ -113,15 +138,7 @@ select:
     name: Station
     optimistic: true
     restore_value: true
-    # Same order as the URLs in play_station.
-    options:
-      - Premiere
-      - Espace 2
-      - Couleur 3
-      - Option Musique
-      - Swiss Classic
-      - Swiss Jazz
-      - Swiss Pop
+    options: ${stations.keys() | list}
     on_value:
       - if:
           condition:
@@ -136,15 +153,7 @@ script:
       - media_player.play_media:
           id: radio
           media_url: !lambda |-
-            static const char *const URLS[] = {
-                "http://stream.srg-ssr.ch/srgssr/la-1ere/mp3/128",
-                "http://stream.srg-ssr.ch/srgssr/espace-2/mp3/128",
-                "http://stream.srg-ssr.ch/srgssr/couleur3/mp3/128",
-                "http://stream.srg-ssr.ch/srgssr/option-musique/mp3/128",
-                "http://stream.srg-ssr.ch/srgssr/rsc_fr/mp3/128",
-                "http://stream.srg-ssr.ch/srgssr/rsj/mp3/128",
-                "http://stream.srg-ssr.ch/srgssr/rsp/mp3/128",
-            };
+            static const char *const URLS[] = {"${stations.values() | join('", "')}"};
             return URLS[id(station).active_index().value_or(0)];
   - id: toggle_radio
     then:
@@ -155,6 +164,26 @@ script:
             - script.execute: play_station
           else:
             - media_player.stop: radio
+  # The next three are used by alarms.yaml.
+  - id: wake_up
+    then:
+      - light.turn_on:
+          id: backlight
+          brightness: 100%
+      - media_player.unmute: radio
+      - media_player.volume_set:
+          id: radio
+          volume: !lambda return id(alarm_volume).state / 100;
+      - script.execute: play_station
+  - id: play_beep
+    then:
+      - media_player.stop: radio
+      - media_player.play_media:
+          id: radio
+          media_url: audio-file://beep
+  - id: stop_sound
+    then:
+      - media_player.stop: radio
 
 # --- Buttons -----------------------------------------------------------------
 
@@ -167,47 +196,91 @@ binary_sensor:
     filters: &debounce
       - delayed_on: 20ms
     on_press:
-      - script.execute: toggle_radio
-  # Reserved for the alarm settings. The log shows when it is pressed.
+      - if:
+          condition:
+            or:
+              - script.is_running: ring_alarm
+              - script.is_running: snooze_alarm
+          then:
+            - script.execute: stop_alarm
+          else:
+            - if:
+                condition:
+                  lambda: return id(alarm_page) > 0;
+                then:
+                  - script.execute: toggle_alarm
+                else:
+                  - script.execute: toggle_radio
   - platform: gpio
     id: button_set
     pin: {number: GPIO35, mode: INPUT, inverted: true}
     filters: *debounce
+    on_press:
+      - script.execute: next_alarm_page
   - platform: gpio
     id: button_volume_up
     pin: {number: GPIO32, mode: INPUT_PULLUP, inverted: true}
     filters: *debounce
     on_press:
-      - media_player.volume_up: radio
+      - if:
+          condition: &alarm_uses_buttons
+            or:
+              - script.is_running: ring_alarm
+              - lambda: return id(alarm_page) > 0;
+          then:
+            - script.execute: {id: move_alarm, minutes: 60}
+          else:
+            - media_player.volume_up: radio
   - platform: gpio
     id: button_volume_down
     pin: {number: GPIO33, mode: INPUT_PULLUP, inverted: true}
     filters: *debounce
     on_press:
-      - media_player.volume_down: radio
+      - if:
+          condition: *alarm_uses_buttons
+          then:
+            - script.execute: {id: move_alarm, minutes: -60}
+          else:
+            - media_player.volume_down: radio
   - platform: gpio
     id: button_previous
     pin: {number: GPIO14, mode: INPUT_PULLUP, inverted: true}
     filters: *debounce
     on_press:
-      - select.previous: station
+      - if:
+          condition: *alarm_uses_buttons
+          then:
+            - script.execute: {id: move_alarm, minutes: -1}
+          else:
+            - select.previous: station
   - platform: gpio
     id: button_next
     pin: {number: GPIO23, mode: INPUT_PULLUP, inverted: true}
     filters: *debounce
     on_press:
-      - select.next: station
+      - if:
+          condition: *alarm_uses_buttons
+          then:
+            - script.execute: {id: move_alarm, minutes: 1}
+          else:
+            - select.next: station
   - platform: gpio
     id: button_brightness
     pin: {number: GPIO13, mode: INPUT_PULLUP, inverted: true}
     filters: *debounce
     on_press:
-      - light.turn_on:
-          id: backlight
-          brightness: !lambda |-
-            // Dim by a quarter, then back to full.
-            float level = id(backlight).remote_values.get_brightness() - 0.25f;
-            return level < 0.2f ? 1.0f : level;
+      - if:
+          condition:
+            script.is_running: ring_alarm
+          then:
+            - script.execute: snooze_alarm
+          else:
+            - light.turn_on:
+                id: backlight
+                brightness: !lambda |-
+                  // Dim by a quarter, then back to full.
+                  float level = id(backlight).remote_values.get_brightness() - 0.25f;
+                  return level < 0.2f ? 1.0f : level;
 
 sensor:
   - platform: dht
@@ -289,7 +362,36 @@ display:
     rs_pin: GPIO19
     enable_pin: GPIO18
     data_pins: [GPIO5, GPIO17, GPIO16, GPIO4]
+    user_characters:
+      - position: 0  # bell
+        data: [0b00100, 0b01110, 0b01110, 0b01110, 0b11111, 0b00000, 0b00100, 0b00000]
     lambda: |-
+      // Alarm settings, opened by the Set button.
+      if (id(alarm_page) > 0) {
+        bool second = id(alarm_page) > 2;
+        uint8_t days = second ? id(alarm_2_days) : id(alarm_1_days);
+        it.printf(0, 0, "Alarm %d", second ? 2 : 1);
+        if (id(alarm_page) % 2 == 1) {
+          // Time page, such as "Alarm 1    07:00" and "On       MTWTF--".
+          auto *time = second ? id(alarm_2_time) : id(alarm_1_time);
+          bool on = second ? id(alarm_2).state : id(alarm_1).state;
+          it.printf(11, 0, "%02d:%02d", time->hour, time->minute);
+          it.print(0, 1, on ? "On" : "Off");
+          for (int i = 0; i < 7; i++)
+            it.printf(9 + i, 1, "%c", days & alarm_day_bit(i) ? "MTWTFSS"[i] : '-');
+        } else {
+          // Days page, such as "Alarm 1 Wed: yes" and " M T[W]T F - - ".
+          static const char *const NAMES[] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+          int selected = id(selected_day);
+          it.printf(8, 0, "%s: %s", NAMES[selected], days & alarm_day_bit(selected) ? "yes" : "no");
+          for (int i = 0; i < 7; i++)
+            it.printf(1 + 2 * i, 1, "%c", days & alarm_day_bit(i) ? "MTWTFSS"[i] : '-');
+          it.print(2 * selected, 1, "[");
+          it.print(2 * selected + 2, 1, "]");
+        }
+        return;
+      }
+
       bool direct = id(direct_radio).get_state() == media_source::MediaSourceState::PLAYING;
       bool music = !direct && id(radio).state == media_player::MEDIA_PLAYER_STATE_PLAYING;
 
@@ -306,9 +408,13 @@ display:
         it.strftime(0, 0, "%d/%m/%Y %H:%M", now);
       }
 
-      // Second line: what is playing, or humidity and temperature.
-      if (direct) {
-        it.print(0, 1, id(station).current_option());
+      // Second line: alarm, what is playing, or humidity and temperature.
+      if (id(ring_alarm).is_running()) {
+        it.print(0, 1, "Wake up!");
+      } else if (id(snooze_alarm).is_running()) {
+        it.print(0, 1, "Snooze");
+      } else if (direct) {
+        it.print(0, 1, lcd_text(id(station).current_option()).c_str());
       } else if (music) {
         std::string song;
         for (const auto &part : {id(song_title).state, id(song_artist).state, id(song_album).state}) {
@@ -327,4 +433,12 @@ display:
       } else {
         // \xDF is the degree sign of the LCD.
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);
+        // Bell: an alarm will ring in the next 24 hours.
+        int minutes = now.hour * 60 + now.minute;
+        auto soon = [&](uint8_t days, auto *alarm) {
+          return alarm_rings_soon(days, alarm->hour * 60 + alarm->minute, now.day_of_week, minutes);
+        };
+        if (now.is_valid() && ((id(alarm_1).state && soon(id(alarm_1_days), id(alarm_1_time))) ||
+                               (id(alarm_2).state && soon(id(alarm_2_days), id(alarm_2_time)))))
+          it.print(15, 1, "\x08");  // user character 0
       }

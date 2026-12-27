@@ -1,0 +1,93 @@
+# alarms.yaml on a computer, with stand-ins for the clock's hardware. Run by test_alarms.py.
+
+substitutions:
+  snooze_time: 2s
+  radio_timeout_s: 3
+
+packages:
+  alarms: !include alarms.yaml
+
+esphome:
+  name: test-alarms
+  includes:
+    - alarm_days.h
+
+host:
+
+logger:
+
+api:
+
+time:
+  - platform: host
+    id: clock_time
+
+globals:
+  - id: radio_works
+    type: bool
+    initial_value: "true"
+  - id: radio_on
+    type: bool
+
+interval:
+  - interval: 200ms
+    then:
+      - lambda: if (id(radio_on) && id(radio_works)) id(last_sound) = millis();
+
+switch:
+  - platform: template
+    name: Radio works
+    restore_mode: DISABLED
+    lambda: return id(radio_works);
+    turn_on_action:
+      - lambda: id(radio_works) = true;
+    turn_off_action:
+      - lambda: id(radio_works) = false;
+
+# The log lines are what the test checks.
+script:
+  - id: wake_up
+    then:
+      - lambda: id(radio_on) = true;
+      - logger.log: "SOUND radio"
+  - id: play_beep
+    then:
+      - lambda: |-
+          id(radio_on) = false;
+          id(last_sound) = millis();
+      - logger.log: "SOUND beep"
+  - id: stop_sound
+    then:
+      - lambda: id(radio_on) = false;
+      - logger.log: "SOUND stop"
+
+binary_sensor:
+  - {platform: template, id: button_volume_up}
+  - {platform: template, id: button_volume_down}
+  - {platform: template, id: button_previous}
+  - {platform: template, id: button_next}
+
+button:
+  - platform: template
+    name: Set
+    on_press:
+      - script.execute: next_alarm_page
+  - platform: template
+    name: Hour up
+    on_press:
+      - script.execute: {id: move_alarm, minutes: 60}
+  - platform: template
+    name: Minute down
+    on_press:
+      - script.execute: {id: move_alarm, minutes: -1}
+  - platform: template
+    name: Hold minute down
+    on_press:
+      - lambda: id(button_previous).publish_state(true);
+      - script.execute: {id: move_alarm, minutes: -1}
+      - delay: 1s
+      - lambda: id(button_previous).publish_state(false);
+  - platform: template
+    name: Toggle
+    on_press:
+      - script.execute: toggle_alarm
