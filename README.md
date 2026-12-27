@@ -17,7 +17,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 
 | Qty | Part | Reference on the schematic |
 |---|---|---|
-| 1 | ESP32 development board (ESP32-WROOM-32) | J5, J6 |
+| 1 | ESP32-S NodeMCU development board (ESP-WROOM-32, USB-C) | J5, J6 |
 | 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
 | 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
@@ -31,7 +31,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | 2 | 1x16 female header, 2.54 mm | J5, J6 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
 | 4 | M2 screw | H1 to H4 |
-| 1 | 5 V USB power supply and cable | not on the schematic |
+| 1 | 5 V USB power supply and USB-C cable | not on the schematic |
 | 1 | 3D-printed enclosure: body, closing, speaker grid | `3d/*.3mf` |
 
 The current firmware also expects an analog keypad and a light sensor, which are not on the PCB.
