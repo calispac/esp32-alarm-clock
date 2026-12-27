@@ -1,6 +1,6 @@
 #!/bin/bash
-# Check the schematic (ERC), the PCB (DRC) and that both match. Needs Docker and jq.
-# Usage: check.sh [project folder]
+# Check the schematic (ERC), the PCB (DRC) and that both match, for every board. Needs Docker and jq.
+# Usage: check.sh [kicad folder]
 set -euo pipefail
 cd "${1:-$(dirname "$0")}"
 
@@ -11,21 +11,27 @@ run() { # run <report> <kicad-cli arguments>
 }
 
 reports=$(mktemp -d)
-run "$reports/erc.json" sch erc esp-alarm-clock.kicad_sch
-run "$reports/drc.json" pcb drc --schematic-parity esp-alarm-clock.kicad_pcb
+failed=0
+for board in esp-alarm-clock alarm-clock-buttons/alarm-clock-buttons; do
+  run "$reports/erc.json" sch erc "$board.kicad_sch"
+  run "$reports/drc.json" pcb drc --schematic-parity "$board.kicad_pcb"
 
-# KiCad reports a PCB that differs from its schematic as a warning: treat it as an error.
-problems=$(jq -r '
-  def line($check): "\($check) [\(.type)] \(.description): \([.items[].description] | join(" / "))";
-  (.sheets // [] | .[].violations[] | select(.severity == "error") | line("schematic")),
-  (.violations // [] | .[] | select(.severity == "error") | line("PCB")),
-  (.unconnected_items // [] | .[] | line("PCB")),
-  (.schematic_parity // [] | .[] | line("schematic/PCB mismatch"))
-' "$reports/erc.json" "$reports/drc.json")
+  # KiCad reports a PCB that differs from its schematic as a warning: treat it as an error.
+  problems=$(jq -r '
+    def line($check): "\($check) [\(.type)] \(.description): \([.items[].description] | join(" / "))";
+    (.sheets // [] | .[].violations[] | select(.severity == "error") | line("schematic")),
+    (.violations // [] | .[] | select(.severity == "error") | line("PCB")),
+    (.unconnected_items // [] | .[] | line("PCB")),
+    (.schematic_parity // [] | .[] | line("schematic/PCB mismatch"))
+  ' "$reports/erc.json" "$reports/drc.json")
 
-if [ -n "$problems" ]; then
-  echo "$problems"
-  echo "$(wc -l <<< "$problems") problems found."
-  exit 1
-fi
-echo "No problem found."
+  echo "== $board"
+  if [ -n "$problems" ]; then
+    echo "$problems"
+    echo "$(wc -l <<< "$problems") problems found."
+    failed=1
+  else
+    echo "No problem found."
+  fi
+done
+exit $failed
