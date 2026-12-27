@@ -12,7 +12,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | Folder | Content |
 |---|---|
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
-| [`esphome/`](esphome) | ESPHome prototype for Home Assistant (no alarms yet) |
+| [`esphome/`](esphome) | ESPHome prototype for Home Assistant |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Schematic and PCB (KiCad), see the [schematic as an image](docs/schematic.png) |
 
@@ -57,8 +57,8 @@ pio device monitor
 
 ## Try the ESPHome prototype
 
-This prototype may replace the C++ firmware. It tests the sound, screen, buttons and
-DHT22 on the ESP-WROOM-32 board. It has no alarms yet. The wiring is the same as the
+This prototype may replace the C++ firmware. It has the radio, two alarms, the screen, the buttons and the
+DHT22 on the ESP-WROOM-32 board. The alarms have not been tried on the real clock yet. The wiring is the same as the
 [C++ firmware](#firmware-pinout), except the buttons below.
 
 ```sh
@@ -74,17 +74,42 @@ The clock gets its time and time zone from Home Assistant. When it is down, the 
 time server, then your router (if the router provides the time). If you live outside Switzerland, also set
 `timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
 
+To choose your radio stations, edit the `stations` list at the top of `alarm-clock.yaml` before you flash:
+one line per station, with its name and the address of its MP3 stream. The list can have any length.
+
 Each button has its own pin and connects it to GND:
 
 | Button | GPIO | Action |
 |---|---|---|
 | On/Off | 34 | Start or stop the radio |
-| Set | 35 | None yet, reserved for the alarms |
+| Set | 35 | Show the weekday alarm, then the weekend alarm |
 | Volume up | 32 | Louder |
 | Volume down | 33 | Quieter |
 | Previous | 14 | Previous station |
 | Next | 23 | Next station |
 | Brightness | 13 | Dim the screen |
+
+### Alarms
+
+There is one alarm for Monday to Friday and one for Saturday and Sunday. Each has a time and a switch. Set them in
+Home Assistant, or with the buttons:
+
+| Button | With an alarm on the screen (after Set) | While an alarm rings |
+|---|---|---|
+| On/Off | Switch this alarm on or off | Stop (also during a snooze) |
+| Set | Next alarm, then back to the clock | Snooze for 9 minutes |
+| Volume up, down | Hour + or - (hold to go faster) | Snooze |
+| Previous, Next | Minute - or + (hold to go faster) | Snooze |
+| Brightness | Dim the screen | Snooze |
+
+- The alarm plays the selected station at the `Alarm volume` set in Home Assistant. If the radio is silent for 15
+  seconds, for example without Wi-Fi, the clock beeps instead. It stops by itself after one hour.
+- A bell on the screen means that an alarm will ring in the next 24 hours.
+- The settings survive a power cut, but the time does not: the clock has no battery. After a power cut **it cannot
+  ring until it gets the time** from the network. The screen then shows `Waiting for time`.
+- Stopping the radio in Home Assistant does not stop the alarm: use `Stop alarm`.
+
+The snooze time and the other delays are at the top of `alarms.yaml`.
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
@@ -103,6 +128,13 @@ Unit tests run on your computer, without a board. You need a C++ compiler (such 
 ```sh
 cd firmware
 pio test -e native
+```
+
+The ESPHome alarms are tested on Linux with a fake radio, by pressing the buttons and waiting for the sound:
+
+```sh
+cd esphome
+esphome compile test_alarms.yaml && python test_alarms.py
 ```
 
 GitHub Actions runs these tests and builds the firmware and the ESPHome prototype on every
