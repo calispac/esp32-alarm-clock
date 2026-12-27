@@ -58,8 +58,7 @@ tm Alarm::getNextAlarm(const tm &currentTime) {
   mktime(&nextAlarm);
 
   if ((this->isToday(currentTime)) &
-    ((this->hour) > currentTime.tm_hour) &
-    ((this->minute) > currentTime.tm_min)) {
+    (this->hour * 60 + this->minute > currentTime.tm_hour * 60 + currentTime.tm_min)) {
           return nextAlarm;
       }
 
