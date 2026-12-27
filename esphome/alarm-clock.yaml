@@ -345,11 +345,27 @@ display:
     lambda: |-
       // Alarm settings, opened by the Set button.
       if (id(alarm_page) > 0) {
-        bool weekend = id(alarm_page) == 2;
-        auto *alarm = weekend ? id(weekend_alarm_time) : id(weekday_alarm_time);
-        bool on = weekend ? id(weekend_alarm).state : id(weekday_alarm).state;
-        it.printf(0, 0, "%s    %02d:%02d", weekend ? "Sat-Sun" : "Mon-Fri", alarm->hour, alarm->minute);
-        it.printf(0, 1, "%-4sVol:h <>:min", on ? "On" : "Off");
+        bool second = id(alarm_page) > 2;
+        uint8_t days = second ? id(alarm_2_days) : id(alarm_1_days);
+        it.printf(0, 0, "Alarm %d", second ? 2 : 1);
+        if (id(alarm_page) % 2 == 1) {
+          // Time page, such as "Alarm 1    07:00" and "On       MTWTF--".
+          auto *time = second ? id(alarm_2_time) : id(alarm_1_time);
+          bool on = second ? id(alarm_2).state : id(alarm_1).state;
+          it.printf(11, 0, "%02d:%02d", time->hour, time->minute);
+          it.print(0, 1, on ? "On" : "Off");
+          for (int i = 0; i < 7; i++)
+            it.printf(9 + i, 1, "%c", days & alarm_day_bit(i) ? "MTWTFSS"[i] : '-');
+        } else {
+          // Days page, such as "Alarm 1 Wed: yes" and " M T[W]T F - - ".
+          static const char *const NAMES[] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+          int selected = id(selected_day);
+          it.printf(8, 0, "%s: %s", NAMES[selected], days & alarm_day_bit(selected) ? "yes" : "no");
+          for (int i = 0; i < 7; i++)
+            it.printf(1 + 2 * i, 1, "%c", days & alarm_day_bit(i) ? "MTWTFSS"[i] : '-');
+          it.print(2 * selected, 1, "[");
+          it.print(2 * selected + 2, 1, "]");
+        }
         return;
       }
 
@@ -396,10 +412,10 @@ display:
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);
         // Bell: an alarm will ring in the next 24 hours.
         int minutes = now.hour * 60 + now.minute;
-        auto soon = [&](bool weekend, auto *alarm) {
-          return alarm_rings_soon(weekend, alarm->hour * 60 + alarm->minute, now.day_of_week, minutes);
+        auto soon = [&](uint8_t days, auto *alarm) {
+          return alarm_rings_soon(days, alarm->hour * 60 + alarm->minute, now.day_of_week, minutes);
         };
-        if (now.is_valid() && ((id(weekday_alarm).state && soon(false, id(weekday_alarm_time))) ||
-                               (id(weekend_alarm).state && soon(true, id(weekend_alarm_time)))))
+        if (now.is_valid() && ((id(alarm_1).state && soon(id(alarm_1_days), id(alarm_1_time))) ||
+                               (id(alarm_2).state && soon(id(alarm_2_days), id(alarm_2_time)))))
           it.print(15, 1, "\x08");  // user character 0
       }

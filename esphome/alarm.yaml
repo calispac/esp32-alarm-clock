@@ -1,0 +1,40 @@
+# One alarm: its time, its days and its switch. alarms.yaml includes this file once per alarm.
+
+globals:
+  # One bit per day, like in the C++ firmware: bit 0 is Sunday, bit 6 is Saturday.
+  - id: alarm_${n}_days
+    type: uint8_t
+    restore_value: true
+    initial_value: "${days}"
+
+datetime:
+  - platform: template
+    id: alarm_${n}_time
+    name: Alarm ${n} time
+    type: time
+    time_id: clock_time
+    optimistic: true
+    restore_value: true
+    initial_value: ${time}
+    on_time:
+      - if:
+          condition:
+            lambda: return id(alarm_${n}).state && alarm_rings_on(id(alarm_${n}_days), id(clock_time).now().day_of_week);
+          then:
+            - script.execute: ring_alarm
+
+switch:
+  - platform: template
+    id: alarm_${n}
+    name: Alarm ${n}
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+
+packages:
+  monday: !include {file: alarm_day.yaml, vars: {day: Monday, bit: 1}}
+  tuesday: !include {file: alarm_day.yaml, vars: {day: Tuesday, bit: 2}}
+  wednesday: !include {file: alarm_day.yaml, vars: {day: Wednesday, bit: 3}}
+  thursday: !include {file: alarm_day.yaml, vars: {day: Thursday, bit: 4}}
+  friday: !include {file: alarm_day.yaml, vars: {day: Friday, bit: 5}}
+  saturday: !include {file: alarm_day.yaml, vars: {day: Saturday, bit: 6}}
+  sunday: !include {file: alarm_day.yaml, vars: {day: Sunday, bit: 0}}

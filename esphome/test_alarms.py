@@ -10,6 +10,8 @@ from aioesphomeapi import APIClient, LogLevel
 
 PROGRAM = next(p for p in Path(".esphome/build/test-alarms").rglob("program") if p.is_file())
 
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
 
 async def main():
     api = APIClient("127.0.0.1", 6053, None)
@@ -56,20 +58,25 @@ async def main():
     def alarm_time(alarm):
         return states[alarm].hour, states[alarm].minute
 
-    await asyncio.sleep(1)
-    weekend = datetime.date.today().weekday() >= 5
-    today, other = ("Weekend alarm", "Weekday alarm")[:: 1 if weekend else -1]
+    def alarm_days(alarm):
+        return [name for name in DAYS if states[f"Alarm {alarm} {name}"].state]
 
-    # Off, or for the other days: silent.
-    api.switch_command(keys[other], True)
-    ring_in_2_seconds(f"{other} time")
-    ring_in_2_seconds(f"{today} time")
+    await asyncio.sleep(1)
+    day = datetime.date.today().strftime("%A")
+
+    # Alarm 1 rings every day but today, alarm 2 today only. Off, or not today: silent.
+    for name in DAYS:
+        api.switch_command(keys[f"Alarm 1 {name}"], name != day)
+        api.switch_command(keys[f"Alarm 2 {name}"], name == day)
+    api.switch_command(keys["Alarm 1"], True)
+    ring_in_2_seconds("Alarm 1 time")
+    ring_in_2_seconds("Alarm 2 time")
     await asyncio.sleep(4)
     await expect(within=0)
 
     # Rings, snoozes, rings again, stops.
-    api.switch_command(keys[today], True)
-    ring_in_2_seconds(f"{today} time")
+    api.switch_command(keys["Alarm 2"], True)
+    ring_in_2_seconds("Alarm 2 time")
     await expect("radio", within=4)
     await ringing(True)
     press("Snooze alarm")
@@ -86,7 +93,7 @@ async def main():
     await expect(within=0)
 
     # Stopped during the snooze: stays silent.
-    ring_in_2_seconds(f"{today} time")
+    ring_in_2_seconds("Alarm 2 time")
     await expect("radio", within=4)
     press("Set")
     await expect("stop", within=1)
@@ -96,7 +103,7 @@ async def main():
     await expect(within=0)
 
     # The radio stops working while it rings: beeps, again and again.
-    ring_in_2_seconds(f"{today} time")
+    ring_in_2_seconds("Alarm 2 time")
     await expect("radio", within=4)
     await asyncio.sleep(4)
     await expect(within=0)
@@ -105,23 +112,37 @@ async def main():
     press("Stop alarm")
     await expect("stop", within=1)
 
-    # Settings with the buttons: one press of Set for the weekday alarm, two for the weekend.
-    api.time_command(keys["Weekday alarm time"], 23, 0, 0)
-    api.time_command(keys["Weekend alarm time"], 12, 0, 0)
+    # Settings with the buttons. Set shows the time then the days of alarm 1, then the same for alarm 2.
+    api.time_command(keys["Alarm 1 time"], 23, 0, 0)
+    api.time_command(keys["Alarm 2 time"], 12, 0, 0)
+    for name in DAYS:
+        api.switch_command(keys[f"Alarm 1 {name}"], name == "Monday")
+        api.switch_command(keys[f"Alarm 2 {name}"], False)
+    await asyncio.sleep(0.5)
     press("Set")
     press("Hour up")
     press("Minute down")
-    await asyncio.sleep(0.5)
-    assert alarm_time("Weekday alarm time") == (23, 59)
     press("Set")
-    before = states["Weekend alarm"].state
+    press("Toggle")  # Monday
+    press("Minute down")
+    press("Toggle")  # Sunday
+    press("Hour up")  # does nothing here
+    await asyncio.sleep(0.5)
+    assert alarm_time("Alarm 1 time") == (23, 59)
+    assert alarm_days(1) == ["Sunday"]
+    press("Set")
     press("Toggle")
     press("Hold minute down")
     await asyncio.sleep(2)
-    hour, minute = alarm_time("Weekend alarm time")
+    hour, minute = alarm_time("Alarm 2 time")
     assert hour == 11 and 52 <= minute <= 58, (hour, minute)
-    assert states["Weekend alarm"].state is not before
-    assert alarm_time("Weekday alarm time") == (23, 59)
+    assert states["Alarm 1"].state and not states["Alarm 2"].state
+    press("Set")
+    press("Toggle")
+    await asyncio.sleep(0.5)
+    assert alarm_days(2) == ["Monday"]
+    assert alarm_days(1) == ["Sunday"]
+    assert alarm_time("Alarm 1 time") == (23, 59)
     print("Alarm tests passed")
 
 

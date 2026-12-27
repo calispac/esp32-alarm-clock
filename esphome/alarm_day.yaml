@@ -1,0 +1,11 @@
+# The switch in Home Assistant for one day of one alarm. Included by alarm.yaml.
+switch:
+  - platform: template
+    name: Alarm ${n} ${day}
+    entity_category: config
+    restore_mode: DISABLED  # the days are saved in alarm_${n}_days
+    lambda: return id(alarm_${n}_days) >> ${bit} & 1;
+    turn_on_action:
+      - lambda: id(alarm_${n}_days) |= 1 << ${bit};
+    turn_off_action:
+      - lambda: id(alarm_${n}_days) &= ~(1 << ${bit});

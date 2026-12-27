@@ -82,7 +82,7 @@ Each button has its own pin and connects it to GND:
 | Button | GPIO | Action |
 |---|---|---|
 | On/Off | 34 | Start or stop the radio |
-| Set | 35 | Show the weekday alarm, then the weekend alarm |
+| Set | 35 | Set the alarms, see [Alarms](#alarms) |
 | Volume up | 32 | Louder |
 | Volume down | 33 | Quieter |
 | Previous | 14 | Previous station |
@@ -91,16 +91,24 @@ Each button has its own pin and connects it to GND:
 
 ### Alarms
 
-There is one alarm for Monday to Friday and one for Saturday and Sunday. Each has a time and a switch. Set them in
-Home Assistant, or with the buttons:
+There are two independent alarms. Each one has a time, its own days of the week and a switch. Set them in Home
+Assistant or on the clock.
 
-| Button | With an alarm on the screen (after Set) | While an alarm rings |
-|---|---|---|
-| On/Off | Switch this alarm on or off | Stop (also during a snooze) |
-| Set | Next alarm, then back to the clock | Snooze for 9 minutes |
-| Volume up, down | Hour + or - (hold to go faster) | Snooze |
-| Previous, Next | Minute - or + (hold to go faster) | Snooze |
-| Brightness | Dim the screen | Snooze |
+On the clock, each press of **Set** shows the next page: time of alarm 1, days of alarm 1, time of alarm 2, days of
+alarm 2, then the clock again. It also goes back to the clock after 15 seconds without a press.
+
+```
+Alarm 1    07:00      Alarm 1 Wed: yes
+On       MTWTF--       M T[W]T F - -
+```
+
+| Button | Time page | Days page | While an alarm rings |
+|---|---|---|---|
+| On/Off | Switch the alarm on or off | Add or remove the selected day | Stop (also during a snooze) |
+| Set | Next page | Next page | Snooze for 9 minutes |
+| Volume up, down | Hour + or - (hold to go faster) | | Snooze |
+| Previous, Next | Minute - or + (hold to go faster) | Select a day | Snooze |
+| Brightness | Dim the screen | Dim the screen | Snooze |
 
 - The alarm plays the selected station at the `Alarm volume` set in Home Assistant. If the radio is silent for 15
   seconds, for example without Wi-Fi, the clock beeps instead. It stops by itself after one hour.
