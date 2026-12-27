@@ -1,37 +1,76 @@
-# Radio-réveil ESP32
+# ESP32 Alarm Clock
 
-Radio-réveil Wi-Fi à base d'ESP32 : heure par NTP, deux alarmes, radios web de la SSR,
-température et humidité, écran LCD 16x2. Le projet est en cours de développement.
+A Wi-Fi radio alarm clock built around an ESP32. It shows the time (NTP), temperature and
+humidity on a 16x2 LCD, has two alarms, and plays Swiss web radio stations.
 
-## Contenu
+Work in progress: see [Known issues](#known-issues) before building one.
 
-- `src/` : firmware (PlatformIO, framework Arduino)
-- `lib/` : bibliothèques tierces, sans les exemples et fichiers de test d'ESP32-audioI2S
-- `kicad/` : schéma et circuit imprimé, plus une carte pour les boutons
-- `freecad/` : boîtier, avec exports 3MF et STEP
+## Repository layout
 
-## Compiler
-
-1. Copier `include/secrets.example.h` en `include/secrets.h` et y mettre ses identifiants
-   Wi-Fi. Ce fichier est ignoré par git.
-2. Lancer `pio run -t upload`, puis `pio device monitor`.
-
-## Brochage du firmware
-
-| Fonction | GPIO |
+| Folder | Content |
 |---|---|
-| Clavier analogique | 34 |
-| Capteur de lumière | 35 |
-| DHT22 | 21 |
+| [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
+| [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
+| [`kicad/`](kicad) | Schematic and PCB (KiCad) |
+
+## Bill of materials
+
+| Qty | Part | Reference on the schematic |
+|---|---|---|
+| 1 | ESP32 development board (ESP32-WROOM-32) | J5, J6 |
+| 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
+| 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
+| 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
+| 1 | Small 4 to 8 ohm speaker | not on the schematic |
+| 7 | Push button, C&K PVA1 series | SW1 to SW7 |
+| 1 | 10 kohm potentiometer, Alps RK09 (LCD contrast) | RV1 |
+| 8 | 1 kohm resistor | R2 to R9 |
+| 2 | 100 kohm resistor | R1, R10 |
+| 1 | 220 ohm resistor | R11 |
+| 7 | 0.1 uF ceramic capacitor | C1 to C7 |
+| 2 | 1x16 female header, 2.54 mm | J5, J6 |
+| 1 | 1x7 female header, 2.54 mm | J2 |
+| 4 | M2 screw | H1 to H4 |
+| 1 | 5 V USB power supply and cable | not on the schematic |
+| 1 | 3D-printed enclosure: body, closing, speaker grid | `3d/*.3mf` |
+
+The current firmware also expects an analog keypad and a light sensor, which are not on the PCB.
+
+## Build and flash the firmware
+
+You need [PlatformIO](https://platformio.org/install/cli).
+
+```sh
+cd firmware
+cp include/secrets.example.h include/secrets.h   # then enter your Wi-Fi name and password
+pio run -t upload
+pio device monitor
+```
+
+`secrets.h` is ignored by git. Never commit it.
+
+## Firmware pinout
+
+| Function | GPIO |
+|---|---|
 | LCD RS, EN, D4, D5, D6, D7 | 19, 18, 5, 17, 16, 4 |
-| Rétroéclairage du LCD | 15 |
-| Ampli I2S DOUT, BCLK, LRC | 25, 27, 26 |
+| LCD backlight | 15 |
+| DHT22 data | 21 |
+| Amplifier DOUT, BCLK, LRC | 25, 27, 26 |
+| Analog keypad | 34 |
+| Light sensor | 35 |
 
-## État connu
+## Known issues
 
-- Le firmware lit un clavier analogique, alors que le circuit KiCad prévoit des boutons séparés.
+**Do not manufacture the PCB as it is.**
 
-## Licence
+- The buttons (R3 to R9) and the DHT22 data line (R2) are pulled up to 5 V, but ESP32 pins only accept 3.3 V.
+- Pin 3 of J5 is connected to 5 V. On common 30-pin ESP32 boards, this pin is GPIO39 (VN).
+- The amplifier connector J2 is not connected on the PCB.
+- The firmware reads one analog keypad, while the PCB has seven separate buttons.
+- `kicad/alarm-clock-buttons` is an empty project.
 
-GPL v3, voir `LICENSE`. Les bibliothèques de `lib/` et le module Adafruit de
-`kicad/adafruit/` gardent leurs propres licences.
+## License
+
+GPL v3, see [LICENSE](LICENSE). The libraries in `firmware/lib/` and the Adafruit files in
+`kicad/adafruit/` keep their own licenses.
