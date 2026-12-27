@@ -1,3 +1,6 @@
+# What the removed C++ firmware leaves on your computer, such as secrets.h with the Wi-Fi password: never commit it
+/firmware/
+
 # IDE
 .idea/
 
