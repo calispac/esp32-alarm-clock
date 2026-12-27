@@ -73,6 +73,7 @@ class Drawing:
         self.step = step
         self.pins = {}  # (ref, pin) -> hole
         self.wires = []  # (from, to, color, via points, label)
+        self.links = []  # holes joined inside a part
         self.used = set()
         self.parts = []  # SVG of the parts
         for ref, names in (("J5", J5), ("J6", J6)):
@@ -111,6 +112,8 @@ class Drawing:
             return x
 
         for a, b, *_ in self.wires:
+            parent[find(strip(a))] = find(strip(b))
+        for a, b in self.links:
             parent[find(strip(a))] = find(strip(b))
         errors, owner = [], {}
         for net, nodes in netlist.items():
@@ -301,7 +304,9 @@ def build(step):
                 (37, 2, "Set", "D35", "J5", "#2ca02c", 4, None), (45, 1, "On/Off", "D34", "J5", "#1f77b4", 3, None),
                 (53, 6, "Next", "D23", "J6", "#bcbd22", None, 41.5)):
             r = c = sw
-            d.place(f"SW{sw}", "A", p1=f"f{col}", p2=f"f{col+2}", p3=f"e{col}", p4=f"e{col+2}")
+            d.place(f"SW{sw}", "A", p1=f"f{col}", p2=f"f{col+2}")
+            # TS-D001: the two legs across the gap are the same contact.
+            d.links += [(d.take(("A", f"e{c}")), ("A", f"f{c}")) for c in (col, col + 2)]
             d.place(f"C{c}", "A", p2=f"g{col}", p1=f"g{col+2}")
             d.place(f"R{r+2}", "A", p1=f"i{col}", p2=f"i{col-4}")
             y = ya + 8.5

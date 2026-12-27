@@ -15,8 +15,8 @@ so each step adds to the previous one. The [list of every wire](wires.md) gives 
 - **ESP32:** it covers almost every hole of a breadboard, so it sits next to the boards. Use female jumper wires
   on its pins, or an ESP32 expansion board. Follow the names printed on your board.
 - **Rails:** some breadboards cut the power rails in the middle. The short jumpers at columns 31 to 33 join both halves.
-- **Buttons:** drawn as common 6 mm push buttons with four legs. For the C&K PVA1 of the PCB, check with a
-  multimeter that columns *n* and *n + 2* only connect when you press.
+- **Buttons:** TS-D001, 6 x 6 mm. Their legs must come out towards rows *e* and *f*, across the gap. Turned by a quarter,
+  a button would always be pressed.
 - **DHT22:** drawn as the bare sensor with four pins. A module with three pins may have another order, and often
   has its own resistor: then leave R2 out.
 - **Amplifier:** drawn as the Adafruit board. Other MAX98357A boards may have another pin order: follow the names. GAIN and SD stay
