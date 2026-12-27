@@ -11,6 +11,7 @@ esphome:
   friendly_name: Alarm Clock
   includes:
     - <esp_sntp.h>
+    - lcd_text.h
 
 esp32:
   board: esp32dev
@@ -220,6 +221,30 @@ sensor:
       id: humidity
       name: Humidity
 
+  # Position in the song played by Music Assistant, in milliseconds.
+  - platform: sendspin
+    type: track_progress
+    id: song_position
+    internal: true
+  - platform: sendspin
+    type: track_duration
+    id: song_duration
+    internal: true
+
+text_sensor:
+  - platform: sendspin
+    type: title
+    id: song_title
+    internal: true
+  - platform: sendspin
+    type: artist
+    id: song_artist
+    internal: true
+  - platform: sendspin
+    type: album
+    id: song_album
+    internal: true
+
 # --- Screen ------------------------------------------------------------------
 
 output:
@@ -237,20 +262,45 @@ light:
 display:
   - platform: lcd_gpio
     dimensions: 16x2
+    update_interval: 400ms  # also the speed of the scrolling text
     rs_pin: GPIO19
     enable_pin: GPIO18
     data_pins: [GPIO5, GPIO17, GPIO16, GPIO4]
     lambda: |-
+      bool direct = id(direct_radio).get_state() == media_source::MediaSourceState::PLAYING;
+      bool music = !direct && id(radio).state == media_player::MEDIA_PLAYER_STATE_PLAYING;
+
+      // First line: date and time, or time and what is left of the song. Live radio has no duration.
       auto now = id(clock_time).now();
-      if (now.is_valid()) {
-        it.strftime(0, 0, "%d/%m/%Y %H:%M", now);
-      } else {
+      float left = (id(song_duration).state - id(song_position).state) / 1000;
+      bool show_left = music && id(song_duration).state > 0 && left >= 0;
+      if (!now.is_valid()) {
         it.print(0, 0, "Waiting for time");
+      } else if (show_left) {
+        it.strftime(0, 0, "%H:%M", now);
+        it.printf(8, 0, "%5d:%02d", int(left) / 60, int(left) % 60);
+      } else {
+        it.strftime(0, 0, "%d/%m/%Y %H:%M", now);
       }
-      if (id(direct_radio).get_state() == media_source::MediaSourceState::PLAYING) {
+
+      // Second line: what is playing, or humidity and temperature.
+      if (direct) {
         it.print(0, 1, id(station).current_option());
-      } else if (id(radio).state == media_player::MEDIA_PLAYER_STATE_PLAYING) {
-        it.print(0, 1, "Music Assistant");
+      } else if (music) {
+        std::string song;
+        for (const auto &part : {id(song_title).state, id(song_artist).state, id(song_album).state}) {
+          if (!part.empty())
+            song += (song.empty() ? "" : " - ") + lcd_text(part);
+        }
+        if (song.empty())
+          song = "Music Assistant";
+        if (song.size() > 16) {
+          // Scroll one letter at a time, in a loop.
+          song += "   ";
+          size_t start = millis() / 400 % song.size();
+          song = (song + song).substr(start, 16);
+        }
+        it.print(0, 1, song.c_str());
       } else {
         // \xDF is the degree sign of the LCD.
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);
