@@ -58,6 +58,9 @@ cd firmware
 pio test -e native
 ```
 
+`kicad/check.sh` checks the schematic, the PCB and that both match. It needs Docker and jq. GitHub
+Actions runs it when `kicad/` changes. It fails until the PCB problems are fixed.
+
 GitHub Actions runs these tests and builds the firmware on every pull request.
 
 ## Firmware pinout

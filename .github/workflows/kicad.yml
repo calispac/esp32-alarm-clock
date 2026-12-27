@@ -1,0 +1,19 @@
+name: KiCad
+
+on:
+  push:
+    branches: [main]
+    paths: ["kicad/**", ".github/workflows/kicad.yml"]
+  pull_request:
+    paths: ["kicad/**", ".github/workflows/kicad.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the schematic and the PCB
+        run: kicad/check.sh
