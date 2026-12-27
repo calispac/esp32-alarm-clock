@@ -5,6 +5,8 @@ humidity on a 16x2 LCD, has two alarms, and plays Swiss web radio stations.
 
 Work in progress: see [Known issues](#known-issues) before building one.
 
+![PCB in 3D, with simplified shapes for some parts](docs/pcb-3d.png)
+
 ## Repository layout
 
 | Folder | Content |
@@ -12,24 +14,27 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
 | [`esphome/`](esphome) | ESPHome prototype for Home Assistant (no alarms yet) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
-| [`kicad/`](kicad) | Schematic and PCB (KiCad) |
+| [`kicad/`](kicad) | Schematic and PCB (KiCad), see the [schematic as an image](docs/schematic.png) |
 
 ## Bill of materials
 
+Every part is through-hole, so you can solder the board by hand.
+
 | Qty | Part | Reference on the schematic |
 |---|---|---|
-| 1 | ESP32-S NodeMCU development board (ESP-WROOM-32, USB-C) | J5, J6 |
+| 1 | ESP32 development board with 2x15 pins (DevKit V1 layout, ESP-WROOM-32, USB-C) | J5, J6 |
 | 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
 | 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Small 4 to 8 ohm speaker | not on the schematic |
-| 7 | Push button, C&K PVA1 series | SW1 to SW7 |
+| 7 | Momentary push button, C&K PVA1 **OA** H1 (the EE version latches: do not use it) | SW1 to SW7 |
 | 1 | 10 kohm potentiometer, Alps RK09 (LCD contrast) | RV1 |
-| 8 | 1 kohm resistor | R2 to R9 |
-| 2 | 100 kohm resistor | R1, R10 |
+| 9 | 1 kohm resistor | R2 to R9, R12 |
+| 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 |
 | 1 | 220 ohm resistor | R11 |
+| 1 | 2N3904 NPN transistor (dims the LCD backlight) | Q1 |
 | 7 | 0.1 uF ceramic capacitor | C1 to C7 |
-| 2 | 1x16 female header, 2.54 mm | J5, J6 |
+| 2 | 1x15 female header, 2.54 mm | J5, J6 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
 | 4 | M2 screw | H1 to H4 |
 | 1 | 5 V USB power supply and USB-C cable | not on the schematic |
@@ -113,17 +118,16 @@ pull request.
 
 ## Known issues
 
-**Do not manufacture the PCB as it is.**
+`kicad/check.sh` checks the schematic, the PCB and that both match. It needs Docker and jq. GitHub
+Actions runs it when `kicad/` changes.
 
-- The PCB does not follow the schematic yet. In the schematic, the buttons are pulled up to 3.3 V and Next
-  (SW6) is on GPIO 23. On the PCB, they are still pulled up to 5 V, which ESP32 pins do not accept, and
-  Next is still on GPIO 12, which can stop the ESP32 from starting.
-- The DHT22 data line (R2) is still pulled up to 5 V.
-- Pin 3 of J5 is connected to 5 V. On common 30-pin ESP32 boards, this pin is GPIO39 (VN).
-- The amplifier connector J2 is not connected on the PCB.
+**The PCB has not been built or tested yet.** Before ordering it, print it on paper at 100 % scale and place your
+parts on it. Check above all that the two pin rows of your ESP32 board fit: they are 25.4 mm apart here.
+
+- The PCB (218 x 99 mm) does not fit in the enclosure (180 x 70 x 90 mm). The enclosure also has the buttons on top and the
+  LCD on the front, while the PCB has them on the same side.
 - The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per
   button.
-- BCLK and LRC of the amplifier are swapped between the schematic (26, 27) and both firmwares (27, 26).
 - `kicad/alarm-clock-buttons` is an empty project.
 
 ## License
