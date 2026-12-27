@@ -11,8 +11,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 
 | Folder | Content |
 |---|---|
-| [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
-| [`esphome/`](esphome) | ESPHome prototype for Home Assistant |
+| [`esphome/`](esphome) | Firmware (ESPHome), for Home Assistant |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Schematic and PCB (KiCad), see the [schematic as an image](docs/schematic.png) |
 
@@ -40,26 +39,10 @@ Every part is through-hole, so you can solder the board by hand.
 | 1 | 5 V USB power supply and USB-C cable | not on the schematic |
 | 1 | 3D-printed enclosure: body, closing, speaker grid | `3d/*.3mf` |
 
-The current firmware also expects an analog keypad and a light sensor, which are not on the PCB.
-
 ## Build and flash the firmware
 
-You need [PlatformIO](https://platformio.org/install/cli).
-
-```sh
-cd firmware
-cp include/secrets.example.h include/secrets.h   # then enter your Wi-Fi name and password
-pio run -t upload
-pio device monitor
-```
-
-`secrets.h` is ignored by git. Never commit it.
-
-## Try the ESPHome prototype
-
-This prototype may replace the C++ firmware. It has the radio, two alarms, the screen, the buttons and the
-DHT22 on the ESP-WROOM-32 board. The alarms have not been tried on the real clock yet. The wiring is the same as the
-[C++ firmware](#firmware-pinout), except the buttons below.
+The firmware uses [ESPHome](https://esphome.io) and runs on the ESP-WROOM-32 board. The alarms have not been tried on
+the real clock yet: keep another alarm clock for now. See also the [pinout](#pinout).
 
 ```sh
 pip install esphome
@@ -131,24 +114,24 @@ pins use the internal pull-up.
 
 ## Tests
 
-Unit tests run on your computer, without a board. You need a C++ compiler (such as g++).
+The tests run on your computer, without a board. You need a C++ compiler (such as g++).
 
 ```sh
-cd firmware
-pio test -e native
+cd esphome
+g++ -Wall test_lcd_text.cpp -o /tmp/test && /tmp/test
+g++ -Wall test_alarm_days.cpp -o /tmp/test && /tmp/test
 ```
 
-The ESPHome alarms are tested on Linux with a fake radio, by pressing the buttons and waiting for the sound:
+The alarms are tested on Linux with a fake radio, by pressing the buttons and waiting for the sound:
 
 ```sh
 cd esphome
 esphome compile test_alarms.yaml && python test_alarms.py
 ```
 
-GitHub Actions runs these tests and builds the firmware and the ESPHome prototype on every
-pull request.
+GitHub Actions runs these tests and builds the firmware on every pull request.
 
-## Firmware pinout
+## Pinout
 
 | Function | GPIO |
 |---|---|
@@ -156,8 +139,7 @@ pull request.
 | LCD backlight | 15 |
 | DHT22 data | 21 |
 | Amplifier DOUT, BCLK, LRC | 25, 27, 26 |
-| Analog keypad | 34 |
-| Light sensor | 35 |
+| Buttons | see [above](#build-and-flash-the-firmware) |
 
 ## Known issues
 
@@ -169,11 +151,8 @@ parts on it. Check above all that the two pin rows of your ESP32 board fit: they
 
 - The PCB (218 x 99 mm) does not fit in the enclosure (180 x 70 x 90 mm). The enclosure also has the buttons on top and the
   LCD on the front, while the PCB has them on the same side.
-- The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per
-  button.
 - `kicad/alarm-clock-buttons` is an empty project.
 
 ## License
 
-GPL v3, see [LICENSE](LICENSE). The libraries in `firmware/lib/` and the Adafruit files in
-`kicad/adafruit/` keep their own licenses.
+GPL v3, see [LICENSE](LICENSE). The Adafruit files in `kicad/adafruit/` keep their own license.

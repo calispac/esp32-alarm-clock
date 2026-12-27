@@ -1,5 +1,4 @@
-# Bench prototype for the ESP-WROOM-32 board. Wired like firmware/src/main.cpp, except
-# the buttons: each one has its own pin.
+# Alarm clock on the ESP-WROOM-32 board. The README has the pinout.
 # Not tried on the real clock yet: keep another alarm clock for now.
 
 substitutions:
