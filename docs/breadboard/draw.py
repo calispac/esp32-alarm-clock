@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Draw the breadboard wiring (SVG) and check it against the KiCad netlist.
+"""Draw the breadboard wiring (SVG) and check it against the KiCad netlists of the two boards.
 
-    kicad-cli sch export netlist --format kicadxml -o clock.xml kicad/esp-alarm-clock.kicad_sch
-    python3 docs/breadboard/draw.py clock.xml
+    kicad-cli sch export netlist --format kicadxml -o main.xml kicad/esp-alarm-clock.kicad_sch
+    kicad-cli sch export netlist --format kicadxml -o buttons.xml kicad/alarm-clock-buttons/alarm-clock-buttons.kicad_sch
+    python3 docs/breadboard/draw.py main.xml buttons.xml
 
 Exits with an error, and draws nothing, if a drawing does not match the schematic.
 """
@@ -15,8 +16,9 @@ P = 20  # pixels per 2.54 mm
 ROWS = {r: y for r, y in zip("abcdefghij", (3, 4, 5, 6, 7, 10, 11, 12, 13, 14))}
 RAILS = {"t-": 0, "t+": 1, "b+": 16, "b-": 17}
 RAIL_COLS = [3 + i + i // 5 for i in range(50)]  # both halves: the rails are cut between 31 and 33
-BOARD_Y = {"A": 0, "B": 45.5}
+BOARD_Y = {"A": 0, "B": 46.5}
 ESP_X, ESP_TOP, ESP_BOTTOM = 24, 26.5, 36.5  # column of the VIN / 3V3 pins, rows of J5 and J6
+SUPPLY = {"+": (17, BOARD_Y["B"] + 21), "−": (13, BOARD_Y["B"] + 21)}
 J5 = "EN VP VN D34 D35 D32 D33 D25 D26 D27 D14 D12 D13 GND VIN".split()
 J6 = "D23 D22 TX0 RX0 D21 D19 D18 D5 D17 D16 D4 D2 D15 GND 3V3".split()
 
@@ -26,14 +28,17 @@ STEPS = {
     "2-buttons": "Step 2: buttons",
     "3-sound": "Step 3: sound",
     "4-sensor": "Step 4: temperature and humidity",
+    "5-supply": "Step 5: 5 V supply",
     "complete": "Complete wiring",
 }
-# In the schematic but not on the breadboard: gain resistors (none = 9 dB), mounting holes.
-NOT_PLACED = {"R1", "R10", "H1", "H2", "H3", "H4"}
+# In the schematic but not on the breadboard: gain resistors (none = 9 dB), cable to the buttons board, mounting holes.
+NOT_PLACED = {"J3", "R1", "R10", "H1", "H2", "H3", "H4"}
 
 
 def xy(hole):
-    """Position, in pitches, of ("A", "f12"), ("A", "b+", 25) or ("ESP", "D34", "J5")."""
+    """Position, in pitches, of ("A", "f12"), ("A", "b+", 25), ("ESP", "D34", "J5") or ("J4", "+")."""
+    if hole[0] == "J4":
+        return SUPPLY[hole[1]]
     if hole[0] == "ESP":
         names, y = (J5, ESP_TOP) if hole[2] == "J5" else (J6, ESP_BOTTOM)
         return ESP_X + 14 - names.index(hole[1]), y
@@ -44,6 +49,8 @@ def xy(hole):
 
 def strip(hole):
     """The metal strip a hole belongs to: holes on the same strip are connected."""
+    if hole[0] == "J4":
+        return hole
     if hole[0] == "ESP":
         return "GND" if hole[1] == "GND" else hole  # the ESP32 joins its two GND pins
     if len(hole) == 3:
@@ -52,6 +59,8 @@ def strip(hole):
 
 
 def name(hole):
+    if hole[0] == "J4":
+        return f"5 V supply {hole[1]}"
     if hole[0] == "ESP":
         return f"ESP32 {hole[1]}"
     if len(hole) == 3:
@@ -204,6 +213,14 @@ def resistor(x1, x2, y, ref, value, label_dy=-0.75):
     return out
 
 
+def electrolytic(minus, plus, y, radius, ref, value):
+    mid, side = (minus + plus) / 2, 1 if minus > plus else -1
+    return [line(minus, y, plus, y, "#999", 3), circle(mid, y, radius, "#2d3a5c", 'stroke="#141b2e"'),
+            rect(mid + side * radius * 0.75 - 0.12, y - radius * 0.6, 0.24, radius * 1.2, "#dfe3ea", 0),
+            text(mid, y - 0.32, ref, 11, "#fff", bold=True), text(mid, y + 0.38, value, 10, "#fff"),
+            text(plus - side * 0.75, y, "+", 15, "#d62728", bold=True, halo=BOARD)]
+
+
 # --- The circuit ---------------------------------------------------------------
 
 def build(step):
@@ -226,7 +243,7 @@ def build(step):
             color = BLACK if r[1] == "-" else ORANGE if board == "A" else RED
             d.wire((board, r, 31), (board, r, 33), color, label="Joins the two halves of the rail")
 
-    if d.on("1-screen", "3-sound"):  # 5 V board
+    if d.on("1-screen", "3-sound", "5-supply"):  # 5 V board
         d.wire(esp("VIN", "J5"), ("B", "t+", 19), RED, [(24, up(0)), (19, up(0))], "5 V")
         d.wire(esp("GND", "J6"), ("B", "t-", 25), BLACK, label="GND")
         bridge("B", "t+", "t-")
@@ -254,13 +271,13 @@ def build(step):
                 ("D17", 44, "#17a2b8", 5, "D5"), ("D16", 45, "#e377c2", 6, "D6"), ("D4", 46, "#8c564b", 7, "D7")):
             signal(pin, "J6", ("B", f"f{col}"), color, lane, f"LCD {n}")
         # Contrast
-        d.place("RV1", "B", p1="c21", p2="c22", p3="c23")
-        y = yb + ROWS["c"]
-        d.parts += [rect(20.4, y - 1.3, 3.2, 2.7, "#2255bb", 0.3), circle(22, y - 0.2, 0.75, "#dfe5f2"),
-                    line(22, y - 0.2, 22.4, y - 0.7, "#2255bb", 3), tag(17.4, y, "RV1 10k contrast", 11, True)]
-        d.rail("B", "a21", "t-", "RV1 pin 1")
-        d.rail("B", "a23", "t+", "RV1 pin 3")
-        d.wire(("B", "e22"), ("B", "f35"), "#e0a800", [(22, yb + 8.5), (35, yb + 8.5)], "RV1 middle pin to LCD VO")
+        d.place("R13", "B", p2="b28", p1="b32")
+        d.parts += resistor(28, 32, yb + ROWS["b"], "R13", "220", label_dy=0.75)
+        d.place("C8", "B", p2="d26", p1="d28")
+        d.parts += electrolytic(26, 28, yb + ROWS["d"], 1, "C8", "10µ")
+        d.rail("B", "a26", "t-", "C8 −")
+        signal("D22", "J6", ("B", "a32"), "#4b5fd1", 9, "Contrast (R13)")
+        d.wire(("B", "e28"), ("B", "f35"), "#e0a800", [(28, yb + 8.5), (35, yb + 8.5)], "C8 + and R13 to LCD VO")
         # Backlight
         d.place("R11", "B", p1="c47", p2="c51")
         d.parts += resistor(47, 51, yb + ROWS["c"], "R11", "220")
@@ -340,11 +357,45 @@ def build(step):
         d.rail("A", "e62", "b+", "R2")
         d.wire(esp("D21", "J6"), ("A", "e58"), "#e377c2",
                [(34, down(1)), (42.5, down(1)), (42.5, up(1)), (58, up(1))], "DHT22 DATA")
+
+    if d.on("5-supply"):
+        d.pins["J4", "1"], d.pins["J4", "2"] = ("J4", "+"), ("J4", "−")
+        x, y = 12.1, yb + 20.4
+        d.parts += [rect(x, y, 7, 3.6, "#33363d", 0.3), text(x + 3.5, y + 1.7, "J4  5 V supply, 2 A", 13, "#fff", bold=True),
+                    text(13, y + 0.6 + 2.2, "−", 16, "#fff", bold=True), text(17, y + 0.6 + 2.2, "+", 16, "#fff", bold=True),
+                    text(x, y + 4.5, "Unplug it before you plug in the USB cable!", 14, RED, "start", bold=True)]
+        d.place("D1", "B", p2="c17", p1="c21")
+        y = yb + ROWS["c"]
+        d.parts += [line(17, y, 21, y, "#999", 3), rect(17.9, y - 0.4, 2.2, 0.8, "#1c1c1c", 0.1),
+                    rect(19.55, y - 0.4, 0.25, 0.8, "#dfe3ea", 0),
+                    text(19, y + 0.85, "D1 1N5819", 11, bold=True, halo=BOARD), text(20.3, y + 1.65, "ring at column 21", 11, "#555", halo=BOARD)]
+        d.wire(("J4", "+"), ("B", "e17"), RED, label="5 V supply to D1")
+        d.wire(("J4", "−"), ("B", "e13"), BLACK, label="GND of the 5 V supply")
+        d.rail("B", "a13", "t-", "GND of the 5 V supply")
+        d.rail("B", "a21", "t+", "D1, side with the ring")
+        d.place("C9", "B", p1="c40", p2="c42")
+        d.parts += electrolytic(42, 40, yb + ROWS["c"], 1.55, "C9", "470µ")
+        d.rail("B", "a40", "t+", "C9 +")
+        d.rail("B", "a42", "t-", "C9 −")
     return d
 
 
+def read_netlist(main_file, buttons_file):
+    """Nets of the main board, joined to those of the buttons board by the cable from J3 to J1."""
+    def nets(file, rename={}):
+        return {n.get("name"): {(rename.get(p.get("ref"), p.get("ref")), p.get("pin")) for p in n.iter("node")}
+                for n in ET.parse(file).getroot().iter("net")}
+
+    netlist = nets(main_file)
+    for net, nodes in nets(buttons_file, {"J1": "J3"}).items():
+        cable = {n for n in nodes if n[0] == "J3"}
+        target = next((n for n, others in netlist.items() if cable & others), net)
+        netlist[target] = netlist.get(target, set()) | nodes
+    return netlist
+
+
 def svg(d):
-    boards = [b for b, steps in (("A", ("2-buttons", "4-sensor")), ("B", ("1-screen", "3-sound"))) if d.on(*steps)]
+    boards = [b for b, steps in (("A", ("2-buttons", "4-sensor")), ("B", ("1-screen", "3-sound", "5-supply"))) if d.on(*steps)]
     top = -8 if d.on("4-sensor") else -1.5
     if "A" not in boards:
         top = ESP_TOP - 3.2
@@ -363,8 +414,7 @@ def svg(d):
 
 
 def main():
-    root = ET.parse(sys.argv[1]).getroot()
-    netlist = {n.get("name"): {(p.get("ref"), p.get("pin")) for p in n.iter("node")} for n in root.iter("net")}
+    netlist = read_netlist(*sys.argv[1:])
     drawings = [build(step) for step in STEPS]
     errors = [f"{d.step}: {e}" for d in drawings for e in d.check(netlist)]
     if errors:

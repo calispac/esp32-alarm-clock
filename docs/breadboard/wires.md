@@ -19,9 +19,9 @@
 | LCD D5 | ESP32 D17 | B f44 |
 | LCD D6 | ESP32 D16 | B f45 |
 | LCD D7 | ESP32 D4 | B f46 |
-| RV1 pin 1 | B a21 | B rail − (column 21) |
-| RV1 pin 3 | B a23 | B rail + (column 23) |
-| RV1 middle pin to LCD VO | B e22 | B f35 |
+| C8 − | B a26 | B rail − (column 27) |
+| Contrast (R13) | ESP32 D22 | B a32 |
+| C8 + and R13 to LCD VO | B e28 | B f35 |
 | R11 | B a51 | B rail + (column 51) |
 | R11 to LCD A | B e47 | B f47 |
 | Q1 E | B a53 | B rail − (column 53) |
@@ -58,3 +58,9 @@
 | DHT22 GND | A e60 | A rail − (column 60) |
 | R2 | A e62 | A rail + (column 61) |
 | DHT22 DATA | ESP32 D21 | A e58 |
+| 5 V supply to D1 | 5 V supply + | B e17 |
+| GND of the 5 V supply | 5 V supply − | B e13 |
+| GND of the 5 V supply | B a13 | B rail − (column 13) |
+| D1, side with the ring | B a21 | B rail + (column 21) |
+| C9 + | B a40 | B rail + (column 40) |
+| C9 − | B a42 | B rail − (column 42) |

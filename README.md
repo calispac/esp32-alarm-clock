@@ -11,11 +11,11 @@ Work in progress: see [Known issues](#known-issues) before building one.
 
 | Folder | Content |
 |---|---|
+| [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
 | [`esphome/`](esphome) | ESPHome prototype for Home Assistant (no alarms yet) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
 | [`kicad/`](kicad) | Schematic and PCB (KiCad), see the [schematic as an image](docs/schematic.png) |
-| [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
 
 ## Bill of materials
 
