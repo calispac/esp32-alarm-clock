@@ -5,7 +5,7 @@ humidity on a 16x2 LCD, has two alarms, and plays Swiss web radio stations.
 
 Work in progress: see [Known issues](#known-issues) before building one.
 
-![PCB in 3D, with simplified shapes for some parts](docs/pcb-3d.png)
+![The clock in 3D](docs/enclosure-3d.png)
 
 ## Repository layout
 
@@ -13,35 +13,70 @@ Work in progress: see [Known issues](#known-issues) before building one.
 |---|---|
 | [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
-| [`esphome/`](esphome) | ESPHome prototype for Home Assistant (no alarms yet) |
+| [`esphome/`](esphome) | ESPHome prototype for Home Assistant |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
-| [`kicad/`](kicad) | Schematic and PCB (KiCad), see the [schematic as an image](docs/schematic.png) |
+| [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
+| [`kicad/alarm-clock-buttons/`](kicad/alarm-clock-buttons) | Buttons board, see the [schematic as an image](docs/schematic-buttons.png) |
 
 ## Bill of materials
 
-Every part is through-hole, so you can solder the board by hand.
+Every part is through-hole, so you can solder the boards by hand.
 
-| Qty | Part | Reference on the schematic |
+| Qty | Part | Reference on the schematics |
 |---|---|---|
 | 1 | ESP32 development board with 2x15 pins (DevKit V1 layout, ESP-WROOM-32, USB-C) | J5, J6 |
 | 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
 | 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
-| 1 | Small 4 to 8 ohm speaker | not on the schematic |
-| 7 | Momentary push button, C&K PVA1 **OA** H1 (the EE version latches: do not use it) | SW1 to SW7 |
-| 1 | 10 kohm potentiometer, Alps RK09 (LCD contrast) | RV1 |
+| 1 | Small 4 to 8 ohm speaker | not on the schematics |
+| 7 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW7 |
 | 9 | 1 kohm resistor | R2 to R9, R12 |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 |
-| 1 | 220 ohm resistor | R11 |
+| 2 | 220 ohm resistor | R11, R13 |
 | 1 | 2N3904 NPN transistor (dims the LCD backlight) | Q1 |
 | 7 | 0.1 uF ceramic capacitor | C1 to C7 |
+| 1 | 10 uF electrolytic capacitor, 5 mm in diameter (LCD contrast) | C8 |
+| 1 | 470 uF electrolytic capacitor, 10 V or more, 8 mm in diameter | C9 |
+| 1 | 1N5819 Schottky diode | D1 |
 | 2 | 1x15 female header, 2.54 mm | J5, J6 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
-| 4 | M2 screw | H1 to H4 |
-| 1 | 5 V USB power supply and USB-C cable | not on the schematic |
-| 1 | 3D-printed enclosure: body, closing, speaker grid | `3d/*.3mf` |
+| 1 | 1x4 female header, 2.54 mm | U5 |
+| 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
+| 2 | 1x9 female header, 2.54 mm, and 9 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
+| 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
+| 12 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate) | H1 to H4 |
+| 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
+| 1 | 3D-printed enclosure: body, closing (back plate) and 7 button caps | `3d/*.3mf` |
 
-The current firmware also expects an analog keypad and a light sensor, which are not on the PCB.
+The current firmware also expects an analog keypad and a light sensor, which are not on the boards.
+
+## Assembly
+
+![Exploded view, with simplified shapes for the parts](docs/exploded.png)
+
+The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the plastic.
+
+1. Solder both [boards](docs/boards.png). The LCD goes on the front of the main board, all the other parts on the back.
+2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
+3. Plug the LCD into its socket and screw it to the spacers.
+4. Glue the speaker behind the grille.
+5. Put the caps in their holes from the inside, in the order of the labels on the buttons board. Screw the buttons board
+   under them, with the hex key through the open back.
+6. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
+7. Screw in the main board, then plug in the ESP32 (USB towards the speaker), the amplifier and the DHT22.
+8. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
+   pulled out. Close the back plate.
+
+![The caps](docs/caps.png)
+
+The caps sit on the stems of the buttons. A collar keeps them in the enclosure and stops them from turning. **Print one cap
+first**: its hole is made for a stem of 3.5 mm. To change the diameter of the stem or the height of the buttons (12 and 13 mm
+also fit), use the `Boards` spreadsheet of the FreeCAD model: the caps and the screw posts follow.
+
+**Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate and
+**unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
+
+**Contrast.** Set it in Home Assistant, with the "Contrast" setting of the clock. There is no potentiometer.
 
 ## Build and flash the firmware
 
@@ -58,8 +93,8 @@ pio device monitor
 
 ## Try the ESPHome prototype
 
-This prototype may replace the C++ firmware. It tests the sound, screen, buttons and
-DHT22 on the ESP-WROOM-32 board. It has no alarms yet. The wiring is the same as the
+This prototype may replace the C++ firmware. It has the radio, two alarms, the screen, the buttons and the
+DHT22 on the ESP-WROOM-32 board. The alarms have not been tried on the real clock yet. The wiring is the same as the
 [C++ firmware](#firmware-pinout), except the buttons below.
 
 ```sh
@@ -75,17 +110,57 @@ The clock gets its time and time zone from Home Assistant. When it is down, the 
 time server, then your router (if the router provides the time). If you live outside Switzerland, also set
 `timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
 
+To choose your radio stations, edit the `stations` list at the top of `alarm-clock.yaml` before you flash:
+one line per station, with its name and the address of its MP3 stream. The list can have any length.
+
 Each button has its own pin and connects it to GND:
 
 | Button | GPIO | Action |
 |---|---|---|
 | On/Off | 34 | Start or stop the radio |
-| Set | 35 | None yet, reserved for the alarms |
+| Set | 35 | Set the alarms, see [Alarms](#alarms) |
 | Volume up | 32 | Louder |
 | Volume down | 33 | Quieter |
 | Previous | 14 | Previous station |
 | Next | 23 | Next station |
 | Brightness | 13 | Dim the screen |
+
+### Alarms
+
+There are two independent alarms. Each one has a time, its own days of the week and a switch. Set them in Home
+Assistant or on the clock.
+
+On the clock, each press of **Set** shows the next page: time of alarm 1, days of alarm 1, time of alarm 2, days of
+alarm 2, then the clock again. It also goes back to the clock after 15 seconds without a press.
+
+```
+Alarm 1    07:00      Alarm 1 Wed: yes
+On       MTWTF--       M T[W]T F - -
+```
+
+| Button | Time page | Days page | While an alarm rings |
+|---|---|---|---|
+| On/Off | Switch the alarm on or off | Add or remove the selected day | Stop (also during a snooze) |
+| Set | Next page | Next page | Snooze for 9 minutes |
+| Volume up, down | Hour + or - (hold to go faster) | | Snooze |
+| Previous, Next | Minute - or + (hold to go faster) | Select a day | Snooze |
+| Brightness | Dim the screen | Dim the screen | Snooze |
+
+- The alarm plays the selected station at the `Alarm volume` set in Home Assistant. If the radio is silent for 15
+  seconds, for example without Wi-Fi, the clock beeps instead. It stops by itself after one hour.
+- A bell on the screen means that an alarm will ring in the next 24 hours.
+- The settings survive a power cut, but the time does not: the clock has no battery. After a power cut **it cannot
+  ring until it gets the time** from the network. The screen then shows `Waiting for time`.
+- Stopping the radio in Home Assistant does not stop the alarm: use `Stop alarm`.
+
+The snooze time and the other delays are at the top of `alarms.yaml`.
+
+The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
+which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
+is very small, so the sound is limited to 24 kHz and may still skip.
+
+While it plays, the screen shows the time, the time left in the song, and the title, artist and album as
+scrolling text. The LCD has no accents: `é` becomes `e`, and letters it does not know become `?`.
 
 GPIO 34 and 35 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
 pins use the internal pull-up.
@@ -99,8 +174,19 @@ cd firmware
 pio test -e native
 ```
 
+The ESPHome alarms are tested on Linux with a fake radio, by pressing the buttons and waiting for the sound:
+
+```sh
+cd esphome
+esphome compile test_alarms.yaml && python test_alarms.py
+```
+
 GitHub Actions runs these tests and builds the firmware and the ESPHome prototype on every
-pull request.
+pull request. It also runs these two checks when the files change:
+
+- `kicad/check.sh`: the schematics, the boards, and that both match. Needs Docker and jq.
+- `freecadcmd 3d/check.py`: the enclosure rebuilds without error and matches the 3MF files. Needs FreeCAD 1.0. After a
+  change to the model, run it with `EXPORT=1` to write the 3MF and STEP files again.
 
 ## Firmware pinout
 
@@ -109,23 +195,22 @@ pull request.
 | LCD RS, EN, D4, D5, D6, D7 | 19, 18, 5, 17, 16, 4 |
 | LCD backlight | 15 |
 | DHT22 data | 21 |
+| LCD contrast (ESPHome only) | 22 |
 | Amplifier DOUT, BCLK, LRC | 25, 27, 26 |
 | Analog keypad | 34 |
 | Light sensor | 35 |
 
 ## Known issues
 
-`kicad/check.sh` checks the schematic, the PCB and that both match. It needs Docker and jq. GitHub
-Actions runs it when `kicad/` changes.
+**The boards and the enclosure have not been built or tested yet.** Before ordering the boards, print them on paper at
+100 % scale and place your parts on them. Check above all:
 
-**The PCB has not been built or tested yet.** Before ordering it, print it on paper at 100 % scale and place your
-parts on it. Check above all that the two pin rows of your ESP32 board fit: they are 25.4 mm apart here.
+- The two pin rows of your ESP32 board: they are 25.4 mm apart here.
+- The LCD: its front must be 21.5 mm in front of the main board (11 mm spacers).
+- The push buttons: the pins must be 6.5 x 4.5 mm apart, and the stem 3.5 mm in diameter.
+- The speaker: there is room for 50 mm in diameter and 30 mm in depth.
 
-- The PCB (218 x 99 mm) does not fit in the enclosure (180 x 70 x 90 mm). The enclosure also has the buttons on top and the
-  LCD on the front, while the PCB has them on the same side.
-- The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per
-  button.
-- `kicad/alarm-clock-buttons` is an empty project.
+The C++ firmware reads one analog keypad, while the schematic and the ESPHome prototype use one pin per button.
 
 ## License
 

@@ -1,0 +1,190 @@
+# Alarm logic: when to ring, snooze, and the settings from the buttons or Home Assistant.
+# Included by alarm-clock.yaml, which provides the clock, the buttons and the scripts that make sound:
+# wake_up, play_beep and stop_sound. test_alarms.yaml replaces those to test this file on a computer.
+
+substitutions:
+  snooze_time: 9min
+  # Beep if the radio stays silent for this many seconds.
+  radio_timeout_s: 15
+  # Stop by itself after this many minutes.
+  ring_limit_min: 60
+
+# Two alarms. The days and time here are only the first settings: change them on the clock or in Home Assistant.
+packages:
+  alarm_1: !include {file: alarm.yaml, vars: {n: 1, time: "07:00:00", days: "0b00111110"}}  # Monday to Friday
+  alarm_2: !include {file: alarm.yaml, vars: {n: 2, time: "09:00:00", days: "0b01000001"}}  # Saturday and Sunday
+
+# Save a new alarm time quickly (default 1 min), in case the power goes out.
+preferences:
+  flash_write_interval: 10s
+
+globals:
+  # What the Set button shows: 0 the clock, 1 time and 2 days of alarm 1, 3 time and 4 days of alarm 2.
+  - id: alarm_page
+    type: int
+  # Day selected on the days page: 0 is Monday.
+  - id: selected_day
+    type: int
+  # When the amplifier last played something, in ms.
+  - id: last_sound
+    type: uint32_t
+  - id: ring_start
+    type: uint32_t
+  - id: beeping
+    type: bool
+
+number:
+  - platform: template
+    id: alarm_volume
+    name: Alarm volume
+    unit_of_measurement: "%"
+    min_value: 10  # never silent
+    max_value: 100
+    step: 5
+    initial_value: 50
+    optimistic: true
+    restore_value: true
+
+binary_sensor:
+  - platform: template
+    name: Alarm ringing
+    condition:
+      script.is_running: ring_alarm
+
+button:
+  - platform: template
+    name: Snooze alarm
+    on_press:
+      - script.execute: snooze_alarm
+  - platform: template
+    name: Stop alarm
+    on_press:
+      - script.execute: stop_alarm
+
+script:
+  - id: ring_alarm
+    then:
+      - script.stop: snooze_alarm
+      - lambda: |-
+          id(alarm_page) = 0;
+          id(beeping) = false;
+          id(ring_start) = id(last_sound) = millis();
+      - script.execute: wake_up
+      - while:
+          condition:
+            lambda: return millis() - id(ring_start) < ${ring_limit_min} * 60000;
+          then:
+            - delay: 1s
+            - if:
+                condition:
+                  # The beep file is short: play it again after one second of silence.
+                  lambda: |-
+                    return millis() - id(last_sound) >= (id(beeping) ? 1000 : ${radio_timeout_s} * 1000);
+                then:
+                  - lambda: id(beeping) = true;
+                  - script.execute: play_beep
+      - script.execute: stop_alarm
+
+  - id: snooze_alarm
+    then:
+      - if:
+          condition:
+            script.is_running: ring_alarm
+          then:
+            - script.stop: ring_alarm
+            - script.execute: stop_sound
+            - delay: ${snooze_time}
+            - script.execute: ring_alarm
+
+  - id: stop_alarm
+    then:
+      - if:
+          condition:
+            or:
+              - script.is_running: ring_alarm
+              - script.is_running: snooze_alarm
+          then:
+            - script.stop: snooze_alarm
+            - script.execute: stop_sound
+            - script.stop: ring_alarm
+
+  # --- What the buttons do while an alarm rings or is on the screen ---
+
+  # Set: next page, then back to the clock.
+  - id: next_alarm_page
+    then:
+      - if:
+          condition:
+            script.is_running: ring_alarm
+          then:
+            - script.execute: snooze_alarm
+          else:
+            - lambda: |-
+                id(alarm_page) = (id(alarm_page) + 1) % 5;
+                id(selected_day) = 0;
+            - script.execute: close_alarm_page
+
+  # Volume and Previous/Next: snooze, or change the time, again and again while held.
+  # On a days page, one minute more or less selects another day.
+  - id: move_alarm
+    mode: restart
+    parameters:
+      minutes: int
+    then:
+      - if:
+          condition:
+            script.is_running: ring_alarm
+          then:
+            - script.execute: snooze_alarm
+          else:
+            - script.execute:
+                id: move_alarm_once
+                minutes: !lambda return minutes;
+            - delay: 500ms
+            - while:
+                condition:
+                  and:
+                    - lambda: return id(alarm_page) > 0;
+                    - or:
+                        - binary_sensor.is_on: button_volume_up
+                        - binary_sensor.is_on: button_volume_down
+                        - binary_sensor.is_on: button_previous
+                        - binary_sensor.is_on: button_next
+                then:
+                  - script.execute:
+                      id: move_alarm_once
+                      minutes: !lambda return minutes;
+                  - delay: 150ms
+
+  - id: move_alarm_once
+    parameters:
+      minutes: int
+    then:
+      - lambda: |-
+          if (id(alarm_page) % 2 == 0) {
+            if (abs(minutes) == 1)
+              id(selected_day) = (id(selected_day) + minutes + 7) % 7;
+            return;
+          }
+          auto *alarm = id(alarm_page) > 2 ? id(alarm_2_time) : id(alarm_1_time);
+          int time = (alarm->hour * 60 + alarm->minute + minutes + 24 * 60) % (24 * 60);
+          alarm->make_call().set_time(time / 60, time % 60, 0).perform();
+      - script.execute: close_alarm_page
+
+  # On/Off: the alarm on a time page, the selected day on a days page.
+  - id: toggle_alarm
+    then:
+      - lambda: |-
+          bool second = id(alarm_page) > 2;
+          if (id(alarm_page) % 2 == 0) {
+            (second ? id(alarm_2_days) : id(alarm_1_days)) ^= alarm_day_bit(id(selected_day));
+          } else {
+            (second ? id(alarm_2) : id(alarm_1))->toggle();
+          }
+      - script.execute: close_alarm_page
+
+  - id: close_alarm_page
+    mode: restart
+    then:
+      - delay: 15s
+      - lambda: id(alarm_page) = 0;
