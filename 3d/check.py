@@ -12,7 +12,7 @@ import Mesh
 import MeshPart
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PARTS = {"Body": "Body", "Body001": "Closing", "Body003": "Button"}  # name in FreeCAD: name of the file
+PARTS = {"Body": "Body", "Body001": "Closing"}  # name in FreeCAD: name of the file
 
 
 def check():

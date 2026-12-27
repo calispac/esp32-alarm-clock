@@ -251,6 +251,29 @@ output:
   - platform: ledc
     id: backlight_pin
     pin: GPIO15
+  # A resistor and a capacitor turn this signal into the contrast voltage of the LCD.
+  - platform: ledc
+    id: contrast_pin
+    pin: GPIO22
+    frequency: 20kHz
+
+number:
+  - platform: template
+    id: contrast
+    name: Contrast
+    entity_category: config
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+    initial_value: 65
+    restore_value: true
+    optimistic: true
+    on_value:
+      # The LCD is darkest at 0 V and blank above about 1.5 V, so half of the 3.3 V range is enough.
+      - output.set_level:
+          id: contrast_pin
+          level: !lambda return 0.5f * (1.0f - x / 100.0f);
 
 light:
   - platform: monochromatic

@@ -19,7 +19,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 
 ## Bill of materials
 
-Every part is through-hole, so you can solder the boards by hand. Both boards are 100 mm wide.
+Every part is through-hole, so you can solder the boards by hand.
 
 | Qty | Part | Reference on the schematics |
 |---|---|---|
@@ -29,22 +29,23 @@ Every part is through-hole, so you can solder the boards by hand. Both boards ar
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Small 4 to 8 ohm speaker | not on the schematics |
 | 7 | Momentary push button, C&K PVA1 **OA** H1 (the EE version latches: do not use it) | SW1 to SW7 |
-| 1 | 10 kohm potentiometer, Alps RK09K, vertical (LCD contrast) | RV1 |
 | 9 | 1 kohm resistor | R2 to R9, R12 |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 |
-| 1 | 220 ohm resistor | R11 |
+| 2 | 220 ohm resistor | R11, R13 |
 | 1 | 2N3904 NPN transistor (dims the LCD backlight) | Q1 |
 | 7 | 0.1 uF ceramic capacitor | C1 to C7 |
+| 1 | 10 uF electrolytic capacitor, 5 mm in diameter (LCD contrast) | C8 |
+| 1 | 470 uF electrolytic capacitor, 10 V or more, 8 mm in diameter | C9 |
+| 1 | 1N5819 Schottky diode | D1 |
 | 2 | 1x15 female header, 2.54 mm | J5, J6 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
 | 1 | 1x4 female header, 2.54 mm | U5 |
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
 | 2 | 1x9 female header, 2.54 mm, and 9 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
 | 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
-| 12 | M3 x 10 mm screw (4 per board, 4 for the back plate) | H1 to H4 |
-| 1 | 5 V USB power supply and USB-C cable | not on the schematics |
+| 12 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 per board, 4 for the back plate) | H1 to H4 |
+| 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
 | 1 | 3D-printed enclosure: body and closing (back plate) | `3d/*.3mf` |
-| 7 | 3D-printed button cap | `3d/alarm-clock-Button.3mf` |
 
 The current firmware also expects an analog keypad and a light sensor, which are not on the boards.
 
@@ -55,13 +56,25 @@ The current firmware also expects an analog keypad and a light sensor, which are
 The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the plastic.
 
 1. Solder both [boards](docs/boards.png). The LCD goes on the front of the main board, all the other parts on the back.
-2. Plug the LCD into its socket and screw it to the spacers.
-3. Glue the speaker behind the grille.
-4. Put the caps on the buttons, then screw the buttons board under the top of the enclosure. The screwdriver goes
-   through the four holes in the floor.
-5. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
-6. Screw in the main board from the back, then plug in the ESP32 (USB towards the side opening), the amplifier and the DHT22.
-7. Turn RV1 until the text on the LCD is clear, then close the back plate.
+2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
+3. Plug the LCD into its socket and screw it to the spacers.
+4. Glue the speaker behind the grille.
+5. Screw the buttons board under the top of the enclosure, with the hex key through the open back.
+6. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3.
+7. Screw in the main board, then plug in the ESP32 (USB towards the speaker), the amplifier and the DHT22.
+8. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
+   pulled out. Close the back plate.
+
+The keys are part of the enclosure: thin tongues that bend and press the buttons, with engraved logos.
+
+![The keys](docs/keys.png)
+
+If your buttons have another height, change it in the `Boards` spreadsheet of the FreeCAD model: the screw posts follow.
+
+**Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate and
+**unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
+
+**Contrast.** Set it in Home Assistant, with the "Contrast" setting of the clock. There is no potentiometer.
 
 ## Build and flash the firmware
 
@@ -140,6 +153,7 @@ pull request. It also runs these two checks when the files change:
 | LCD RS, EN, D4, D5, D6, D7 | 19, 18, 5, 17, 16, 4 |
 | LCD backlight | 15 |
 | DHT22 data | 21 |
+| LCD contrast (ESPHome only) | 22 |
 | Amplifier DOUT, BCLK, LRC | 25, 27, 26 |
 | Analog keypad | 34 |
 | Light sensor | 35 |
