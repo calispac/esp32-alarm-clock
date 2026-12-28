@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-52.0 -220 1360 1770.0" width="1360" height="1770" font-family="Helvetica, Arial, sans-serif">
 <rect x="-52.0" y="-220.0" width="1360.0" height="1770.0" rx="0.0" fill="#ffffff" />
-<text x="-10.0" y="-194.0" font-size="28" fill="#222" text-anchor="start" dominant-baseline="central" font-weight="bold">Complete wiring</text>
-<text x="1290.0" y="-194.0" font-size="14" fill="#555" text-anchor="end" dominant-baseline="central">Red: 5 V · Orange: 3.3 V · Black: GND · Other colours: signals</text>
+<text x="-10.0" y="-194.0" font-size="28" fill="#222" text-anchor="start" dy="0.35em" font-weight="bold">Complete wiring</text>
+<text x="1290.0" y="-194.0" font-size="14" fill="#555" text-anchor="end" dy="0.35em">Red: 5 V · Orange: 3.3 V · Black: GND · Other colours: signals</text>
 <rect x="-10.0" y="-20.0" width="1300.0" height="380.0" rx="8.0" fill="#f7f5ef" stroke="#c9c5b8" stroke-width="2"/>
 <rect x="-10.0" y="160.0" width="1300.0" height="20.0" rx="0.0" fill="#e2dfd4" />
 <line x1="50.0" y1="-10.0" x2="630.0" y2="-10.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="-10.0" x2="1230.0" y2="-10.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="0.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
-<text x="1254.0" y="0.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
+<text x="26.0" y="0.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
+<text x="1254.0" y="0.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
 <circle cx="60.0" cy="0.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="0.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="0.0" r="3.4" fill="#55524a" />
@@ -60,8 +60,8 @@
 <circle cx="1220.0" cy="0.0" r="3.4" fill="#55524a" />
 <line x1="50.0" y1="30.0" x2="630.0" y2="30.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="30.0" x2="1230.0" y2="30.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="20.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
-<text x="1254.0" y="20.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
+<text x="26.0" y="20.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
+<text x="1254.0" y="20.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
 <circle cx="60.0" cy="20.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="20.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="20.0" r="3.4" fill="#55524a" />
@@ -114,8 +114,8 @@
 <circle cx="1220.0" cy="20.0" r="3.4" fill="#55524a" />
 <line x1="50.0" y1="310.0" x2="630.0" y2="310.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="310.0" x2="1230.0" y2="310.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="320.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
-<text x="1254.0" y="320.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
+<text x="26.0" y="320.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
+<text x="1254.0" y="320.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
 <circle cx="60.0" cy="320.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="320.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="320.0" r="3.4" fill="#55524a" />
@@ -168,8 +168,8 @@
 <circle cx="1220.0" cy="320.0" r="3.4" fill="#55524a" />
 <line x1="50.0" y1="350.0" x2="630.0" y2="350.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="350.0" x2="1230.0" y2="350.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="340.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
-<text x="1254.0" y="340.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
+<text x="26.0" y="340.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
+<text x="1254.0" y="340.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
 <circle cx="60.0" cy="340.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="340.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="340.0" r="3.4" fill="#55524a" />
@@ -283,8 +283,8 @@
 <circle cx="1220.0" cy="60.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="60.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="60.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="60.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">a</text>
-<text x="1280.0" y="60.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">a</text>
+<text x="0.0" y="60.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">a</text>
+<text x="1280.0" y="60.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">a</text>
 <circle cx="20.0" cy="80.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="80.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="80.0" r="3.4" fill="#55524a" />
@@ -348,8 +348,8 @@
 <circle cx="1220.0" cy="80.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="80.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="80.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="80.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">b</text>
-<text x="1280.0" y="80.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">b</text>
+<text x="0.0" y="80.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">b</text>
+<text x="1280.0" y="80.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">b</text>
 <circle cx="20.0" cy="100.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="100.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="100.0" r="3.4" fill="#55524a" />
@@ -413,8 +413,8 @@
 <circle cx="1220.0" cy="100.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="100.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="100.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="100.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">c</text>
-<text x="1280.0" y="100.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">c</text>
+<text x="0.0" y="100.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">c</text>
+<text x="1280.0" y="100.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">c</text>
 <circle cx="20.0" cy="120.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="120.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="120.0" r="3.4" fill="#55524a" />
@@ -478,8 +478,8 @@
 <circle cx="1220.0" cy="120.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="120.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="120.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="120.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">d</text>
-<text x="1280.0" y="120.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">d</text>
+<text x="0.0" y="120.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">d</text>
+<text x="1280.0" y="120.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">d</text>
 <circle cx="20.0" cy="140.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="140.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="140.0" r="3.4" fill="#55524a" />
@@ -543,8 +543,8 @@
 <circle cx="1220.0" cy="140.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="140.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="140.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="140.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">e</text>
-<text x="1280.0" y="140.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">e</text>
+<text x="0.0" y="140.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">e</text>
+<text x="1280.0" y="140.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">e</text>
 <circle cx="20.0" cy="200.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="200.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="200.0" r="3.4" fill="#55524a" />
@@ -608,8 +608,8 @@
 <circle cx="1220.0" cy="200.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="200.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="200.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="200.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">f</text>
-<text x="1280.0" y="200.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">f</text>
+<text x="0.0" y="200.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">f</text>
+<text x="1280.0" y="200.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">f</text>
 <circle cx="20.0" cy="220.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="220.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="220.0" r="3.4" fill="#55524a" />
@@ -673,8 +673,8 @@
 <circle cx="1220.0" cy="220.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="220.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="220.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="220.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">g</text>
-<text x="1280.0" y="220.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">g</text>
+<text x="0.0" y="220.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">g</text>
+<text x="1280.0" y="220.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">g</text>
 <circle cx="20.0" cy="240.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="240.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="240.0" r="3.4" fill="#55524a" />
@@ -738,8 +738,8 @@
 <circle cx="1220.0" cy="240.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="240.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="240.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="240.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">h</text>
-<text x="1280.0" y="240.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">h</text>
+<text x="0.0" y="240.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">h</text>
+<text x="1280.0" y="240.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">h</text>
 <circle cx="20.0" cy="260.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="260.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="260.0" r="3.4" fill="#55524a" />
@@ -803,8 +803,8 @@
 <circle cx="1220.0" cy="260.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="260.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="260.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="260.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">i</text>
-<text x="1280.0" y="260.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">i</text>
+<text x="0.0" y="260.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">i</text>
+<text x="1280.0" y="260.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">i</text>
 <circle cx="20.0" cy="280.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="280.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="280.0" r="3.4" fill="#55524a" />
@@ -868,41 +868,41 @@
 <circle cx="1220.0" cy="280.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="280.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="280.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="280.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">j</text>
-<text x="1280.0" y="280.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">j</text>
-<text x="20.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">1</text>
-<text x="20.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">1</text>
-<text x="100.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">5</text>
-<text x="100.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">5</text>
-<text x="200.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">10</text>
-<text x="200.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">10</text>
-<text x="300.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">15</text>
-<text x="300.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">15</text>
-<text x="400.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">20</text>
-<text x="400.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">20</text>
-<text x="500.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">25</text>
-<text x="500.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">25</text>
-<text x="600.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">30</text>
-<text x="600.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">30</text>
-<text x="700.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">35</text>
-<text x="700.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">35</text>
-<text x="800.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">40</text>
-<text x="800.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">40</text>
-<text x="900.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">45</text>
-<text x="900.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">45</text>
-<text x="1000.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">50</text>
-<text x="1000.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">50</text>
-<text x="1100.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">55</text>
-<text x="1100.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">55</text>
-<text x="1200.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">60</text>
-<text x="1200.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">60</text>
-<text x="-24.0" y="170.0" font-size="18" fill="#f28e1c" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 -24.0 170.0)">Board A: + rail = 3.3 V</text>
+<text x="0.0" y="280.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">j</text>
+<text x="1280.0" y="280.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">j</text>
+<text x="20.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">1</text>
+<text x="20.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">1</text>
+<text x="100.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">5</text>
+<text x="100.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">5</text>
+<text x="200.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">10</text>
+<text x="200.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">10</text>
+<text x="300.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">15</text>
+<text x="300.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">15</text>
+<text x="400.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">20</text>
+<text x="400.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">20</text>
+<text x="500.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">25</text>
+<text x="500.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">25</text>
+<text x="600.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">30</text>
+<text x="600.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">30</text>
+<text x="700.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">35</text>
+<text x="700.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">35</text>
+<text x="800.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">40</text>
+<text x="800.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">40</text>
+<text x="900.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">45</text>
+<text x="900.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">45</text>
+<text x="1000.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">50</text>
+<text x="1000.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">50</text>
+<text x="1100.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">55</text>
+<text x="1100.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">55</text>
+<text x="1200.0" y="44.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">60</text>
+<text x="1200.0" y="296.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">60</text>
+<text x="-24.0" y="170.0" font-size="18" fill="#f28e1c" text-anchor="middle" dy="0.35em" font-weight="bold" transform="rotate(-90 -24.0 170.0)">Board A: + rail = 3.3 V</text>
 <rect x="-10.0" y="910.0" width="1300.0" height="380.0" rx="8.0" fill="#f7f5ef" stroke="#c9c5b8" stroke-width="2"/>
 <rect x="-10.0" y="1090.0" width="1300.0" height="20.0" rx="0.0" fill="#e2dfd4" />
 <line x1="50.0" y1="920.0" x2="630.0" y2="920.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="920.0" x2="1230.0" y2="920.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="930.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
-<text x="1254.0" y="930.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
+<text x="26.0" y="930.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
+<text x="1254.0" y="930.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
 <circle cx="60.0" cy="930.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="930.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="930.0" r="3.4" fill="#55524a" />
@@ -955,8 +955,8 @@
 <circle cx="1220.0" cy="930.0" r="3.4" fill="#55524a" />
 <line x1="50.0" y1="960.0" x2="630.0" y2="960.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="960.0" x2="1230.0" y2="960.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="950.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
-<text x="1254.0" y="950.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
+<text x="26.0" y="950.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
+<text x="1254.0" y="950.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
 <circle cx="60.0" cy="950.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="950.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="950.0" r="3.4" fill="#55524a" />
@@ -1009,8 +1009,8 @@
 <circle cx="1220.0" cy="950.0" r="3.4" fill="#55524a" />
 <line x1="50.0" y1="1240.0" x2="630.0" y2="1240.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="1240.0" x2="1230.0" y2="1240.0" stroke="#d62728" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="1250.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
-<text x="1254.0" y="1250.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
+<text x="26.0" y="1250.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
+<text x="1254.0" y="1250.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
 <circle cx="60.0" cy="1250.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="1250.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="1250.0" r="3.4" fill="#55524a" />
@@ -1063,8 +1063,8 @@
 <circle cx="1220.0" cy="1250.0" r="3.4" fill="#55524a" />
 <line x1="50.0" y1="1280.0" x2="630.0" y2="1280.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="650.0" y1="1280.0" x2="1230.0" y2="1280.0" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/>
-<text x="26.0" y="1270.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
-<text x="1254.0" y="1270.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
+<text x="26.0" y="1270.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
+<text x="1254.0" y="1270.0" font-size="18" fill="#1f5fbf" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
 <circle cx="60.0" cy="1270.0" r="3.4" fill="#55524a" />
 <circle cx="80.0" cy="1270.0" r="3.4" fill="#55524a" />
 <circle cx="100.0" cy="1270.0" r="3.4" fill="#55524a" />
@@ -1178,8 +1178,8 @@
 <circle cx="1220.0" cy="990.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="990.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="990.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="990.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">a</text>
-<text x="1280.0" y="990.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">a</text>
+<text x="0.0" y="990.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">a</text>
+<text x="1280.0" y="990.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">a</text>
 <circle cx="20.0" cy="1010.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1010.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1010.0" r="3.4" fill="#55524a" />
@@ -1243,8 +1243,8 @@
 <circle cx="1220.0" cy="1010.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1010.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1010.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1010.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">b</text>
-<text x="1280.0" y="1010.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">b</text>
+<text x="0.0" y="1010.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">b</text>
+<text x="1280.0" y="1010.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">b</text>
 <circle cx="20.0" cy="1030.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1030.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1030.0" r="3.4" fill="#55524a" />
@@ -1308,8 +1308,8 @@
 <circle cx="1220.0" cy="1030.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1030.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1030.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1030.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">c</text>
-<text x="1280.0" y="1030.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">c</text>
+<text x="0.0" y="1030.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">c</text>
+<text x="1280.0" y="1030.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">c</text>
 <circle cx="20.0" cy="1050.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1050.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1050.0" r="3.4" fill="#55524a" />
@@ -1373,8 +1373,8 @@
 <circle cx="1220.0" cy="1050.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1050.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1050.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1050.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">d</text>
-<text x="1280.0" y="1050.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">d</text>
+<text x="0.0" y="1050.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">d</text>
+<text x="1280.0" y="1050.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">d</text>
 <circle cx="20.0" cy="1070.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1070.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1070.0" r="3.4" fill="#55524a" />
@@ -1438,8 +1438,8 @@
 <circle cx="1220.0" cy="1070.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1070.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1070.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1070.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">e</text>
-<text x="1280.0" y="1070.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">e</text>
+<text x="0.0" y="1070.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">e</text>
+<text x="1280.0" y="1070.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">e</text>
 <circle cx="20.0" cy="1130.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1130.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1130.0" r="3.4" fill="#55524a" />
@@ -1503,8 +1503,8 @@
 <circle cx="1220.0" cy="1130.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1130.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1130.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1130.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">f</text>
-<text x="1280.0" y="1130.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">f</text>
+<text x="0.0" y="1130.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">f</text>
+<text x="1280.0" y="1130.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">f</text>
 <circle cx="20.0" cy="1150.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1150.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1150.0" r="3.4" fill="#55524a" />
@@ -1568,8 +1568,8 @@
 <circle cx="1220.0" cy="1150.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1150.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1150.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1150.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">g</text>
-<text x="1280.0" y="1150.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">g</text>
+<text x="0.0" y="1150.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">g</text>
+<text x="1280.0" y="1150.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">g</text>
 <circle cx="20.0" cy="1170.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1170.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1170.0" r="3.4" fill="#55524a" />
@@ -1633,8 +1633,8 @@
 <circle cx="1220.0" cy="1170.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1170.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1170.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1170.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">h</text>
-<text x="1280.0" y="1170.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">h</text>
+<text x="0.0" y="1170.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">h</text>
+<text x="1280.0" y="1170.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">h</text>
 <circle cx="20.0" cy="1190.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1190.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1190.0" r="3.4" fill="#55524a" />
@@ -1698,8 +1698,8 @@
 <circle cx="1220.0" cy="1190.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1190.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1190.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1190.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">i</text>
-<text x="1280.0" y="1190.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">i</text>
+<text x="0.0" y="1190.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">i</text>
+<text x="1280.0" y="1190.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">i</text>
 <circle cx="20.0" cy="1210.0" r="3.4" fill="#55524a" />
 <circle cx="40.0" cy="1210.0" r="3.4" fill="#55524a" />
 <circle cx="60.0" cy="1210.0" r="3.4" fill="#55524a" />
@@ -1763,285 +1763,306 @@
 <circle cx="1220.0" cy="1210.0" r="3.4" fill="#55524a" />
 <circle cx="1240.0" cy="1210.0" r="3.4" fill="#55524a" />
 <circle cx="1260.0" cy="1210.0" r="3.4" fill="#55524a" />
-<text x="0.0" y="1210.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">j</text>
-<text x="1280.0" y="1210.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">j</text>
-<text x="20.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">1</text>
-<text x="20.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">1</text>
-<text x="100.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">5</text>
-<text x="100.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">5</text>
-<text x="200.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">10</text>
-<text x="200.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">10</text>
-<text x="300.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">15</text>
-<text x="300.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">15</text>
-<text x="400.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">20</text>
-<text x="400.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">20</text>
-<text x="500.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">25</text>
-<text x="500.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">25</text>
-<text x="600.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">30</text>
-<text x="600.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">30</text>
-<text x="700.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">35</text>
-<text x="700.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">35</text>
-<text x="800.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">40</text>
-<text x="800.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">40</text>
-<text x="900.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">45</text>
-<text x="900.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">45</text>
-<text x="1000.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">50</text>
-<text x="1000.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">50</text>
-<text x="1100.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">55</text>
-<text x="1100.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">55</text>
-<text x="1200.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">60</text>
-<text x="1200.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dominant-baseline="central">60</text>
-<text x="-24.0" y="1100.0" font-size="18" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 -24.0 1100.0)">Board B: + rail = 5 V</text>
+<text x="0.0" y="1210.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">j</text>
+<text x="1280.0" y="1210.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">j</text>
+<text x="20.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">1</text>
+<text x="20.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">1</text>
+<text x="100.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">5</text>
+<text x="100.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">5</text>
+<text x="200.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">10</text>
+<text x="200.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">10</text>
+<text x="300.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">15</text>
+<text x="300.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">15</text>
+<text x="400.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">20</text>
+<text x="400.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">20</text>
+<text x="500.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">25</text>
+<text x="500.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">25</text>
+<text x="600.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">30</text>
+<text x="600.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">30</text>
+<text x="700.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">35</text>
+<text x="700.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">35</text>
+<text x="800.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">40</text>
+<text x="800.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">40</text>
+<text x="900.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">45</text>
+<text x="900.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">45</text>
+<text x="1000.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">50</text>
+<text x="1000.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">50</text>
+<text x="1100.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">55</text>
+<text x="1100.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">55</text>
+<text x="1200.0" y="974.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">60</text>
+<text x="1200.0" y="1226.0" font-size="11" fill="#777" text-anchor="middle" dy="0.35em">60</text>
+<text x="-24.0" y="1100.0" font-size="18" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" transform="rotate(-90 -24.0 1100.0)">Board B: + rail = 5 V</text>
 <rect x="406.0" y="516.0" width="406.0" height="228.0" rx="8.0" fill="#1d1f24" />
 <rect x="392.0" y="596.0" width="60.0" height="68.0" rx="6.0" fill="#b9bcc2" />
-<text x="422.0" y="630.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" transform="rotate(-90 422.0 630.0)">USB</text>
+<text x="422.0" y="630.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" transform="rotate(-90 422.0 630.0)">USB</text>
 <rect x="608.0" y="568.0" width="140.0" height="124.0" rx="4.0" fill="#c9ccd1" />
 <rect x="748.0" y="562.0" width="62.0" height="136.0" rx="2.0" fill="#33363d" />
-<text x="678.0" y="630.0" font-size="13" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">ESP-WROOM-32</text>
-<text x="532.0" y="630.0" font-size="13" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">ESP32 DevKit V1</text>
+<text x="678.0" y="630.0" font-size="13" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">ESP-WROOM-32</text>
+<text x="532.0" y="630.0" font-size="13" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">ESP32 DevKit V1</text>
 <rect x="754.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="760.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 760.0 541.0)">EN</text>
+<text x="760.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 760.0 541.0)">EN</text>
 <rect x="734.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="740.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 740.0 541.0)">VP</text>
+<text x="740.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 740.0 541.0)">VP</text>
 <rect x="714.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="720.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 720.0 541.0)">VN</text>
+<text x="720.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 720.0 541.0)">VN</text>
 <rect x="694.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="700.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 700.0 541.0)">D34</text>
+<text x="700.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 700.0 541.0)">D34</text>
 <rect x="674.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="680.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 680.0 541.0)">D35</text>
+<text x="680.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 680.0 541.0)">D35</text>
 <rect x="654.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="660.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 660.0 541.0)">D32</text>
+<text x="660.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 660.0 541.0)">D32</text>
 <rect x="634.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="640.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 640.0 541.0)">D33</text>
+<text x="640.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 640.0 541.0)">D33</text>
 <rect x="614.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="620.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 620.0 541.0)">D25</text>
+<text x="620.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 620.0 541.0)">D25</text>
 <rect x="594.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="600.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 600.0 541.0)">D26</text>
+<text x="600.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 600.0 541.0)">D26</text>
 <rect x="574.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="580.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 580.0 541.0)">D27</text>
+<text x="580.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 580.0 541.0)">D27</text>
 <rect x="554.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="560.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 560.0 541.0)">D14</text>
+<text x="560.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 560.0 541.0)">D14</text>
 <rect x="534.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="540.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 540.0 541.0)">D12</text>
+<text x="540.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 540.0 541.0)">D12</text>
 <rect x="514.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="520.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 520.0 541.0)">D13</text>
+<text x="520.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 520.0 541.0)">D13</text>
 <rect x="494.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="500.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 500.0 541.0)">GND</text>
+<text x="500.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 500.0 541.0)">GND</text>
 <rect x="474.0" y="524.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="480.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 480.0 541.0)">VIN</text>
+<text x="480.0" y="541.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 480.0 541.0)">VIN</text>
 <rect x="754.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="760.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 760.0 719.0)">D23</text>
+<text x="760.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 760.0 719.0)">D23</text>
 <rect x="734.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="740.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 740.0 719.0)">D22</text>
+<text x="740.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 740.0 719.0)">D22</text>
 <rect x="714.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="720.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 720.0 719.0)">TX0</text>
+<text x="720.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 720.0 719.0)">TX0</text>
 <rect x="694.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="700.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 700.0 719.0)">RX0</text>
+<text x="700.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 700.0 719.0)">RX0</text>
 <rect x="674.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="680.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 680.0 719.0)">D21</text>
+<text x="680.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 680.0 719.0)">D21</text>
 <rect x="654.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="660.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 660.0 719.0)">D19</text>
+<text x="660.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 660.0 719.0)">D19</text>
 <rect x="634.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="640.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 640.0 719.0)">D18</text>
+<text x="640.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 640.0 719.0)">D18</text>
 <rect x="614.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="620.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 620.0 719.0)">D5</text>
+<text x="620.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 620.0 719.0)">D5</text>
 <rect x="594.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="600.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 600.0 719.0)">D17</text>
+<text x="600.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 600.0 719.0)">D17</text>
 <rect x="574.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="580.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 580.0 719.0)">D16</text>
+<text x="580.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 580.0 719.0)">D16</text>
 <rect x="554.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="560.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 560.0 719.0)">D4</text>
+<text x="560.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 560.0 719.0)">D4</text>
 <rect x="534.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="540.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 540.0 719.0)">D2</text>
+<text x="540.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 540.0 719.0)">D2</text>
 <rect x="514.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="520.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 520.0 719.0)">D15</text>
+<text x="520.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 520.0 719.0)">D15</text>
 <rect x="494.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="500.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 500.0 719.0)">GND</text>
+<text x="500.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 500.0 719.0)">GND</text>
 <rect x="474.0" y="724.0" width="12.0" height="12.0" rx="1.0" fill="#d9b85c" />
-<text x="480.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dominant-baseline="central" transform="rotate(90 480.0 719.0)">3V3</text>
+<text x="480.0" y="719.0" font-size="11" fill="#fff" text-anchor="end" dy="0.35em" transform="rotate(90 480.0 719.0)">3V3</text>
 <rect x="596.0" y="1198.0" width="630.0" height="284.0" rx="6.0" fill="#1f6b3a" stroke="#134525" stroke-width="2"/>
 <rect x="632.0" y="1268.0" width="560.0" height="172.0" rx="6.0" fill="#23262b" />
 <rect x="668.0" y="1292.0" width="488.0" height="124.0" rx="4.0" fill="#3f62d8" />
-<text x="912.0" y="1332.0" font-size="26" fill="#fff" text-anchor="middle" dominant-baseline="central">27/12/2026 14:30</text>
-<text x="912.0" y="1376.0" font-size="26" fill="#fff" text-anchor="middle" dominant-baseline="central">45.0% 21.5°C</text>
-<text x="1080.0" y="1242.0" font-size="13" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">DS1  LCD 16x2 (WC1602A)</text>
+<text x="912.0" y="1332.0" font-size="26" fill="#fff" text-anchor="middle" dy="0.35em">27/12/2026 14:30</text>
+<text x="912.0" y="1376.0" font-size="26" fill="#fff" text-anchor="middle" dy="0.35em">45.0% 21.5°C</text>
+<text x="1080.0" y="1242.0" font-size="13" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">DS1  LCD 16x2 (WC1602A)</text>
 <circle cx="660.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="660.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 660.0 1222.0)">VSS</text>
+<text x="660.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 660.0 1222.0)">VSS</text>
 <circle cx="680.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="680.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 680.0 1222.0)">VDD</text>
+<text x="680.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 680.0 1222.0)">VDD</text>
 <circle cx="700.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="700.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 700.0 1222.0)">VO</text>
+<text x="700.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 700.0 1222.0)">VO</text>
 <circle cx="720.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="720.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 720.0 1222.0)">RS</text>
+<text x="720.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 720.0 1222.0)">RS</text>
 <circle cx="740.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="740.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 740.0 1222.0)">RW</text>
+<text x="740.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 740.0 1222.0)">RW</text>
 <circle cx="760.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="760.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 760.0 1222.0)">E</text>
+<text x="760.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 760.0 1222.0)">E</text>
 <circle cx="780.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="780.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 780.0 1222.0)">D0</text>
+<text x="780.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 780.0 1222.0)">D0</text>
 <circle cx="800.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="800.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 800.0 1222.0)">D1</text>
+<text x="800.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 800.0 1222.0)">D1</text>
 <circle cx="820.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="820.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 820.0 1222.0)">D2</text>
+<text x="820.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 820.0 1222.0)">D2</text>
 <circle cx="840.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="840.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 840.0 1222.0)">D3</text>
+<text x="840.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 840.0 1222.0)">D3</text>
 <circle cx="860.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="860.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 860.0 1222.0)">D4</text>
+<text x="860.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 860.0 1222.0)">D4</text>
 <circle cx="880.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="880.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 880.0 1222.0)">D5</text>
+<text x="880.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 880.0 1222.0)">D5</text>
 <circle cx="900.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="900.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 900.0 1222.0)">D6</text>
+<text x="900.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 900.0 1222.0)">D6</text>
 <circle cx="920.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="920.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 920.0 1222.0)">D7</text>
+<text x="920.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 920.0 1222.0)">D7</text>
 <circle cx="940.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="940.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 940.0 1222.0)">A</text>
+<text x="940.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 940.0 1222.0)">A</text>
 <circle cx="960.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="960.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 960.0 1222.0)">K</text>
+<text x="960.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 960.0 1222.0)">K</text>
 <line x1="560.0" y1="1010.0" x2="640.0" y2="1010.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="576.0" y="1002.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="583.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="592.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="601.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="614.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="600.0" y="1025.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R13 220</text>
+<text x="600.0" y="1025.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R13 220</text>
 <line x1="520.0" y1="1050.0" x2="560.0" y2="1050.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <circle cx="540.0" cy="1050.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
 <rect x="522.6" y="1038.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
-<text x="540.0" y="1043.6" font-size="11" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C8</text>
-<text x="540.0" y="1057.6" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central">10µ</text>
-<text x="575.0" y="1050.0" font-size="15" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
+<text x="540.0" y="1043.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C8</text>
+<text x="540.0" y="1057.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">10µ</text>
+<text x="575.0" y="1050.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="940.0" y1="1030.0" x2="1020.0" y2="1030.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="956.0" y="1022.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="963.0" y="1022.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="972.0" y="1022.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="981.0" y="1022.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="994.0" y="1022.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="980.0" y="1015.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R11 220</text>
+<text x="980.0" y="1015.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R11 220</text>
 <path d="M1048.0 1059.0L1112.0 1059.0A32.0 28.0 0 0 0 1048.0 1059.0Z" fill="#2b2b2b"/>
-<text x="1060.0" y="1050.0" font-size="11" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">E</text>
-<text x="1080.0" y="1050.0" font-size="11" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">B</text>
-<text x="1100.0" y="1050.0" font-size="11" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C</text>
-<rect x="1158.3" y="1041.0" width="67.4" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="1192.0" y="1050.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">Q1 2N3904</text>
-<text x="1192.0" y="1067.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">flat side towards row e</text>
+<text x="1060.0" y="1050.0" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">E</text>
+<text x="1080.0" y="1050.0" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">B</text>
+<text x="1100.0" y="1050.0" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C</text>
+<rect x="1155.0" y="1041.0" width="74.0" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="1192.0" y="1050.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">Q1 2N2222A</text>
+<text x="1192.0" y="1067.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">flat side towards row e</text>
 <line x1="1080.0" y1="1010.0" x2="1160.0" y2="1010.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="1096.0" y="1002.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="1103.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="1112.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="1121.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="1134.0" y="1002.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="1120.0" y="996.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R12 1k</text>
+<text x="1120.0" y="996.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R12 1k</text>
 <line x1="100.0" y1="140.0" x2="100.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="140.0" y1="140.0" x2="140.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="92.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="120.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="65.6" y="103.0" width="108.8" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="120.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW7 Brightness</text>
-<text x="120.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO13</text>
-<line x1="100.0" y1="220.0" x2="140.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="120" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="120.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C7</text>
+<rect x="65.6" y="103.0" width="108.8" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="120.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW7 Brightness</text>
+<text x="120.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO13</text>
+<line x1="140.0" y1="220.0" x2="100.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="120.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="132.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="120.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C7</text>
+<text x="120.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="85.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="20.0" y1="260.0" x2="100.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="36.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="43.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="52.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="61.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="74.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="60.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R9 1k</text>
+<text x="60.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R9 1k</text>
 <line x1="260.0" y1="140.0" x2="260.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="300.0" y1="140.0" x2="300.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="252.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="280.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="232.8" y="103.0" width="94.4" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="280.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW5 Previous</text>
-<text x="280.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO14</text>
-<line x1="260.0" y1="220.0" x2="300.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="280" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="280.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C5</text>
+<rect x="232.8" y="103.0" width="94.4" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="280.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW5 Previous</text>
+<text x="280.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO14</text>
+<line x1="300.0" y1="220.0" x2="260.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="280.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="292.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="280.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C5</text>
+<text x="280.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="245.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="180.0" y1="260.0" x2="260.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="196.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="203.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="212.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="221.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="234.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="220.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R7 1k</text>
+<text x="220.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R7 1k</text>
 <line x1="420.0" y1="140.0" x2="420.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="460.0" y1="140.0" x2="460.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="412.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="440.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="382.0" y="103.0" width="116.0" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="440.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW4 Volume down</text>
-<text x="440.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO33</text>
-<line x1="420.0" y1="220.0" x2="460.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="440" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="440.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C4</text>
+<rect x="382.0" y="103.0" width="116.0" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="440.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW4 Volume down</text>
+<text x="440.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO33</text>
+<line x1="460.0" y1="220.0" x2="420.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="440.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="452.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="440.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C4</text>
+<text x="440.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="405.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="340.0" y1="260.0" x2="420.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="356.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="363.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="372.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="381.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="394.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="380.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R6 1k</text>
+<text x="380.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R6 1k</text>
 <line x1="580.0" y1="140.0" x2="580.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="620.0" y1="140.0" x2="620.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="572.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="600.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="549.2" y="103.0" width="101.6" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="600.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW3 Volume up</text>
-<text x="600.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO32</text>
-<line x1="580.0" y1="220.0" x2="620.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="600" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="600.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C3</text>
+<rect x="549.2" y="103.0" width="101.6" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="600.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW3 Volume up</text>
+<text x="600.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO32</text>
+<line x1="620.0" y1="220.0" x2="580.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="600.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="612.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="600.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C3</text>
+<text x="600.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="565.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="500.0" y1="260.0" x2="580.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="516.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="523.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="532.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="541.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="554.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="540.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R5 1k</text>
+<text x="540.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R5 1k</text>
 <line x1="740.0" y1="140.0" x2="740.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="780.0" y1="140.0" x2="780.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="732.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="760.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="730.8" y="103.0" width="58.4" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="760.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW2 Set</text>
-<text x="760.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO35</text>
-<line x1="740.0" y1="220.0" x2="780.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="760" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="760.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C2</text>
+<rect x="730.8" y="103.0" width="58.4" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="760.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW2 Set</text>
+<text x="760.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO35</text>
+<line x1="780.0" y1="220.0" x2="740.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="760.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="772.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="760.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C2</text>
+<text x="760.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="725.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="660.0" y1="260.0" x2="740.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="676.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="683.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="692.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="701.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="714.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="700.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R4 1k</text>
+<text x="700.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R4 1k</text>
 <line x1="900.0" y1="140.0" x2="900.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="940.0" y1="140.0" x2="940.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="892.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="920.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="869.2" y="103.0" width="101.6" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="920.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW1 Play/Stop</text>
-<text x="920.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO34</text>
-<line x1="900.0" y1="220.0" x2="940.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="920" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="920.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C1</text>
+<rect x="869.2" y="103.0" width="101.6" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="920.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW1 Play/Stop</text>
+<text x="920.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO34</text>
+<line x1="940.0" y1="220.0" x2="900.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="920.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="932.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="920.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C1</text>
+<text x="920.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="885.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="820.0" y1="260.0" x2="900.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="836.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="843.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="852.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="861.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="874.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="860.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R3 1k</text>
+<text x="860.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R3 1k</text>
 <line x1="1060.0" y1="140.0" x2="1060.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="1100.0" y1="140.0" x2="1100.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="1052.0" y="146.0" width="56.0" height="48.0" rx="4.0" fill="#3a3d44" />
 <circle cx="1080.0" cy="170.0" r="15.0" fill="#d9dce1" />
-<rect x="1047.2" y="103.0" width="65.6" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="1080.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW6 Next</text>
-<text x="1080.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO23</text>
-<line x1="1060.0" y1="220.0" x2="1100.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="1080" cy="220" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="1080.0" y="220.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C6</text>
+<rect x="1047.2" y="103.0" width="65.6" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="1080.0" y="112.0" font-size="12" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW6 Next</text>
+<text x="1080.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO23</text>
+<line x1="1100.0" y1="220.0" x2="1060.0" y2="220.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1080.0" cy="220.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="1092.6" y="208.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="1080.0" y="213.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C6</text>
+<text x="1080.0" y="227.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="1045.0" y="220.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <line x1="980.0" y1="260.0" x2="1060.0" y2="260.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="996.0" y="252.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
 <rect x="1003.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
 <rect x="1012.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="1021.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="1034.0" y="252.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="1020.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R8 1k</text>
+<text x="1020.0" y="245.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R8 1k</text>
 <line x1="840.0" y1="140.0" x2="840.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <line x1="880.0" y1="140.0" x2="880.0" y2="200.0" stroke="#aaa" stroke-width="5" stroke-linecap="round"/>
 <rect x="834.0" y="146.0" width="52.0" height="48.0" rx="4.0" fill="#3a3d44" />
@@ -2052,76 +2073,84 @@
 <rect x="832.0" y="52.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
 <rect x="841.0" y="52.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
 <rect x="854.0" y="52.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="840.0" y="45.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R10b 1k</text>
+<text x="840.0" y="45.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R10b 1k</text>
 <line x1="840.0" y1="80.0" x2="880.0" y2="80.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="860" cy="80" rx="15" ry="7.5" fill="#d98b2b" stroke="#935a12"/>
-<text x="860.0" y="80.0" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C8b</text>
-<rect x="799.0" y="107.0" width="74.0" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="836.0" y="116.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">SW8 Snooze</text>
-<text x="810.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO36</text>
+<circle cx="860.0" cy="80.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="842.6" y="68.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="860.0" y="73.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C8b</text>
+<text x="860.0" y="87.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">1µ</text>
+<text x="895.0" y="80.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
+<rect x="799.0" y="107.0" width="74.0" height="18.0" rx="3.0" fill="#ffffff" stroke="#bbb"/><text x="836.0" y="116.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">SW8 Snooze</text>
+<text x="810.0" y="92.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">GPIO36</text>
 <line x1="144.0" y1="1350.0" x2="124.0" y2="1410.0" stroke="#555" stroke-width="3" stroke-linecap="round"/>
 <line x1="176.0" y1="1350.0" x2="196.0" y2="1410.0" stroke="#555" stroke-width="3" stroke-linecap="round"/>
 <circle cx="160.0" cy="1450.0" r="52.0" fill="#4a4d54" />
 <circle cx="160.0" cy="1450.0" r="38.0" fill="#2b2d32" />
 <circle cx="160.0" cy="1450.0" r="16.0" fill="#6d7078" />
-<text x="160.0" y="1512.0" font-size="13" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">Speaker, 4 ohm, 3 W</text>
+<text x="160.0" y="1512.0" font-size="13" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold">Speaker, 4 ohm, 3 W</text>
 <rect x="84.0" y="1198.0" width="152.0" height="162.0" rx="6.0" fill="#2b4f9e" stroke="#1b3268" stroke-width="2"/>
 <rect x="128.0" y="1322.0" width="64.0" height="36.0" rx="2.0" fill="#3fa35b" />
 <circle cx="144.0" cy="1340.0" r="8.0" fill="#c9ccd1" />
 <circle cx="176.0" cy="1340.0" r="8.0" fill="#c9ccd1" />
-<text x="160.0" y="1284.0" font-size="13" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">J2 MAX98357A</text>
-<text x="160.0" y="1304.0" font-size="12" fill="#fff" text-anchor="middle" dominant-baseline="central">amplifier</text>
+<text x="160.0" y="1284.0" font-size="13" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">J2 MAX98357A</text>
+<text x="160.0" y="1304.0" font-size="12" fill="#fff" text-anchor="middle" dy="0.35em">amplifier</text>
 <circle cx="100.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="100.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 100.0 1222.0)">VIN</text>
+<text x="100.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 100.0 1222.0)">VIN</text>
 <circle cx="120.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="120.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 120.0 1222.0)">GND</text>
+<text x="120.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 120.0 1222.0)">GND</text>
 <circle cx="140.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="140.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 140.0 1222.0)">SD</text>
+<text x="140.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 140.0 1222.0)">SD</text>
 <circle cx="160.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="160.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 160.0 1222.0)">GAIN</text>
+<text x="160.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 160.0 1222.0)">GAIN</text>
 <circle cx="180.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="180.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 180.0 1222.0)">DIN</text>
+<text x="180.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 180.0 1222.0)">DIN</text>
 <circle cx="200.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="200.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 200.0 1222.0)">BCLK</text>
+<text x="200.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 200.0 1222.0)">BCLK</text>
 <circle cx="220.0" cy="1210.0" r="6.6" fill="#d9b85c" />
-<text x="220.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dominant-baseline="central" transform="rotate(90 220.0 1222.0)">LRC</text>
-<rect x="1110.0" y="-132.0" width="120.0" height="180.0" rx="6.0" fill="#f4f4f4" stroke="#999" stroke-width="2"/>
-<rect x="1126.0" y="-116.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
-<rect x="1126.0" y="-97.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
-<rect x="1126.0" y="-78.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
-<rect x="1126.0" y="-59.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
-<rect x="1126.0" y="-40.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
-<text x="1170.0" y="-8.0" font-size="13" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold">U5 DHT22</text>
+<text x="220.0" y="1222.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(90 220.0 1222.0)">LRC</text>
+<rect x="1074.0" y="-132.0" width="172.0" height="180.0" rx="6.0" fill="#2b4f9e" stroke="#1b3268" stroke-width="2"/>
+<rect x="1104.0" y="-124.0" width="112.0" height="100.0" rx="4.0" fill="#f4f4f4" />
+<rect x="1116.0" y="-116.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
+<rect x="1116.0" y="-97.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
+<rect x="1116.0" y="-78.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
+<rect x="1116.0" y="-59.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
+<rect x="1116.0" y="-40.0" width="88.0" height="9.0" rx="2.0" fill="#c4c7cc" />
+<text x="1160.0" y="-2.0" font-size="13" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">U5 DHT22 module</text>
 <line x1="1140.0" y1="48.0" x2="1140.0" y2="60.0" stroke="#999" stroke-width="4" stroke-linecap="round"/>
-<text x="1140.0" y="42.0" font-size="11" fill="#222" text-anchor="start" dominant-baseline="central" transform="rotate(-90 1140.0 42.0)">VDD</text>
+<text x="1140.0" y="42.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(-90 1140.0 42.0)">GND</text>
 <line x1="1160.0" y1="48.0" x2="1160.0" y2="60.0" stroke="#999" stroke-width="4" stroke-linecap="round"/>
-<text x="1160.0" y="42.0" font-size="11" fill="#222" text-anchor="start" dominant-baseline="central" transform="rotate(-90 1160.0 42.0)">DATA</text>
+<text x="1160.0" y="42.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(-90 1160.0 42.0)">VCC</text>
 <line x1="1180.0" y1="48.0" x2="1180.0" y2="60.0" stroke="#999" stroke-width="4" stroke-linecap="round"/>
-<text x="1180.0" y="42.0" font-size="11" fill="#222" text-anchor="start" dominant-baseline="central" transform="rotate(-90 1180.0 42.0)">NC</text>
-<line x1="1200.0" y1="48.0" x2="1200.0" y2="60.0" stroke="#999" stroke-width="4" stroke-linecap="round"/>
-<text x="1200.0" y="42.0" font-size="11" fill="#222" text-anchor="start" dominant-baseline="central" transform="rotate(-90 1200.0 42.0)">GND</text>
-<line x1="1160.0" y1="100.0" x2="1240.0" y2="100.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<rect x="1176.0" y="92.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
-<rect x="1183.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
-<rect x="1192.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
-<rect x="1201.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
-<rect x="1214.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
-<text x="1200.0" y="116.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R2 1k</text>
+<text x="1180.0" y="42.0" font-size="11" fill="#fff" text-anchor="start" dy="0.35em" transform="rotate(-90 1180.0 42.0)">DATA</text>
+<line x1="1180.0" y1="100.0" x2="1260.0" y2="100.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<rect x="1196.0" y="92.4" width="48.0" height="15.2" rx="6.0" fill="#e6d3a3" stroke="#9c8a5a"/>
+<rect x="1203.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#7a4a1e" />
+<rect x="1212.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#111" />
+<rect x="1221.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#d62728" />
+<rect x="1234.0" y="92.4" width="4.0" height="15.2" rx="0.0" fill="#c9a227" />
+<text x="1220.0" y="116.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">R2 1k</text>
 <rect x="242.0" y="1338.0" width="140.0" height="72.0" rx="6.0" fill="#33363d" />
-<text x="312.0" y="1372.0" font-size="13" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">J4  5 V supply, 2 A</text>
-<text x="260.0" y="1394.0" font-size="16" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">−</text>
-<text x="340.0" y="1394.0" font-size="16" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">+</text>
-<text x="242.0" y="1428.0" font-size="14" fill="#d62728" text-anchor="start" dominant-baseline="central" font-weight="bold">Unplug it before you plug in the USB cable!</text>
+<text x="312.0" y="1372.0" font-size="13" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">J4  5 V supply, 2 A</text>
+<text x="260.0" y="1394.0" font-size="16" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
+<text x="340.0" y="1394.0" font-size="16" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
+<text x="242.0" y="1428.0" font-size="14" fill="#d62728" text-anchor="start" dy="0.35em" font-weight="bold">Unplug it before you plug in the USB cable!</text>
 <line x1="340.0" y1="1030.0" x2="420.0" y2="1030.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="358.0" y="1022.0" width="44.0" height="16.0" rx="2.0" fill="#1c1c1c" />
 <rect x="391.0" y="1022.0" width="5.0" height="16.0" rx="0.0" fill="#dfe3ea" />
-<text x="380.0" y="1047.0" font-size="11" fill="#222" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">D1 1N5819</text>
-<text x="406.0" y="1063.0" font-size="11" fill="#555" text-anchor="middle" dominant-baseline="central" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">ring at column 21</text>
+<text x="380.0" y="1047.0" font-size="11" fill="#222" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">D1 1N5819</text>
+<text x="406.0" y="1063.0" font-size="11" fill="#555" text-anchor="middle" dy="0.35em" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">ring at column 21</text>
 <line x1="840.0" y1="1030.0" x2="800.0" y2="1030.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
-<circle cx="820.0" cy="1030.0" r="31.0" fill="#2d3a5c" stroke="#141b2e"/>
-<rect x="840.9" y="1011.4" width="4.8" height="37.2" rx="0.0" fill="#dfe3ea" />
-<text x="820.0" y="1023.6" font-size="11" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">C9</text>
-<text x="820.0" y="1037.6" font-size="10" fill="#fff" text-anchor="middle" dominant-baseline="central">470µ</text>
-<text x="785.0" y="1030.0" font-size="15" fill="#d62728" text-anchor="middle" dominant-baseline="central" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
+<circle cx="820.0" cy="1030.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="832.6" y="1018.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="820.0" y="1023.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C9</text>
+<text x="820.0" y="1037.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">220µ</text>
+<text x="785.0" y="1030.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
+<line x1="480.0" y1="1030.0" x2="440.0" y2="1030.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+<circle cx="460.0" cy="1030.0" r="20.0" fill="#2d3a5c" stroke="#141b2e"/>
+<rect x="472.6" y="1018.0" width="4.8" height="24.0" rx="0.0" fill="#dfe3ea" />
+<text x="460.0" y="1023.6" font-size="11" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">C10</text>
+<text x="460.0" y="1037.6" font-size="10" fill="#fff" text-anchor="middle" dy="0.35em">220µ</text>
+<text x="425.0" y="1030.0" font-size="15" fill="#d62728" text-anchor="middle" dy="0.35em" font-weight="bold" stroke="#f7f5ef" stroke-width="5" paint-order="stroke">+</text>
 <path d="M480.0 530.0L480.0 504.0Q480.0 498.0 474.0 498.0L386.0 498.0Q380.0 498.0 380.0 504.0L380.0 950.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M480.0 530.0L480.0 504.0Q480.0 498.0 474.0 498.0L386.0 498.0Q380.0 498.0 380.0 504.0L380.0 950.0" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round"/><circle cx="480.0" cy="530.0" r="5" fill="#d62728" stroke="#fff"/><circle cx="380.0" cy="950.0" r="5" fill="#d62728" stroke="#fff"/>
 <path d="M500.0 730.0L500.0 930.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M500.0 730.0L500.0 930.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="500.0" cy="730.0" r="5" fill="#222222" stroke="#fff"/><circle cx="500.0" cy="930.0" r="5" fill="#222222" stroke="#fff"/>
 <path d="M620.0 950.0L660.0 950.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M620.0 950.0L660.0 950.0" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round"/><circle cx="620.0" cy="950.0" r="5" fill="#d62728" stroke="#fff"/><circle cx="660.0" cy="950.0" r="5" fill="#d62728" stroke="#fff"/>
@@ -2176,15 +2205,16 @@
 <path d="M620.0 530.0L620.0 456.0Q620.0 450.0 614.0 450.0L314.0 450.0Q308.0 450.0 308.0 456.0L308.0 798.0Q308.0 804.0 302.0 804.0L186.0 804.0Q180.0 804.0 180.0 810.0L180.0 1130.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M620.0 530.0L620.0 456.0Q620.0 450.0 614.0 450.0L314.0 450.0Q308.0 450.0 308.0 456.0L308.0 798.0Q308.0 804.0 302.0 804.0L186.0 804.0Q180.0 804.0 180.0 810.0L180.0 1130.0" fill="none" stroke="#1f77b4" stroke-width="4" stroke-linecap="round"/><circle cx="620.0" cy="530.0" r="5" fill="#1f77b4" stroke="#fff"/><circle cx="180.0" cy="1130.0" r="5" fill="#1f77b4" stroke="#fff"/>
 <path d="M580.0 530.0L580.0 472.0Q580.0 466.0 574.0 466.0L330.0 466.0Q324.0 466.0 324.0 472.0L324.0 812.0Q324.0 818.0 318.0 818.0L206.0 818.0Q200.0 818.0 200.0 824.0L200.0 1130.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M580.0 530.0L580.0 472.0Q580.0 466.0 574.0 466.0L330.0 466.0Q324.0 466.0 324.0 472.0L324.0 812.0Q324.0 818.0 318.0 818.0L206.0 818.0Q200.0 818.0 200.0 824.0L200.0 1130.0" fill="none" stroke="#2ca02c" stroke-width="4" stroke-linecap="round"/><circle cx="580.0" cy="530.0" r="5" fill="#2ca02c" stroke="#fff"/><circle cx="200.0" cy="1130.0" r="5" fill="#2ca02c" stroke="#fff"/>
 <path d="M600.0 530.0L600.0 488.0Q600.0 482.0 594.0 482.0L346.0 482.0Q340.0 482.0 340.0 488.0L340.0 826.0Q340.0 832.0 334.0 832.0L226.0 832.0Q220.0 832.0 220.0 838.0L220.0 1130.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M600.0 530.0L600.0 488.0Q600.0 482.0 594.0 482.0L346.0 482.0Q340.0 482.0 340.0 488.0L340.0 826.0Q340.0 832.0 334.0 832.0L226.0 832.0Q220.0 832.0 220.0 838.0L220.0 1130.0" fill="none" stroke="#9467bd" stroke-width="4" stroke-linecap="round"/><circle cx="600.0" cy="530.0" r="5" fill="#9467bd" stroke="#fff"/><circle cx="220.0" cy="1130.0" r="5" fill="#9467bd" stroke="#fff"/>
-<path d="M1140.0 140.0L1140.0 320.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1140.0 140.0L1140.0 320.0" fill="none" stroke="#f28e1c" stroke-width="4" stroke-linecap="round"/><circle cx="1140.0" cy="140.0" r="5" fill="#f28e1c" stroke="#fff"/><circle cx="1140.0" cy="320.0" r="5" fill="#f28e1c" stroke="#fff"/>
-<path d="M1180.0 140.0L1180.0 340.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1180.0 140.0L1180.0 340.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="1180.0" cy="140.0" r="5" fill="#222222" stroke="#fff"/><circle cx="1180.0" cy="340.0" r="5" fill="#222222" stroke="#fff"/>
-<path d="M1200.0 140.0L1200.0 340.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1200.0 140.0L1200.0 340.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="1200.0" cy="140.0" r="5" fill="#222222" stroke="#fff"/><circle cx="1200.0" cy="340.0" r="5" fill="#222222" stroke="#fff"/>
-<path d="M1240.0 140.0L1220.0 320.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1240.0 140.0L1220.0 320.0" fill="none" stroke="#f28e1c" stroke-width="4" stroke-linecap="round"/><circle cx="1240.0" cy="140.0" r="5" fill="#f28e1c" stroke="#fff"/><circle cx="1220.0" cy="320.0" r="5" fill="#f28e1c" stroke="#fff"/>
-<path d="M680.0 730.0L680.0 770.0Q680.0 776.0 686.0 776.0L844.0 776.0Q850.0 776.0 850.0 770.0L850.0 488.0Q850.0 482.0 856.0 482.0L1154.0 482.0Q1160.0 482.0 1160.0 476.0L1160.0 140.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M680.0 730.0L680.0 770.0Q680.0 776.0 686.0 776.0L844.0 776.0Q850.0 776.0 850.0 770.0L850.0 488.0Q850.0 482.0 856.0 482.0L1154.0 482.0Q1160.0 482.0 1160.0 476.0L1160.0 140.0" fill="none" stroke="#e377c2" stroke-width="4" stroke-linecap="round"/><circle cx="680.0" cy="730.0" r="5" fill="#e377c2" stroke="#fff"/><circle cx="1160.0" cy="140.0" r="5" fill="#e377c2" stroke="#fff"/>
+<path d="M1140.0 140.0L1140.0 340.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1140.0 140.0L1140.0 340.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="1140.0" cy="140.0" r="5" fill="#222222" stroke="#fff"/><circle cx="1140.0" cy="340.0" r="5" fill="#222222" stroke="#fff"/>
+<path d="M1160.0 140.0L1160.0 320.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1160.0 140.0L1160.0 320.0" fill="none" stroke="#f28e1c" stroke-width="4" stroke-linecap="round"/><circle cx="1160.0" cy="140.0" r="5" fill="#f28e1c" stroke="#fff"/><circle cx="1160.0" cy="320.0" r="5" fill="#f28e1c" stroke="#fff"/>
+<path d="M1260.0 140.0L1220.0 320.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M1260.0 140.0L1220.0 320.0" fill="none" stroke="#f28e1c" stroke-width="4" stroke-linecap="round"/><circle cx="1260.0" cy="140.0" r="5" fill="#f28e1c" stroke="#fff"/><circle cx="1220.0" cy="320.0" r="5" fill="#f28e1c" stroke="#fff"/>
+<path d="M680.0 730.0L680.0 770.0Q680.0 776.0 686.0 776.0L844.0 776.0Q850.0 776.0 850.0 770.0L850.0 488.0Q850.0 482.0 856.0 482.0L1174.0 482.0Q1180.0 482.0 1180.0 476.0L1180.0 140.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M680.0 730.0L680.0 770.0Q680.0 776.0 686.0 776.0L844.0 776.0Q850.0 776.0 850.0 770.0L850.0 488.0Q850.0 482.0 856.0 482.0L1174.0 482.0Q1180.0 482.0 1180.0 476.0L1180.0 140.0" fill="none" stroke="#e377c2" stroke-width="4" stroke-linecap="round"/><circle cx="680.0" cy="730.0" r="5" fill="#e377c2" stroke="#fff"/><circle cx="1180.0" cy="140.0" r="5" fill="#e377c2" stroke="#fff"/>
 <path d="M340.0 1350.0L340.0 1070.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M340.0 1350.0L340.0 1070.0" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round"/><circle cx="340.0" cy="1350.0" r="5" fill="#d62728" stroke="#fff"/><circle cx="340.0" cy="1070.0" r="5" fill="#d62728" stroke="#fff"/>
 <path d="M260.0 1350.0L260.0 1070.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M260.0 1350.0L260.0 1070.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="260.0" cy="1350.0" r="5" fill="#222222" stroke="#fff"/><circle cx="260.0" cy="1070.0" r="5" fill="#222222" stroke="#fff"/>
 <path d="M260.0 990.0L260.0 930.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M260.0 990.0L260.0 930.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="260.0" cy="990.0" r="5" fill="#222222" stroke="#fff"/><circle cx="260.0" cy="930.0" r="5" fill="#222222" stroke="#fff"/>
 <path d="M420.0 990.0L420.0 950.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M420.0 990.0L420.0 950.0" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round"/><circle cx="420.0" cy="990.0" r="5" fill="#d62728" stroke="#fff"/><circle cx="420.0" cy="950.0" r="5" fill="#d62728" stroke="#fff"/>
 <path d="M800.0 990.0L800.0 950.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M800.0 990.0L800.0 950.0" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round"/><circle cx="800.0" cy="990.0" r="5" fill="#d62728" stroke="#fff"/><circle cx="800.0" cy="950.0" r="5" fill="#d62728" stroke="#fff"/>
 <path d="M840.0 990.0L840.0 930.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M840.0 990.0L840.0 930.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="840.0" cy="990.0" r="5" fill="#222222" stroke="#fff"/><circle cx="840.0" cy="930.0" r="5" fill="#222222" stroke="#fff"/>
+<path d="M440.0 990.0L440.0 950.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M440.0 990.0L440.0 950.0" fill="none" stroke="#d62728" stroke-width="4" stroke-linecap="round"/><circle cx="440.0" cy="990.0" r="5" fill="#d62728" stroke="#fff"/><circle cx="440.0" cy="950.0" r="5" fill="#d62728" stroke="#fff"/>
+<path d="M480.0 990.0L480.0 930.0" fill="none" stroke="#fff" stroke-width="7"/><path d="M480.0 990.0L480.0 930.0" fill="none" stroke="#222222" stroke-width="4" stroke-linecap="round"/><circle cx="480.0" cy="990.0" r="5" fill="#222222" stroke="#fff"/><circle cx="480.0" cy="930.0" r="5" fill="#222222" stroke="#fff"/>
 </svg>

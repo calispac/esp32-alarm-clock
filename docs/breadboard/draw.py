@@ -152,7 +152,7 @@ def text(x, y, s, size=12, color="#222", anchor="middle", rotate=0, bold=False, 
     outline = f' stroke="{halo}" stroke-width="5" paint-order="stroke"' if halo else ""
     turn = f' transform="rotate({rotate} {x*P:.1f} {y*P:.1f})"' if rotate else ""
     return (f'<text x="{x*P:.1f}" y="{y*P:.1f}" font-size="{size}" fill="{color}" text-anchor="{anchor}" '
-            f'dominant-baseline="central"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}{outline}{turn}>{escape(s)}</text>')
+            f'dy="0.35em"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}{outline}{turn}>{escape(s)}</text>')
 
 
 def tag(x, y, s, size=12, bold=False):
@@ -290,7 +290,7 @@ def build(step):
         d.place("Q1", "B", p1="d53", p2="d54", p3="d55")
         y = yb + ROWS["d"]
         d.parts += [f'<path d="M{52.4*P} {(y+.45)*P}L{55.6*P} {(y+.45)*P}A{1.6*P} {1.4*P} 0 0 0 {52.4*P} {(y+.45)*P}Z" fill="#2b2b2b"/>',
-                    *(text(53 + i, y, n, 11, "#fff", bold=True) for i, n in enumerate("EBC")), tag(59.6, y, "Q1 2N3904", 11, True),
+                    *(text(53 + i, y, n, 11, "#fff", bold=True) for i, n in enumerate("EBC")), tag(59.6, y, "Q1 2N2222A", 11, True),
                     text(59.6, y + 0.85, "flat side towards row e", 11, "#555", halo=BOARD)]
         d.rail("B", "a53", "t-", "Q1 E")
         d.wire(("B", "e55"), ("B", "f48"), "#7f7f7f", [(55, yb + 8.5), (48, yb + 8.5)], "Q1 C to LCD K")
@@ -308,16 +308,14 @@ def build(step):
             d.place(f"SW{sw}", "A", p1=f"f{col}", p2=f"f{col+2}")
             # TS-D001: the two legs across the gap are the same contact.
             d.links += [(d.take(("A", f"e{c}")), ("A", f"f{c}")) for c in (col, col + 2)]
-            d.place(f"C{c}", "A", p2=f"g{col}", p1=f"g{col+2}")
+            d.place(f"C{c}", "A", p1=f"g{col}", p2=f"g{col+2}")
             d.place(f"R{r+2}", "A", p1=f"i{col}", p2=f"i{col-4}")
             y = ya + 8.5
             d.parts += [*(line(x, ya + 7, x, ya + 10, "#aaa", 5) for x in (col, col + 2)),
                         rect(col - 0.4, y - 1.2, 2.8, 2.4, "#3a3d44", 0.2), circle(col + 1, y, 0.75, "#d9dce1"),
                         tag(col + 1, ya + 5.6, f"SW{sw} {label}", 12, True),
                         text(col + 1, ya + 4.6, f"GPIO{pin[1:]}", 11, "#555", halo=BOARD),
-                        line(col, ya + 11, col + 2, ya + 11, "#999", 3),
-                        f'<ellipse cx="{(col+1)*P}" cy="{(ya+11)*P}" rx="13" ry="7.5" fill="#d98b2b" stroke="#935a12"/>',
-                        text(col + 1, ya + 11, f"C{c}", 10, "#fff", bold=True),
+                        *electrolytic(col + 2, col, ya + 11, 1, f"C{c}", "1µ"),
                         *resistor(col - 4, col, ya + 13, f"R{r+2}", "1k")]
             d.rail("A", f"j{col-4}", "b+", f"R{r+2}")
             d.rail("A", f"j{col+2}", "b-", f"SW{sw}")
@@ -335,9 +333,7 @@ def build(step):
         y = ya + 8.5
         d.parts += [*(line(x, ya + 7, x, ya + 10, "#aaa", 5) for x in (42, 44)),
                     rect(41.7, y - 1.2, 2.6, 2.4, "#3a3d44", 0.2), circle(43, y, 0.75, "#d9dce1"),
-                    *resistor(40, 44, ya + ROWS["a"], "R10b", "1k"), line(42, ya + 4, 44, ya + 4, "#999", 3),
-                    f'<ellipse cx="{43*P}" cy="{(ya+4)*P}" rx="15" ry="7.5" fill="#d98b2b" stroke="#935a12"/>',
-                    text(43, ya + 4, "C8b", 10, "#fff", bold=True),
+                    *resistor(40, 44, ya + ROWS["a"], "R10b", "1k"), *electrolytic(42, 44, ya + 4, 1, "C8b", "1µ"),
                     tag(41.8, ya + 5.8, "SW8 Snooze", 11, True), text(40.5, ya + 4.6, "GPIO36", 11, "#555", halo=BOARD)]
         d.rail("A", "e40", "b+", "R10b")
         d.rail("A", "j42", "b-", "SW8")
@@ -364,21 +360,21 @@ def build(step):
                    [(x, up(lane)), (side, up(lane)), (side, low), (col, low)], f"Amplifier {n}")
 
     if d.on("4-sensor"):
-        d.place("U5", "A", p1="a57", p2="a58", p3="a59", p4="a60")
+        d.place("U5", "A", p1="a57", p2="a58", p3="a59")
         y = ya + ROWS["a"]
-        d.parts += [rect(55.5, y - 9.6, 6, 9, "#f4f4f4", 0.3, 'stroke="#999" stroke-width="2"')]
-        d.parts += [rect(56.3, y - 8.8 + i * 0.95, 4.4, 0.45, "#c4c7cc", 0.1) for i in range(5)]
-        d.parts += [text(58.5, y - 3.4, "U5 DHT22", 13, bold=True)]
-        for i, n in enumerate(("VDD", "DATA", "NC", "GND")):
-            d.parts += [line(57 + i, y - 0.6, 57 + i, y, "#999", 4), text(57 + i, y - 0.9, n, 11, "#222", "start", -90)]
-        d.place("R2", "A", p2="c58", p1="c62")
-        d.parts += resistor(58, 62, ya + ROWS["c"], "R2", "1k", label_dy=0.8)
-        d.rail("A", "e57", "b+", "DHT22 VDD")
-        d.rail("A", "e59", "b-", "DHT22 pin 3")
-        d.rail("A", "e60", "b-", "DHT22 GND")
-        d.rail("A", "e62", "b+", "R2")
-        d.wire(esp("D21", "J6"), ("A", "e58"), "#e377c2",
-               [(34, down(1)), (42.5, down(1)), (42.5, up(1)), (58, up(1))], "DHT22 DATA")
+        d.parts += [rect(53.7, y - 9.6, 8.6, 9, "#2b4f9e", 0.3, 'stroke="#1b3268" stroke-width="2"'),
+                    rect(55.2, y - 9.2, 5.6, 5, "#f4f4f4", 0.2)]
+        d.parts += [rect(55.8, y - 8.8 + i * 0.95, 4.4, 0.45, "#c4c7cc", 0.1) for i in range(5)]
+        d.parts += [text(58, y - 3.1, "U5 DHT22 module", 13, "#fff", bold=True)]
+        for i, n in enumerate(("GND", "VCC", "DATA")):
+            d.parts += [line(57 + i, y - 0.6, 57 + i, y, "#999", 4), text(57 + i, y - 0.9, n, 11, "#fff", "start", -90)]
+        d.place("R2", "A", p2="c59", p1="c63")
+        d.parts += resistor(59, 63, ya + ROWS["c"], "R2", "1k", label_dy=0.8)
+        d.rail("A", "e57", "b-", "DHT22 GND")
+        d.rail("A", "e58", "b+", "DHT22 VCC")
+        d.rail("A", "e63", "b+", "R2")
+        d.wire(esp("D21", "J6"), ("A", "e59"), "#e377c2",
+               [(34, down(1)), (42.5, down(1)), (42.5, up(1)), (59, up(1))], "DHT22 DATA")
 
     if d.on("5-supply"):
         d.pins["J4", "1"], d.pins["J4", "2"] = ("J4", "+"), ("J4", "−")
@@ -395,10 +391,11 @@ def build(step):
         d.wire(("J4", "−"), ("B", "e13"), BLACK, label="GND of the 5 V supply")
         d.rail("B", "a13", "t-", "GND of the 5 V supply")
         d.rail("B", "a21", "t+", "D1, side with the ring")
-        d.place("C9", "B", p1="c40", p2="c42")
-        d.parts += electrolytic(42, 40, yb + ROWS["c"], 1.55, "C9", "470µ")
-        d.rail("B", "a40", "t+", "C9 +")
-        d.rail("B", "a42", "t-", "C9 −")
+        for ref, col in (("C9", 40), ("C10", 22)):
+            d.place(ref, "B", p1=f"c{col}", p2=f"c{col+2}")
+            d.parts += electrolytic(col + 2, col, yb + ROWS["c"], 1, ref, "220µ")
+            d.rail("B", f"a{col}", "t+", f"{ref} +")
+            d.rail("B", f"a{col+2}", "t-", f"{ref} −")
     return d
 
 

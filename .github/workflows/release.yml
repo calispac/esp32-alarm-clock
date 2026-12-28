@@ -44,6 +44,13 @@ jobs:
           python -c 'import sys, pypdf; pdf = pypdf.PdfWriter(); [pdf.append(f) for f in sys.argv[2:]]; pdf.write(sys.argv[1])' \
             dist/boards-print-1-to-1.pdf paper/*.pdf
 
+      - name: Export the breadboard drawings
+        # Only in the pre-releases, whose name has a dash. Also built in pull requests, as a test.
+        if: github.event_name == 'pull_request' || contains(github.ref_name, '-')
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q librsvg2-bin
+          rsvg-convert -f pdf -o dist/breadboard.pdf docs/breadboard/*.svg
+
       - name: Install FreeCAD
         run: |
           curl -fsSL https://github.com/mamba-org/micromamba-releases/releases/download/2.3.0-1/micromamba-linux-64 -o "$RUNNER_TEMP/micromamba"
@@ -71,6 +78,9 @@ jobs:
           notes=$(cat .github/release-notes.md)
           notes=${notes//@TAG@/"$GITHUB_REF_NAME"}
           echo "${notes//@ESPHOME_VERSION@/"$ESPHOME_VERSION"}" > notes.md
+          if [ -f dist/breadboard.pdf ]; then
+            printf '\n### Try it on a breadboard first\n\n`breadboard.pdf` shows the wiring step by step, then the complete one.\n' >> notes.md
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: release

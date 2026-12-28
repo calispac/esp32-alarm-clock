@@ -16,22 +16,24 @@ so each step adds to the previous one. The [list of every wire](wires.md) gives 
 - **Rails:** some breadboards cut the power rails in the middle. The short jumpers at columns 31 to 33 join both halves.
 - **Buttons:** TS-D001, 6 x 6 mm. Their legs must come out towards rows *e* and *f*, across the gap. Turned by a quarter,
   a button would always be pressed.
-- **DHT22:** drawn as the bare sensor with four pins. A module with three pins may have another order, and often
-  has its own resistor: then leave R2 out.
+- **Q1:** drawn with the pins E, B, C from left to right, the flat side facing you. Some 2N2222A are C, B, E: check yours with a
+  multimeter, and turn it around if needed. The base stays in the middle.
+- **DHT22:** drawn as a module with three pins: GND, VCC, DATA from left to right, with the sensor facing you. Follow the
+  names if yours has another order. Most modules have their own resistor: then leave R2 out.
 - **Amplifier:** drawn as the Adafruit board. Other MAX98357A boards may have another pin order: follow the names. GAIN and SD stay
   free (9 dB gain).
 
 ## 1. Screen
 
 There is no potentiometer: set the contrast in Home Assistant, with the "Contrast" setting of the clock.
-C8 has a direction: the stripe is the minus side.
+C8 has a direction: the stripe is the minus side. It is the same for every capacitor of the clock.
 
 ![Screen wiring](1-screen.svg)
 
 ## 2. Buttons
 
 The snooze bar of the clock presses three buttons in parallel. One is enough here (SW8), on the pin marked **VP** (GPIO 36).
-R10b and C8b are R10 and C8 of the buttons board: the main board has its own R10 and C8.
+The capacitors are optional: the firmware already filters the bounces of the buttons. R10b and C8b are R10 and C8 of the buttons board: the main board has its own R10 and C8.
 
 ![Button wiring](2-buttons.svg)
 
@@ -49,7 +51,7 @@ Not needed while the clock runs on USB. Check three things before you plug in th
 
 - With a multimeter, which wire is +5 V.
 - The ring of D1 is at column 21.
-- The stripe (minus side) of C9 is at column 42. A capacitor of this size can burst when it is the wrong way round.
+- The stripes (minus side) of C9 and C10 are at columns 42 and 24. A capacitor can burst when it is the wrong way round.
 
 ![5 V supply wiring](5-supply.svg)
 

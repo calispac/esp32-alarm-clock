@@ -29,27 +29,28 @@ Every part is through-hole, so you can solder the boards by hand.
 |---|---|---|
 | 1 | ESP32 development board with 2x15 pins (DevKit V1 layout, ESP-WROOM-32, USB-C) | J5, J6 |
 | 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
-| 1 | DHT22 (AM2302) temperature and humidity sensor | U5 |
+| 1 | DHT22 module, 39 x 22 mm, about 10 mm thick with its board, right-angle pins on a short side: GND, VCC, DATA from left to right, facing the sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Speaker, 4 ohm, 3 W, 50 mm in diameter, 26 mm high (JS50-1776-1) | not on the schematics |
 | 10 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW10 |
-| 10 | 1 kohm resistor | R2 and R12 (main), R3 to R10 (buttons) |
+| 9 or 10 | 1 kohm resistor. Leave R2 out if the DHT22 module already has a resistor between VCC and DATA | R2 and R12 (main), R3 to R10 (buttons) |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 (main) |
 | 2 | 220 ohm resistor | R11, R13 |
-| 1 | 2N3904 NPN transistor (dims the LCD backlight) | Q1 |
-| 8 | 0.1 uF ceramic capacitor | C1 to C8 (buttons) |
-| 1 | 10 uF electrolytic capacitor, 5 mm in diameter (LCD contrast) | C8 (main) |
-| 1 | 470 uF electrolytic capacitor, 10 V or more, 8 mm in diameter | C9 |
+| 1 | 2N2222A NPN transistor, TO-92 (dims the LCD backlight) | Q1 |
+| 8 | 1 uF electrolytic capacitor, 5 x 11 mm. Optional: the firmware already filters the bounces of the buttons | C1 to C8 (buttons) |
+| 1 | 10 uF electrolytic capacitor, 4 x 7 mm, or 5 mm in diameter (LCD contrast) | C8 (main) |
+| 2 | 220 uF electrolytic capacitor, 5 x 11 mm, 10 V or more | C9, C10 |
 | 1 | 1N5819 Schottky diode | D1 |
 | 2 | 1x15 female header, 2.54 mm | J5, J6 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
-| 1 | 1x4 female header, 2.54 mm | U5 |
+| 1 | 1x3 female header, 2.54 mm, and 3 male-female jumper wires, about 20 cm | U5 |
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
 | 2 | 1x10 female header, 2.54 mm, and 10 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
 | 4 | 11 mm spacer with screws, for the LCD | not on the schematics |
 | 14 | M3 x 10 mm hex socket screw, and an L-shaped 2.5 mm hex key (4 for the main board, 2 for the buttons board, 4 for the back plate, 4 for the speaker) | H1 to H4 |
 | 2 | M3 x 16 mm hex socket screw, for the spacers of the buttons board | H1, H4 |
-| 1 | 5 V power supply, 2 A, with a cable of at most 5 mm to solder | J4 |
+| 1 | DC-005 barrel jack, 5.5 x 2.1 mm, about 14 x 9 x 11 mm, 3 through-hole pins | J4 |
+| 1 | **5 V** power supply, 2 A, with a 5.5 x 2.1 mm plug, plus in the centre | not on the schematics |
 | 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar, the speaker ring and 2 spacers | `3d/*.3mf` |
 | 4 | Adhesive rubber pad, 10 mm in diameter, **3 mm thick or more** | not on the schematics |
 
@@ -60,23 +61,28 @@ Every part is through-hole, so you can solder the boards by hand.
 The enclosure is 180 x 70 x 66 mm. The M3 screws cut their own thread in the plastic.
 
 1. Solder both [boards](docs/boards.png). The LCD goes on the front of the main board, all the other parts on the back.
-2. Solder the 5 V supply to J4, with its wires through the two holes next to it. Check which wire is +5 V.
+   Push the capacitors down to the board, with the stripe (minus) away from the + sign.
+2. The 5 V jack (J4) sits at the edge of the main board, its opening towards the outside. **Never plug in a 9 V or 12 V supply:**
+   the plug is the same, and it would destroy the clock.
+   Check the pins of the transistor Q1 with a multimeter, and place it by the letters E, B and C on the board. With the
+   flat side facing you, a 2N2222A is E-B-C or C-B-E, depending on the maker.
 3. Plug the LCD into its socket and screw it to the spacers.
 4. Solder two wires to the speaker and put the ring over its magnet, with the slot over the terminals. Bring both in
    through the middle of the enclosure, then slide them sideways under the screw posts, into the round collar behind the
    grille. Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
-5. Screw in the main board, **without the ESP32, the amplifier and the DHT22**. It does not fit past the buttons board, so it
+5. Screw in the main board, **without the ESP32 and the amplifier**. It does not fit past the buttons board, so it
    goes first.
 6. Turn the clock upside down. Put the caps and the snooze bar in their holes from the inside, in the order of the labels
    on the buttons board. Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next. The front
    row is Set, the snooze bar, Brightness.
-7. Slide the buttons board under them. On the side of the speaker, screw it to the two posts. On the side of the screen, put
+7. Slide the buttons board under them, about 5 mm away from its place, then push it into the caps. On the side of the speaker, screw it to the two posts. On the side of the screen, put
    a printed spacer between the board and the enclosure at each hole, and use the 16 mm screws. The hex key goes in
    through the open back.
 8. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3. Then plug in the ESP32
-   (USB towards the speaker), the amplifier and the DHT22.
-9. Lay the cable in the notch of the left side, with a cable tie around it on the inside so that it cannot be
-   pulled out. Close the back plate.
+   (USB towards the speaker) and the amplifier.
+9. Connect the DHT22 module to U5 by the names of the pins: GND, VCC, DATA. Hold it against the right side, behind the
+   speaker, with the sensor on the slots and the pins towards the back. Fix the edges of its board with hot glue.
+   Close the back plate.
 10. Stick the 4 pads in the round recesses under the clock. The recesses are 2 mm deep.
 
 ![The caps and the snooze bar](docs/caps.png)
@@ -202,7 +208,7 @@ git push origin v1.0
 ```
 
 After about 10 minutes, GitHub Actions publishes a release with the files built from that tag: the Gerber and drill files of
-each board, a PDF of the boards at real size, the 3MF files and the ESPHome files. If a check fails, nothing is published. The instructions of the release are in
+each board, a PDF of the boards at real size, the 3MF files and the ESPHome files. A pre-release also has a PDF of the breadboard drawings. If a check fails, nothing is published. The instructions of the release are in
 [`.github/release-notes.md`](.github/release-notes.md).
 
 ## Pinout
@@ -225,6 +231,7 @@ parts on the paper. Check above all:
 - The two pin rows of your ESP32 board: they are 25.4 mm apart here.
 - The LCD: its front must be 21.5 mm in front of the main board (11 mm spacers).
 - The push buttons: the pins must be 6.5 x 4.5 mm apart, and the stem 3.5 mm in diameter.
+- The 5 V jack: two pins 6 mm apart, and a third one 4.7 mm to the side between them.
 - The speaker: the ring fits a rim of 2 to 4 mm and passes over a magnet of up to 46 mm in diameter.
 
 ## License

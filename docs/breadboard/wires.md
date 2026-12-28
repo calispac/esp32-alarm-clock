@@ -56,14 +56,15 @@
 | Amplifier DIN | ESP32 D25 | B f9 |
 | Amplifier BCLK | ESP32 D27 | B f10 |
 | Amplifier LRC | ESP32 D26 | B f11 |
-| DHT22 VDD | A e57 | A rail + (column 57) |
-| DHT22 pin 3 | A e59 | A rail − (column 59) |
-| DHT22 GND | A e60 | A rail − (column 60) |
-| R2 | A e62 | A rail + (column 61) |
-| DHT22 DATA | ESP32 D21 | A e58 |
+| DHT22 GND | A e57 | A rail − (column 57) |
+| DHT22 VCC | A e58 | A rail + (column 58) |
+| R2 | A e63 | A rail + (column 61) |
+| DHT22 DATA | ESP32 D21 | A e59 |
 | 5 V supply to D1 | 5 V supply + | B e17 |
 | GND of the 5 V supply | 5 V supply − | B e13 |
 | GND of the 5 V supply | B a13 | B rail − (column 13) |
 | D1, side with the ring | B a21 | B rail + (column 21) |
 | C9 + | B a40 | B rail + (column 40) |
 | C9 − | B a42 | B rail − (column 42) |
+| C10 + | B a22 | B rail + (column 22) |
+| C10 − | B a24 | B rail − (column 24) |
