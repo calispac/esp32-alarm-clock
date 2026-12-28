@@ -4453,140 +4453,6 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 67.31 161.29 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2bb466db-68f0-460c-a56d-4c116694ca3d")
-		(property "Reference" "H3"
-			(at 69.8 160 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MountingHole_Pad"
-			(at 69.8 162.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
-			(at 67.31 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 67.31 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection"
-			(at 67.31 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c6c89480-22d8-4316-9da5-17f7aadf5a67")
-		)
-		(instances
-			(project "alarm-clock-buttons"
-				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 92.71 161.29 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a5d79ad9-59ed-4567-84ed-0fc5ab8fbc9e")
-		(property "Reference" "H4"
-			(at 95.2 160 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MountingHole_Pad"
-			(at 95.2 162.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
-			(at 92.71 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 92.71 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole with connection"
-			(at 92.71 161.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e9a73874-c512-467b-ad21-00588a82b44a")
-		)
-		(instances
-			(project "alarm-clock-buttons"
-				(path "/c25d9a8f-3de7-47df-bf47-b2861dbe6276"
-					(reference "H4")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(wire
 		(pts
 			(xy 17.78 163.83) (xy 17.78 166.37)
@@ -4609,26 +4475,6 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 163.83) (xy 67.31 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f274b304-94ca-453f-8162-c2c121ec1efa")
-	)
-	(wire
-		(pts
-			(xy 92.71 163.83) (xy 92.71 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2968b15-b9e6-4712-8f44-22f18122b0a9")
-	)
-	(wire
-		(pts
 			(xy 17.78 166.37) (xy 43.18 166.37)
 		)
 		(stroke
@@ -4637,41 +4483,9 @@
 		)
 		(uuid "efcc42ba-4de0-410f-bc91-731b69e933fb")
 	)
-	(wire
-		(pts
-			(xy 43.18 166.37) (xy 67.31 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d27b0249-f85c-4730-a893-2954529d4849")
-	)
-	(wire
-		(pts
-			(xy 67.31 166.37) (xy 92.71 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5506658d-8d0f-41e1-af62-ee4db7ed924f")
-	)
-	(junction
-		(at 43.18 166.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "10eb1a0a-eaf4-4d14-a9bb-bdce6ea9113d")
-	)
-	(junction
-		(at 67.31 166.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "26e08040-58b0-46e8-bc32-f52bc8a38521")
-	)
 	(global_label "GND"
 		(shape input)
-		(at 92.71 166.37 0)
+		(at 43.18 166.37 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4681,7 +4495,7 @@
 		)
 		(uuid "72688a30-3fa3-44c6-9ec8-6f3ba75f171f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.5657 166.37 0)
+			(at 50.0357 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
