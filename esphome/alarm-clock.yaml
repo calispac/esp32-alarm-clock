@@ -28,8 +28,10 @@ esphome:
   includes:
     - <esp_heap_caps.h>
     - <esp_sntp.h>
+    - <esp_system.h>
     - lcd_text.h
     - alarm_days.h
+    - diagnostics.h
   on_boot:
     # Lets the alarm notice that the radio is silent, whatever the reason.
     - lambda: id(amplifier).add_audio_output_callback([](uint32_t, int64_t) { id(last_sound) = millis(); });
@@ -51,11 +53,10 @@ esp32:
     type: esp-idf
     sdkconfig_options:
       CONFIG_LWIP_SNTP_MAX_SERVERS: "2"  # internet server, then router
-      # The audio components raise these, which needs PSRAM. Each buffer takes up to 1.6 kB, and only about 35 kB are
-      # free while Music Assistant plays: 32 of them, the ESP-IDF default, could use it all and block the network.
-      CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "6"
-      CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "10"
-      CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM: "10"
+      # ESP-IDF defaults. The audio components raise them, which needs PSRAM.
+      CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "10"
+      CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "32"
+      CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM: "32"
       CONFIG_ESP_WIFI_RX_BA_WIN: "6"
       CONFIG_ESP_WIFI_TX_BA_WIN: "6"
 
@@ -75,6 +76,7 @@ wifi:
           ip_addr_t router{};
           ip_addr_set_ip4_u32(&router, info.gw.addr);
           esp_sntp_setserver(1, &router);
+          diagnostics.start_ping(router);
         }
 
 api:
@@ -175,21 +177,24 @@ select:
           then:
             - script.execute: play_station
 
-# Shows whether the memory runs out while something plays: the lowest value since the start tells it.
+# Finds out why the sound cuts. The numbers count from the start of the clock.
 interval:
+  - interval: 100ms
+    then:
+      - lambda: |-
+          diagnostics.check(millis(), id(radio).state == media_player::MEDIA_PLAYER_STATE_PLAYING, id(last_sound));
   - interval: 10s
     then:
-      - if:
-          condition:
-            not:
-              media_player.is_idle: radio
-          then:
-            - lambda: |-
-                ESP_LOGI("memory", "Playing: %u bytes free, lowest %u, largest block %u, Wi-Fi %d dBm",
-                         (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                         (unsigned) heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                         (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                         (int) wifi::global_wifi_component->wifi_rssi());
+      - lambda: |-
+          ESP_LOGI("diag", "Up %u s (reset reason %d), %s, %u cuts, longest %u ms. Loop blocked up to %u ms. "
+                   "Router: %u of %u pings lost, up to %u in a row, Wi-Fi %d dBm. Memory: %u free, lowest %u",
+                   (unsigned) (millis() / 1000), (int) esp_reset_reason(),
+                   media_player::media_player_state_to_string(id(radio).state), (unsigned) diagnostics.cuts,
+                   (unsigned) diagnostics.worst_cut, (unsigned) diagnostics.worst_block,
+                   (unsigned) diagnostics.lost.load(), (unsigned) diagnostics.pings.load(),
+                   (unsigned) diagnostics.worst_row.load(), (int) wifi::global_wifi_component->wifi_rssi(),
+                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                   (unsigned) heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
 
 script:
   # Without PSRAM, the memory cannot hold Music Assistant and the MP3 decoder together:
