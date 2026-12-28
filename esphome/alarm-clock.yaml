@@ -74,6 +74,8 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   reboot_timeout: 0s
+  # Below the 20 dBm maximum, for smaller current peaks: a better power supply already made the link last longer.
+  output_power: 11dB
   power_save_mode: none  # the default sleeps between beacons, which slows the radio stream down
   # Second time fallback: ask the router. Its address is only known once connected.
   on_connect:
