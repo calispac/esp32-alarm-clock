@@ -129,8 +129,10 @@ media_player:
   - platform: speaker_source
     id: radio
     name: Radio
-    volume_initial: 40%
-    volume_max: 90%  # each 10 % less is about 5 dB less
+    volume_initial: 30%
+    # The speaker cannot be heard below 50 %, about 25 dB down, so 0 to 100 % covers only what is above. 0 stays silent.
+    volume_min: 50%
+    volume_max: 100%
     media_pipeline:
       speaker: amplifier
       format: MP3
