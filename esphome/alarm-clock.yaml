@@ -15,7 +15,8 @@ substitutions:
     Swiss Pop: http://stream.srg-ssr.ch/srgssr/rsp/mp3/128
 
 packages:
-  alarms: !include alarms.yaml
+  # In a subfolder, so that the ESPHome Device Builder does not list these files as devices.
+  alarms: !include alarm-clock/alarms.yaml
 
 esphome:
   name: alarm-clock

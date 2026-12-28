@@ -5,7 +5,7 @@ substitutions:
   radio_timeout_s: 3
 
 packages:
-  alarms: !include alarms.yaml
+  alarms: !include alarm-clock/alarms.yaml
 
 esphome:
   name: test-alarms

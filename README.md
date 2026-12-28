@@ -166,7 +166,7 @@ On       MTWTF--       M T[W]T F - -
   ring until it gets the time** from the network. The screen then shows `Waiting for time`.
 - Stopping the radio in Home Assistant does not stop the alarm: use `Stop alarm`.
 
-The snooze time and the other delays are at the top of `alarms.yaml`.
+The snooze time and the other delays are at the top of `alarm-clock/alarms.yaml`.
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer

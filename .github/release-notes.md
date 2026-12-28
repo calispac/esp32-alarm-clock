@@ -47,8 +47,6 @@ needs ESPHome @ESPHOME_VERSION@ or newer.
 
 1. Download `alarm-clock-esphome.tar.gz` and do not unpack it. Safari may unpack it by itself: use another browser if so.
 2. In the Device Builder, choose **Create device**, **Advanced set up options**, **Import from file**, then the file.
-   Besides `Alarm Clock`, the list then also shows `alarm`, `alarm_day` and `alarms`. They are parts of the clock: do not
-   install or delete them.
 3. Open **Secrets** in the menu at the top right and add these three lines with your own values. Keep the lines you already have.
 
    ```yaml
@@ -68,6 +66,9 @@ needs ESPHome @ESPHOME_VERSION@ or newer.
 
 After that, the Device Builder can install over Wi-Fi. To move to a newer release, import its file in the same way and
 tick all the existing files to overwrite them. This also replaces your own changes, such as the radio stations, but not your secrets.
+
+If the Device Builder still lists `alarm`, `alarm_day` and `alarms`, they come from an older version. Delete them once the
+new files are imported and `alarm-clock.yaml` has the line `alarms: !include alarm-clock/alarms.yaml`.
 
 **Without Home Assistant**, unpack the file, write the three lines above in a new `secrets.yaml` next to `alarm-clock.yaml`,
 then connect the ESP32 as in step 6 and run:
