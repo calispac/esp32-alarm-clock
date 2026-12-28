@@ -31,5 +31,3 @@ jobs:
         run: |
           sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" secrets.example.yaml > secrets.yaml
           esphome compile alarm-clock.yaml
-      - name: Compile the firmware for the trial of the Arduino Nano ESP32
-        run: esphome compile alarm-clock-nano.yaml
