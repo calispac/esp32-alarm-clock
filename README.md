@@ -14,7 +14,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 | [`esphome/`](esphome) | Firmware (ESPHome), for Home Assistant |
 | [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
-| [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files, STEP export |
+| [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files |
 | [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
 | [`kicad/alarm-clock-buttons/`](kicad/alarm-clock-buttons) | Buttons board, see the [schematic as an image](docs/schematic-buttons.png) |
 
@@ -196,7 +196,7 @@ checks when the files change:
 
 - `kicad/check.sh`: the schematics, the boards, and that both match. Needs Docker and jq.
 - `freecadcmd 3d/check.py`: the enclosure rebuilds without error and matches the 3MF files. Needs FreeCAD 1.0. After a
-  change to the model, run it with `EXPORT=1` to write the 3MF and STEP files again.
+  change to the model, run it with `EXPORT=1` to write the 3MF files again.
 
 ## Make a release
 
