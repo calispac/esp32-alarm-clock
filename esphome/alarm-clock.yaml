@@ -399,7 +399,7 @@ binary_sensor:
 # The buttons of the player in Home Assistant.
 button:
   - platform: template
-    name: Play/Stop
+    name: Play or stop
     icon: mdi:play-pause
     device_id: player_group
     on_press:
