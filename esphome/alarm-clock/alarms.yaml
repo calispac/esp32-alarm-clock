@@ -14,6 +14,10 @@ packages:
   alarm_1: !include {file: alarm.yaml, vars: {n: 1, time: "07:00:00", days: "0b00111110"}}  # Monday to Friday
   alarm_2: !include {file: alarm.yaml, vars: {n: 2, time: "09:00:00", days: "0b01000001"}}  # Saturday and Sunday
 
+esphome:
+  devices:
+    - {id: ringing_group, name: Ringing, relation: child}
+
 # Save a new alarm time quickly (default 1 min), in case the power goes out.
 preferences:
   flash_write_interval: 10s
@@ -37,6 +41,7 @@ number:
   - platform: template
     id: alarm_volume
     name: Alarm volume
+    device_id: ringing_group
     unit_of_measurement: "%"
     min_value: 10  # never silent
     max_value: 100
@@ -48,16 +53,19 @@ number:
 binary_sensor:
   - platform: template
     name: Alarm ringing
+    device_id: ringing_group
     condition:
       script.is_running: ring_alarm
 
 button:
   - platform: template
     name: Snooze alarm
+    device_id: ringing_group
     on_press:
       - script.execute: snooze_alarm
   - platform: template
     name: Stop alarm
+    device_id: ringing_group
     on_press:
       - script.execute: stop_alarm
 

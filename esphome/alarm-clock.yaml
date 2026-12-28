@@ -21,6 +21,9 @@ packages:
 esphome:
   name: alarm-clock
   friendly_name: Alarm Clock
+  # Groups in Home Assistant. The files in alarm-clock/ add those of the alarms.
+  devices:
+    - {id: player_group, name: Player, relation: child}
   includes:
     - <esp_heap_caps.h>
     - <esp_sntp.h>
@@ -129,6 +132,7 @@ media_player:
   - platform: speaker_source
     id: radio
     name: Radio
+    device_id: player_group
     volume_initial: 30%
     # The speaker cannot be heard below 50 %, about 25 dB down, so 0 to 100 % covers only what is above. 0 stays silent.
     volume_min: 50%
@@ -142,6 +146,7 @@ select:
   - platform: template
     id: station
     name: Station
+    device_id: player_group
     optimistic: true
     restore_value: true
     options: ${stations.keys() | list}

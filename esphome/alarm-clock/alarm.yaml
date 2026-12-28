@@ -1,5 +1,12 @@
 # One alarm: its time, its days and its switch. alarms.yaml includes this file once per alarm.
 
+# Its own group in Home Assistant. Changing this id resets the saved time and switch.
+esphome:
+  devices:
+    - id: alarm_${n}_group
+      name: Alarm ${n}
+      relation: child
+
 globals:
   # One bit per day: bit 0 is Sunday, bit 6 is Saturday.
   - id: alarm_${n}_days
@@ -11,6 +18,7 @@ datetime:
   - platform: template
     id: alarm_${n}_time
     name: Alarm ${n} time
+    device_id: alarm_${n}_group
     type: time
     time_id: clock_time
     optimistic: true
@@ -27,6 +35,7 @@ switch:
   - platform: template
     id: alarm_${n}
     name: Alarm ${n}
+    device_id: alarm_${n}_group
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
 
