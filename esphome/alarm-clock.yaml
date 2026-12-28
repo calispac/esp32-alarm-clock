@@ -34,8 +34,8 @@ esphome:
     # mono (https://github.com/esphome/esphome/issues/24686).
     - lambda: |-
         sendspin::PlayerRoleConfig config;
-        config.audio_formats = {{sendspin::SendspinCodecFormat::FLAC, 1, 32000, 16},
-                                {sendspin::SendspinCodecFormat::PCM, 1, 32000, 16}};
+        config.audio_formats = {{sendspin::SendspinCodecFormat::FLAC, 1, 16000, 16},
+                                {sendspin::SendspinCodecFormat::PCM, 1, 16000, 16}};
         config.audio_buffer_capacity = 32000;
         id(music_assistant_link).set_player_config(config);
 
@@ -125,12 +125,13 @@ media_source:
   - platform: audio_http
     id: direct_radio
     buffer_size: 40000  # 2.5 s of a 128 kbit/s station
-  # shortcut: small buffer and 32 kHz sound to fit a board without PSRAM. With PSRAM, remove the options below
+  # shortcut: small buffer and 16 kHz sound to fit a board without PSRAM. With PSRAM, remove the options below
   # and the mono lambda in on_boot: the defaults are 48 kHz stereo and a 1 MB buffer.
   - platform: sendspin
     id: music_assistant
     buffer_size: 32000  # one block of about 83 kB, taken while Sendspin is on
-    sample_rate: 32000  # the amplifier supports 32, 44.1 and 48 kHz, but not 22.05 or 24 kHz
+    # 32000 sounds clearer but halves the time the buffer lasts. The amplifier does not support 22.05 or 24 kHz.
+    sample_rate: 16000
     codecs: [flac, pcm]  # Opus needs more memory than this board has
 
 # Plays one source at a time: the last one started replaces the other.
@@ -142,6 +143,13 @@ media_player:
     # The speaker cannot be heard below 50 %, about 25 dB down, so 0 to 100 % covers only what is above. 0 stays silent.
     volume_min: 50%
     volume_max: 100%
+    # Both decide how well Music Assistant plays: the size of its buffer, and how often that runs dry.
+    on_play:
+      - lambda: |-
+          ESP_LOGI("memory", "Sound starts: %u bytes free, largest block %u, Wi-Fi %d dBm",
+                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                   (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                   (int) wifi::global_wifi_component->wifi_rssi());
     media_pipeline:
       speaker: amplifier
       format: MP3
