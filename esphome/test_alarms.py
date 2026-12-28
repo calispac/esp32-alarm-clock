@@ -143,6 +143,19 @@ async def main():
     assert alarm_days(2) == ["Monday"]
     assert alarm_days(1) == ["Sunday"]
     assert alarm_time("Alarm 1 time") == (23, 59)
+
+    # The usual choices of days, in both directions.
+    async def days_choice():
+        await asyncio.sleep(1.5)
+        return states["Alarm 2 days"].state
+
+    assert await days_choice() == "Custom"
+    for choice, days in ("Every day", DAYS), ("Monday to Friday", DAYS[:5]), ("Weekend", DAYS[5:]):
+        api.select_command(keys["Alarm 2 days"], choice)
+        assert await days_choice() == choice
+        assert alarm_days(2) == days
+    api.switch_command(keys["Alarm 2 Friday"], True)
+    assert await days_choice() == "Custom"
     print("Alarm tests passed")
 
 

@@ -37,6 +37,7 @@ number:
   - platform: template
     id: alarm_volume
     name: Alarm volume
+    icon: mdi:volume-high
     unit_of_measurement: "%"
     min_value: 10  # never silent
     max_value: 100
@@ -48,16 +49,19 @@ number:
 binary_sensor:
   - platform: template
     name: Alarm ringing
+    icon: mdi:alarm-bell
     condition:
       script.is_running: ring_alarm
 
 button:
   - platform: template
     name: Snooze alarm
+    icon: mdi:alarm-snooze
     on_press:
       - script.execute: snooze_alarm
   - platform: template
     name: Stop alarm
+    icon: mdi:alarm-off
     on_press:
       - script.execute: stop_alarm
 
