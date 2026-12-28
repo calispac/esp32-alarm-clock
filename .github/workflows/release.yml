@@ -63,15 +63,24 @@ jobs:
           cp 3d/*.3mf dist/
 
       - name: Pack the ESPHome files
-        working-directory: esphome
-        run: git ls-files -z . ':!test_*' ':!.gitignore' | xargs -0 zip ../dist/esphome.zip
-      - name: Compile the firmware from the packed files
         run: |
           pip install "esphome==$ESPHOME_VERSION"
-          unzip dist/esphome.zip -d "$RUNNER_TEMP/esphome"
-          cd "$RUNNER_TEMP/esphome"
-          sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" secrets.example.yaml > secrets.yaml
-          esphome compile alarm-clock.yaml
+          sed "s|^api_key:.*|api_key: \"$(openssl rand -base64 32)\"|" esphome/secrets.example.yaml > esphome/secrets.yaml
+          esphome bundle esphome/alarm-clock.yaml -o "$RUNNER_TEMP/bundle.tar.gz"
+          # The bundle needs secrets to be built. Take them out: importing them would add fake ones to your own.
+          mkdir "$RUNNER_TEMP/bundle"
+          tar xzf "$RUNNER_TEMP/bundle.tar.gz" -C "$RUNNER_TEMP/bundle"
+          cd "$RUNNER_TEMP/bundle"
+          rm secrets.yaml
+          jq '.has_secrets = false | .files -= ["secrets.yaml"]' manifest.json > ../manifest.json
+          mv ../manifest.json .
+          tar czf "$GITHUB_WORKSPACE/dist/alarm-clock-esphome.tar.gz" --owner=0 --group=0 *
+      - name: Compile the firmware from the packed files
+        run: |
+          mkdir "$RUNNER_TEMP/esphome"
+          tar xzf dist/alarm-clock-esphome.tar.gz -C "$RUNNER_TEMP/esphome"
+          cp esphome/secrets.yaml "$RUNNER_TEMP/esphome"
+          esphome compile "$RUNNER_TEMP/esphome/alarm-clock.yaml"
 
       - name: Write the release notes
         run: |

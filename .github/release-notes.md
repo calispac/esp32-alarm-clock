@@ -42,17 +42,38 @@ The body needs a printer bed of at least 180 x 77 mm. Print one cap first and tr
 
 ### 4. Flash the ESP32
 
-Unpack `esphome.zip`, which has all the files of the firmware. You need them all, not only `alarm-clock.yaml`.
+`alarm-clock-esphome.tar.gz` has all the files of the firmware, ready for the ESPHome Device Builder of Home Assistant. It
+needs ESPHome @ESPHOME_VERSION@ or newer.
 
-1. Install Python, then ESPHome: `pip install esphome==@ESPHOME_VERSION@`
-2. Copy `secrets.example.yaml` to `secrets.yaml`. Enter your Wi-Fi name, its password and a key made with `openssl rand -base64 32`.
-3. If you like, change the radio stations and the time zone at the top of `alarm-clock.yaml`.
-4. **Unplug the 5 V supply of the clock**, then connect the ESP32 to your computer by USB.
-5. In the unpacked folder, run `esphome run alarm-clock.yaml` and choose the USB port. If it does not connect, hold the BOOT
-   button of the ESP32 while it tries.
-6. Home Assistant finds the clock on your network. Add it with the key from step 2.
+1. Download `alarm-clock-esphome.tar.gz` and do not unpack it. Safari may unpack it by itself: use another browser if so.
+2. In the Device Builder, choose **Create device**, **Advanced set up options**, **Import from file**, then the file.
+3. Open **Secrets** in the menu at the top right and add these three lines with your own values. Keep the lines you already have.
 
-The next updates can go over Wi-Fi, with the same command.
+   ```yaml
+   wifi_ssid: "your-wifi-name"
+   wifi_password: "your-wifi-password"
+   api_key: "your-key"
+   ```
 
-With the ESPHome Device Builder of Home Assistant, copy the files to its `esphome` folder instead. If you already have a
-`secrets.yaml` there, add the three lines to it.
+   Make the key with `openssl rand -base64 32`. Until you add these lines, an error about the secrets is normal.
+4. If you like, change the radio stations and the time zone at the top of `alarm-clock.yaml`.
+5. On `Alarm Clock`, press the install button (an arrow pointing up), then choose **Advanced options**, **Download firmware
+   binary** and **Factory image**.
+6. **Unplug the 5 V supply of the clock**, then connect the ESP32 to your computer by USB.
+7. Open [web.esphome.io](https://web.esphome.io) in Chrome or Edge, connect to the ESP32 and install the file you downloaded.
+   If it does not connect, hold the BOOT button of the ESP32 while it tries.
+8. Home Assistant finds the clock on your network. Add it with the key from step 3.
+
+After that, the Device Builder can install over Wi-Fi. To move to a newer release, import its file in the same way and
+tick all the existing files to overwrite them. This also replaces your own changes, such as the radio stations, but not your secrets.
+
+If the Device Builder still lists `alarm`, `alarm_day` and `alarms`, they come from an older version. Delete them once the
+new files are imported and `alarm-clock.yaml` has the line `alarms: !include alarm-clock/alarms.yaml`.
+
+**Without Home Assistant**, unpack the file, write the three lines above in a new `secrets.yaml` next to `alarm-clock.yaml`,
+then connect the ESP32 as in step 6 and run:
+
+```sh
+pip install esphome==@ESPHOME_VERSION@
+esphome run alarm-clock.yaml
+```

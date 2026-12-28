@@ -105,6 +105,9 @@ amplifier if the plug is too long, and **unplug the 5 V supply first**: some ESP
 The firmware uses [ESPHome](https://esphome.io) and runs on the ESP-WROOM-32 board. The alarms have not been tried on
 the real clock yet: keep another alarm clock for now. See also the [pinout](#pinout).
 
+With the ESPHome Device Builder of Home Assistant, import `alarm-clock-esphome.tar.gz` from the
+[release](https://github.com/calispac/esp32-alarm-clock/releases), which has the steps. Or, from the source code:
+
 ```sh
 pip install esphome
 cd esphome
@@ -163,7 +166,7 @@ On       MTWTF--       M T[W]T F - -
   ring until it gets the time** from the network. The screen then shows `Waiting for time`.
 - Stopping the radio in Home Assistant does not stop the alarm: use `Stop alarm`.
 
-The snooze time and the other delays are at the top of `alarms.yaml`.
+The snooze time and the other delays are at the top of `alarm-clock/alarms.yaml`.
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
@@ -210,7 +213,7 @@ git push origin v1.0
 ```
 
 After about 10 minutes, GitHub Actions publishes a release with the files built from that tag: the Gerber and drill files of
-each board, a PDF of the boards at real size, the 3MF files and the ESPHome files. A pre-release also has a PDF of the breadboard drawings. If a check fails, nothing is published. The instructions of the release are in
+each board, a PDF of the boards at real size, the 3MF files and the firmware for the ESPHome Device Builder. A pre-release also has a PDF of the breadboard drawings. If a check fails, nothing is published. The instructions of the release are in
 [`.github/release-notes.md`](.github/release-notes.md).
 
 ## Pinout
