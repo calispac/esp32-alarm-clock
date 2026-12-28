@@ -51,10 +51,11 @@ esp32:
     type: esp-idf
     sdkconfig_options:
       CONFIG_LWIP_SNTP_MAX_SERVERS: "2"  # internet server, then router
-      # ESP-IDF defaults. The audio components raise them, which needs PSRAM.
-      CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "10"
-      CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "32"
-      CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM: "32"
+      # The audio components raise these, which needs PSRAM. Each buffer takes up to 1.6 kB, and only about 35 kB are
+      # free while Music Assistant plays: 32 of them, the ESP-IDF default, could use it all and block the network.
+      CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "6"
+      CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "10"
+      CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM: "10"
       CONFIG_ESP_WIFI_RX_BA_WIN: "6"
       CONFIG_ESP_WIFI_TX_BA_WIN: "6"
 
@@ -149,13 +150,6 @@ media_player:
     # The speaker cannot be heard below 50 %, about 25 dB down, so 0 to 100 % covers only what is above. 0 stays silent.
     volume_min: 50%
     volume_max: 100%
-    # Both decide how well Music Assistant plays: the size of its buffer, and how often that runs dry.
-    on_play:
-      - lambda: |-
-          ESP_LOGI("memory", "Sound starts: %u bytes free, largest block %u, Wi-Fi %d dBm",
-                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                   (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                   (int) wifi::global_wifi_component->wifi_rssi());
     media_pipeline:
       speaker: amplifier
       format: MP3
@@ -180,6 +174,22 @@ select:
                   - script.is_running: snooze_alarm
           then:
             - script.execute: play_station
+
+# Shows whether the memory runs out while something plays: the lowest value since the start tells it.
+interval:
+  - interval: 10s
+    then:
+      - if:
+          condition:
+            not:
+              media_player.is_idle: radio
+          then:
+            - lambda: |-
+                ESP_LOGI("memory", "Playing: %u bytes free, lowest %u, largest block %u, Wi-Fi %d dBm",
+                         (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                         (unsigned) heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                         (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                         (int) wifi::global_wifi_component->wifi_rssi());
 
 script:
   # Without PSRAM, the memory cannot hold Music Assistant and the MP3 decoder together:
