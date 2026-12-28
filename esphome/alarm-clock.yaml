@@ -21,8 +21,9 @@ packages:
 esphome:
   name: alarm-clock
   friendly_name: Alarm Clock
-  # Groups in Home Assistant. The files in alarm-clock/ add those of the alarms.
+  # Groups in Home Assistant. Everything else stays on the clock itself.
   devices:
+    - {id: sensors_group, name: Sensors, relation: child}
     - {id: player_group, name: Player, relation: child}
   includes:
     - <esp_heap_caps.h>
@@ -141,6 +142,7 @@ media_player:
   - platform: speaker_source
     id: radio
     name: Radio
+    icon: mdi:radio
     device_id: player_group
     volume_initial: 30%
     # The speaker cannot be heard below 50 %, about 25 dB down, so 0 to 100 % covers only what is above. 0 stays silent.
@@ -155,6 +157,7 @@ select:
   - platform: template
     id: station
     name: Station
+    icon: mdi:playlist-music
     device_id: player_group
     optimistic: true
     restore_value: true
@@ -364,6 +367,39 @@ binary_sensor:
           then:
             - script.execute: snooze_alarm
 
+# The buttons of the player in Home Assistant.
+button:
+  - platform: template
+    name: Play/Stop
+    icon: mdi:play-pause
+    device_id: player_group
+    on_press:
+      - script.execute: toggle_radio
+  - platform: template
+    name: Volume up
+    icon: mdi:volume-plus
+    device_id: player_group
+    on_press:
+      - media_player.volume_up: radio
+  - platform: template
+    name: Volume down
+    icon: mdi:volume-minus
+    device_id: player_group
+    on_press:
+      - media_player.volume_down: radio
+  - platform: template
+    name: Next station
+    icon: mdi:skip-next
+    device_id: player_group
+    on_press:
+      - select.next: station
+  - platform: template
+    name: Previous station
+    icon: mdi:skip-previous
+    device_id: player_group
+    on_press:
+      - select.previous: station
+
 sensor:
   - platform: dht
     pin: GPIO21
@@ -372,9 +408,11 @@ sensor:
     temperature:
       id: temperature
       name: Temperature
+      device_id: sensors_group
     humidity:
       id: humidity
       name: Humidity
+      device_id: sensors_group
 
   # Position in the song played by Music Assistant, in milliseconds.
   - platform: sendspin
@@ -417,6 +455,7 @@ number:
   - platform: template
     id: contrast
     name: Contrast
+    icon: mdi:contrast-circle
     entity_category: config
     min_value: 0
     max_value: 100
@@ -435,6 +474,7 @@ light:
   - platform: monochromatic
     id: backlight
     name: Backlight
+    icon: mdi:brightness-6
     output: backlight_pin
     restore_mode: ALWAYS_ON
 

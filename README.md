@@ -168,9 +168,9 @@ On       MTWTF--       M T[W]T F - -
 
 The snooze time and the other delays are at the top of `alarm-clock/alarms.yaml`.
 
-In Home Assistant, the clock has four smaller devices: `Alarm 1` and `Alarm 2` (switch, time and days), `Player`
-(radio and station) and `Ringing` (snooze, stop and alarm volume). The sensors, the backlight and the contrast stay
-on the clock itself.
+In Home Assistant, `Alarm 1 days` and `Alarm 2 days` offer the usual choices (every day, Monday to Friday, weekend), and
+one switch per day makes any other choice. The clock also has two smaller devices: `Sensors` (temperature and humidity)
+and `Player` (radio, station and their buttons).
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer

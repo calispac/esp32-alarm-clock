@@ -24,8 +24,8 @@ async def main():
 
     keys, states, sounds = {}, {}, []
     for entity in (await api.list_entities_services())[0]:
-        keys[entity.name] = entity.key, entity.device_id
-    names = {key: name for name, (key, _) in keys.items()}
+        keys[entity.name] = entity.key
+    names = {key: name for name, key in keys.items()}
     api.subscribe_states(lambda state: states.update({names[state.key]: state}))
 
     def log(message):
@@ -36,15 +36,7 @@ async def main():
     api.subscribe_logs(log, log_level=LogLevel.LOG_LEVEL_DEBUG)
 
     def press(name):
-        api.button_command(*keys[name])
-
-    def switch(name, on):
-        key, device = keys[name]
-        api.switch_command(key, on, device)
-
-    def set_time(name, *time):
-        key, device = keys[name]
-        api.time_command(key, *time, device)
+        api.button_command(keys[name])
 
     async def expect(*expected, within):
         """The clock makes exactly these sounds, the last one within this many seconds."""
@@ -61,7 +53,7 @@ async def main():
 
     def ring_in_2_seconds(alarm):
         t = datetime.datetime.now() + datetime.timedelta(seconds=2)
-        set_time(alarm, t.hour, t.minute, t.second)
+        api.time_command(keys[alarm], t.hour, t.minute, t.second)
 
     def alarm_time(alarm):
         return states[alarm].hour, states[alarm].minute
@@ -74,16 +66,16 @@ async def main():
 
     # Alarm 1 rings every day but today, alarm 2 today only. Off, or not today: silent.
     for name in DAYS:
-        switch(f"Alarm 1 {name}", name != day)
-        switch(f"Alarm 2 {name}", name == day)
-    switch("Alarm 1", True)
+        api.switch_command(keys[f"Alarm 1 {name}"], name != day)
+        api.switch_command(keys[f"Alarm 2 {name}"], name == day)
+    api.switch_command(keys["Alarm 1"], True)
     ring_in_2_seconds("Alarm 1 time")
     ring_in_2_seconds("Alarm 2 time")
     await asyncio.sleep(4)
     await expect(within=0)
 
     # Rings, snoozes, rings again, stops.
-    switch("Alarm 2", True)
+    api.switch_command(keys["Alarm 2"], True)
     ring_in_2_seconds("Alarm 2 time")
     await expect("radio", within=4)
     await ringing(True)
@@ -115,17 +107,17 @@ async def main():
     await expect("radio", within=4)
     await asyncio.sleep(4)
     await expect(within=0)
-    switch("Radio works", False)
+    api.switch_command(keys["Radio works"], False)
     await expect("beep", "beep", "beep", within=10)
     press("Stop alarm")
     await expect("stop", within=1)
 
     # Settings with the buttons. Set shows the time then the days of alarm 1, then the same for alarm 2.
-    set_time("Alarm 1 time", 23, 0, 0)
-    set_time("Alarm 2 time", 12, 0, 0)
+    api.time_command(keys["Alarm 1 time"], 23, 0, 0)
+    api.time_command(keys["Alarm 2 time"], 12, 0, 0)
     for name in DAYS:
-        switch(f"Alarm 1 {name}", name == "Monday")
-        switch(f"Alarm 2 {name}", False)
+        api.switch_command(keys[f"Alarm 1 {name}"], name == "Monday")
+        api.switch_command(keys[f"Alarm 2 {name}"], False)
     await asyncio.sleep(0.5)
     press("Set")
     press("Hour up")
@@ -151,6 +143,19 @@ async def main():
     assert alarm_days(2) == ["Monday"]
     assert alarm_days(1) == ["Sunday"]
     assert alarm_time("Alarm 1 time") == (23, 59)
+
+    # The usual choices of days, in both directions.
+    async def days_choice():
+        await asyncio.sleep(1.5)
+        return states["Alarm 2 days"].state
+
+    assert await days_choice() == "Custom"
+    for choice, days in ("Every day", DAYS), ("Monday to Friday", DAYS[:5]), ("Weekend", DAYS[5:]):
+        api.select_command(keys["Alarm 2 days"], choice)
+        assert await days_choice() == choice
+        assert alarm_days(2) == days
+    api.switch_command(keys["Alarm 2 Friday"], True)
+    assert await days_choice() == "Custom"
     print("Alarm tests passed")
 
 

@@ -2,7 +2,7 @@
 switch:
   - platform: template
     name: Alarm ${n} ${day}
-    device_id: alarm_${n}_group
+    icon: mdi:alpha-${letter}-circle-outline
     restore_mode: DISABLED  # the days are saved in alarm_${n}_days
     lambda: return id(alarm_${n}_days) >> ${bit} & 1;
     turn_on_action:

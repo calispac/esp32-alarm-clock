@@ -1,12 +1,5 @@
 # One alarm: its time, its days and its switch. alarms.yaml includes this file once per alarm.
 
-# Its own group in Home Assistant. Changing this id resets the saved time and switch.
-esphome:
-  devices:
-    - id: alarm_${n}_group
-      name: Alarm ${n}
-      relation: child
-
 globals:
   # One bit per day: bit 0 is Sunday, bit 6 is Saturday.
   - id: alarm_${n}_days
@@ -18,7 +11,7 @@ datetime:
   - platform: template
     id: alarm_${n}_time
     name: Alarm ${n} time
-    device_id: alarm_${n}_group
+    icon: mdi:clock-outline
     type: time
     time_id: clock_time
     optimistic: true
@@ -35,15 +28,41 @@ switch:
   - platform: template
     id: alarm_${n}
     name: Alarm ${n}
-    device_id: alarm_${n}_group
+    icon: mdi:alarm
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
 
+# The usual choices in one tap. The switches of the days, in alarm_day.yaml, make any other choice.
+select:
+  - platform: template
+    id: alarm_${n}_repeat
+    name: Alarm ${n} days
+    icon: mdi:calendar-week
+    options: [Every day, Monday to Friday, Weekend, Custom]
+    update_interval: 1s
+    lambda: |-
+      uint8_t days = id(alarm_${n}_days);
+      const char *choice = days == 0b1111111   ? "Every day"
+                           : days == 0b0111110 ? "Monday to Friday"
+                           : days == 0b1000001 ? "Weekend"
+                                               : "Custom";
+      if (id(alarm_${n}_repeat).current_option() == choice)
+        return {};  // nothing new to send
+      return choice;
+    set_action:
+      - lambda: |-
+          if (x == "Every day")
+            id(alarm_${n}_days) = 0b1111111;
+          else if (x == "Monday to Friday")
+            id(alarm_${n}_days) = 0b0111110;
+          else if (x == "Weekend")
+            id(alarm_${n}_days) = 0b1000001;
+
 packages:
-  monday: !include {file: alarm_day.yaml, vars: {day: Monday, bit: 1}}
-  tuesday: !include {file: alarm_day.yaml, vars: {day: Tuesday, bit: 2}}
-  wednesday: !include {file: alarm_day.yaml, vars: {day: Wednesday, bit: 3}}
-  thursday: !include {file: alarm_day.yaml, vars: {day: Thursday, bit: 4}}
-  friday: !include {file: alarm_day.yaml, vars: {day: Friday, bit: 5}}
-  saturday: !include {file: alarm_day.yaml, vars: {day: Saturday, bit: 6}}
-  sunday: !include {file: alarm_day.yaml, vars: {day: Sunday, bit: 0}}
+  monday: !include {file: alarm_day.yaml, vars: {day: Monday, letter: m, bit: 1}}
+  tuesday: !include {file: alarm_day.yaml, vars: {day: Tuesday, letter: t, bit: 2}}
+  wednesday: !include {file: alarm_day.yaml, vars: {day: Wednesday, letter: w, bit: 3}}
+  thursday: !include {file: alarm_day.yaml, vars: {day: Thursday, letter: t, bit: 4}}
+  friday: !include {file: alarm_day.yaml, vars: {day: Friday, letter: f, bit: 5}}
+  saturday: !include {file: alarm_day.yaml, vars: {day: Saturday, letter: s, bit: 6}}
+  sunday: !include {file: alarm_day.yaml, vars: {day: Sunday, letter: s, bit: 0}}
