@@ -340,6 +340,7 @@ output:
     id: contrast_pin
     pin: GPIO22
     frequency: 20kHz
+    channel: 2  # channels 0 and 1 share a timer: the backlight would stay almost fully on
 
 number:
   - platform: template
