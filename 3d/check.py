@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CAPS = ["VolumeDown", "VolumeUp", "Previous", "PlayStop", "Next", "Set", "Brightness"]
 # Name of the file: bodies in FreeCAD
 PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for name in CAPS] + ["SnoozeBar"],
-         "SpeakerRing": ["SpeakerRing"]}
+         "SpeakerRing": ["SpeakerRing"], "SpeakerGrille": ["SpeakerGrille"]}
 
 
 def check():
@@ -34,8 +34,8 @@ def check():
             problems.append(f"{label}: each part must be one valid solid")
             continue
         shape = Part.makeCompound(shapes)
-        # Turn the parts the way they are printed, without support: logos down, flat side of the ring down.
-        angle = {"Caps": 180, "SpeakerRing": -90}.get(label, 0)
+        # Turn the parts the way they are printed, without support: logos down, flat side of the ring and the grille down.
+        angle = {"Caps": 180, "SpeakerRing": -90, "SpeakerGrille": -90}.get(label, 0)
         shape.rotate(FreeCAD.Vector(), FreeCAD.Vector(1, 0, 0), angle)
         path = os.path.join(HERE, f"alarm-clock-{label}.3mf")
         if os.environ.get("EXPORT"):

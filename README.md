@@ -52,14 +52,14 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | Phillips screwdriver PH1, with a shaft at least 70 mm long and at most 6 mm thick | not on the schematics |
 | 1 | DC-005 barrel jack, 5.5 x 2.1 mm, about 14 x 9 x 11 mm, 3 through-hole pins | J4 |
 | 1 | **5 V** power supply, 2 A, with a 5.5 x 2.1 mm plug, plus in the centre | not on the schematics |
-| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar and the speaker ring | `3d/*.3mf` |
+| 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar, the speaker grille and the speaker ring | `3d/*.3mf` |
 | 4 | Adhesive rubber pad, 12 mm in diameter, **3 mm thick or more** | not on the schematics |
 
 ## Assembly
 
 ![Exploded view, with simplified shapes for the parts](docs/exploded.png)
 
-The enclosure is 180 x 77 x 66 mm (width, height, depth). The M3 screws cut their own thread in the plastic.
+The enclosure is 180 x 77 x 66 mm (width, height, depth), and the speaker grille stands out 3.5 mm at the front. The M3 screws cut their own thread in the plastic.
 
 1. Solder both [boards](docs/boards.png). The LCD goes on the front of the main board, all the other parts on the back.
    On the buttons board, only the buttons go on the top, all the other parts underneath.
@@ -69,9 +69,10 @@ The enclosure is 180 x 77 x 66 mm (width, height, depth). The M3 screws cut thei
    Check the pins of the transistor Q1 with a multimeter, and place it by the letters E, B and C on the board. With the
    flat side facing you, a 2N2222A is E-B-C or C-B-E, depending on the maker.
 3. Plug the LCD into its socket and screw it to the spacers.
-4. Solder two wires to the speaker and put the ring over its magnet, with the slot over the terminals. Bring both in
-   through the middle of the enclosure, then slide them sideways under the screw posts, into the round collar behind the
-   grille. Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
+4. Put the domed grille in its round opening from the inside: the rim of the speaker holds it, without glue. Solder two
+   wires to the speaker and put the ring over its magnet, with the slot over the terminals. Bring both in through the
+   middle of the enclosure, then slide them sideways under the screw posts, into the round collar behind the grille.
+   Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
 5. Screw in the main board, **without the ESP32 and the amplifier**. It does not fit past the buttons board, so it
    goes first.
 6. Turn the clock upside down. Put the caps and the snooze bar in their holes from the inside, in the order of the labels
@@ -84,7 +85,7 @@ The enclosure is 180 x 77 x 66 mm (width, height, depth). The M3 screws cut thei
    (USB towards the speaker) and the amplifier.
 9. Connect the DHT22 module to U5 by the names of the pins: GND, VCC, DATA. Hold it against the right side, behind the
    speaker, with the sensor on the slots and the pins towards the back. Fix the edges of its board with hot glue.
-   Close the back plate.
+   Set the back plate into the body and screw it in.
 10. Stick the 4 pads in the round recesses under the clock: the two at the back hide the holes of the screws. The recesses
     are 2 mm deep.
 
