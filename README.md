@@ -47,13 +47,12 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 1x3 female header, 2.54 mm, and 3 male-female jumper wires, about 20 cm | U5 |
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
 | 2 | 1x10 female header, 2.54 mm, and 10 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
-| 4 | 11 mm M3 spacer, threaded at both ends, with its own 8 short screws (5 or 6 mm), for the LCD | not on the schematics |
-| 16 | M3 x 10 mm Phillips pan head screw, head of 6 mm at most: 4 for the main board, 4 for the buttons board, 4 for the speaker, 4 for the back plate | H1 to H4 (both boards) |
+| 20 | M3 x 10 mm Phillips pan head screw, head of 6 mm at most: 4 for the LCD, 4 for the main board, 4 for the buttons board, 4 for the speaker, 4 for the back plate | H1 to H4 (both boards) |
 | 1 | Phillips screwdriver PH1, with a shaft at least 70 mm long and at most 6 mm thick | not on the schematics |
 | 1 | DC-005 barrel jack, 5.5 x 2.1 mm, about 14 x 9 x 11 mm, 3 through-hole pins | J4 |
 | 1 | **5 V** power supply, 2 A, with a 5.5 x 2.1 mm plug, plus in the centre | not on the schematics |
 | 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar, the speaker grille and the speaker ring | `3d/*.3mf` |
-| 4 | Adhesive rubber pad, 12 mm in diameter, **3 mm thick or more** | not on the schematics |
+| 6 | Adhesive rubber pad, 12 mm in diameter, **3 mm thick or more** | not on the schematics |
 
 ## Assembly
 
@@ -61,33 +60,33 @@ Every part is through-hole, so you can solder the boards by hand.
 
 The enclosure is 180 x 77 x 66 mm (width, height, depth), and the speaker grille stands out 3.5 mm at the front. The M3 screws cut their own thread in the plastic.
 
-1. Solder both [boards](docs/boards.png). The LCD goes on the front of the main board, all the other parts on the back.
-   On the buttons board, only the buttons go on the top, all the other parts underneath.
-   Push the capacitors down to the board, with the stripe (minus) away from the + sign.
+1. Solder both [boards](docs/boards.png). On the main board, the 16-pin female header of the LCD goes on the front, all the
+   other parts on the back. On the buttons board, the buttons and the capacitors go on the top, the resistors and the
+   connector J1 underneath. Lay these 8 capacitors flat in their rectangles, with the plus pin (the long one) at the + sign:
+   standing up, they would hit the top of the enclosure.
 2. The 5 V jack (J4) sits at the edge of the main board, its opening towards the outside. **Never plug in a 9 V or 12 V supply:**
    the plug is the same, and it would destroy the clock.
    Check the pins of the transistor Q1 with a multimeter, and place it by the letters E, B and C on the board. With the
    flat side facing you, a 2N2222A is E-B-C or C-B-E, depending on the maker.
-3. Plug the LCD into its socket and screw it to the spacers.
-4. Put the domed grille in its round opening from the inside: the rim of the speaker holds it, without glue. Solder two
-   wires to the speaker and put the ring over its magnet, with the slot over the terminals. Bring both in through the
-   middle of the enclosure, then slide them sideways under the screw posts, into the round collar behind the grille.
-   Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
-5. Screw in the main board, **without the ESP32 and the amplifier**. It does not fit past the buttons board, so it
-   goes first.
-6. Turn the clock upside down. Put the caps and the snooze bar in their holes from the inside, in the order of the labels
-   on the buttons board. Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next. The front
-   row is Set, the snooze bar, Brightness.
-7. Slide the buttons board straight in, against the posts of the top wall, until its front edge enters the three slots
-   behind the front wall. Put the screwdriver through the four [holes in the bottom](docs/bottom.png), and screw the
-   board to its posts.
-8. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3. Then plug in the ESP32
-   (USB towards the speaker) and the amplifier.
-9. Connect the DHT22 module to U5 by the names of the pins: GND, VCC, DATA. Hold it against the right side, behind the
+3. **LCD.** Solder the 16-pin male header on its back, the long pins towards the back. Screw the LCD to the four posts behind
+   its window, with the header at the top.
+4. **Buttons.** Turn the clock upside down. Put the caps and the snooze bar in their holes from the inside, in the order of
+   the labels on the buttons board. Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next.
+   The front row is Set, the snooze bar, Brightness. Slide the buttons board straight in, against the posts of the top wall,
+   until its front edge enters the three slots behind the front wall. Put the screwdriver through the four
+   [holes in the bottom](docs/bottom.png), and screw the board to its posts.
+5. **Speaker.** Put the domed grille in its round opening from the inside: the rim of the speaker holds it, without glue.
+   Solder two wires to the speaker and put the ring over its magnet, with the slot over the terminals. Push both straight
+   into the round collar behind the grille. Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
+6. **Main board.** Plug in the ESP32 (USB towards the speaker) and the amplifier, and the 10 jumper wires in J3. Slide the board
+   in about 4 mm closer to the speaker than its place, until it almost touches the pins of the LCD. Move it away from the
+   speaker, so that the 5 V jack comes to its hole, push it onto the pins, and screw it in.
+7. Connect the wires of J3 to J1 on the buttons board, pin to pin: 3V3 to 3V3. Connect the speaker to the amplifier.
+8. Connect the DHT22 module to U5 by the names of the pins: GND, VCC, DATA. Hold it against the right side, behind the
    speaker, with the sensor on the slots and the pins towards the back. Fix the edges of its board with hot glue.
-   Set the back plate into the body and screw it in.
-10. Stick the 4 pads in the round recesses under the clock: they hide the holes of the screws. The recesses
-    are 2 mm deep.
+9. **Back plate.** Set it into the body and screw it in.
+10. **Pads.** Stick the 6 pads in the round recesses under the clock, which are 2 mm deep. Four of them hide the holes of the
+    screws, the two at the front stop the clock from tipping forward.
 
 ![The caps and the snooze bar](docs/caps.png)
 
@@ -96,8 +95,8 @@ from turning. **Print one cap first** and try it in its hole. The enclosure is m
 
 The snooze bar rests on three push buttons in parallel: pressing it anywhere closes at least one.
 
-**Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate and
-**unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
+**Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate, unplug the
+amplifier if the plug is too long, and **unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
 
 **Contrast.** Set it in Home Assistant, with the "Contrast" setting of the clock. There is no potentiometer.
 
@@ -231,8 +230,8 @@ each board, a PDF of the boards at real size, the 3MF files and the ESPHome file
 `boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your
 parts on the paper. Check above all:
 
-- The two pin rows of your ESP32 board: they are 25.4 mm apart here.
-- The LCD: its front must be 21.5 mm in front of the main board (11 mm spacers).
+- The two pin rows of your ESP32 board: they are 25.4 mm apart here. The enclosure has room for a board of 53.5 x 28.5 mm.
+- The LCD: its metal frame must stand 8.9 mm in front of its board at most, and its 4 holes must take an M3 screw.
 - The push buttons: the pins must be 6.5 x 4.5 mm apart, and the buttons 6 mm high, from the board to the top of the stem.
 - The 5 V jack: two pins 6 mm apart, and a third one 4.7 mm to the side between them.
 - The speaker: the ring fits a rim of 2 to 4 mm and passes over a magnet of up to 46 mm in diameter.
