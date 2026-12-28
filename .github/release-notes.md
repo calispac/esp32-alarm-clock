@@ -36,7 +36,7 @@ Open each `.3mf` file below in your slicer (PrusaSlicer, Bambu Studio, Cura...).
 | `alarm-clock-Closing.3mf` | Flat, with the engraved text up. No support. |
 | `alarm-clock-Caps.3mf` | As it opens, with the logos on the bed. No support. |
 | `alarm-clock-SpeakerRing.3mf` | As it opens. No support. |
-| `alarm-clock-Spacers.3mf` | As it opens. No support. |
+| `alarm-clock-Spacer.3mf` | As it opens, standing on its closed end. No support; add a brim if it does not stick. |
 
 The body needs a printer bed of at least 180 x 70 mm. Print one cap first and try it on a push button.
 
