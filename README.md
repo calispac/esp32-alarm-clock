@@ -33,7 +33,8 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Speaker, 4 ohm, 3 W, 50 mm in diameter, 26 mm high (JS50-1776-1) | not on the schematics |
 | 10 | Push button TS-D001, 6 x 6 mm, 4 pins, **10 mm high**, round stem | SW1 to SW10 |
-| 9 or 10 | 1 kohm resistor. Leave R2 out if the DHT22 module already has a resistor between VCC and DATA | R2 and R12 (main), R3 to R10 (buttons) |
+| 9 | 1 kohm resistor | R12 (main), R3 to R10 (buttons) |
+| 0 or 1 | 1 kohm resistor, only for a DHT22 module without its own resistor between VCC and DATA. Otherwise leave its place empty | R2 (main) |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 (main) |
 | 2 | 220 ohm resistor | R11, R13 |
 | 1 | 2N2222A NPN transistor, TO-92 (dims the LCD backlight) | Q1 |
