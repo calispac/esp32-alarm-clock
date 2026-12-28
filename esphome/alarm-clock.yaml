@@ -29,6 +29,15 @@ esphome:
   on_boot:
     # Lets the alarm notice that the radio is silent, whatever the reason.
     - lambda: id(amplifier).add_audio_output_callback([](uint32_t, int64_t) { id(last_sound) = millis(); });
+    # Asks Music Assistant for mono: the clock has one speaker, and the small buffer then lasts about twice as long.
+    # shortcut: replaces the formats and buffer_size of the sendspin media_source below, until ESPHome has an option for
+    # mono (https://github.com/esphome/esphome/issues/24686).
+    - lambda: |-
+        sendspin::PlayerRoleConfig config;
+        config.audio_formats = {{sendspin::SendspinCodecFormat::FLAC, 1, 24000, 16},
+                                {sendspin::SendspinCodecFormat::PCM, 1, 24000, 16}};
+        config.audio_buffer_capacity = 32000;
+        id(music_assistant_link).set_player_config(config);
 
 esp32:
   board: esp32dev
@@ -116,8 +125,8 @@ media_source:
   - platform: audio_http
     id: direct_radio
     buffer_size: 40000  # 2.5 s of a 128 kbit/s station
-  # shortcut: small buffer and 24 kHz sound to fit a board without PSRAM. With PSRAM,
-  # remove the options below: the defaults are 48 kHz and a 1 MB buffer.
+  # shortcut: small buffer and 24 kHz sound to fit a board without PSRAM. With PSRAM, remove the options below
+  # and the mono lambda in on_boot: the defaults are 48 kHz stereo and a 1 MB buffer.
   - platform: sendspin
     id: music_assistant
     buffer_size: 32000  # one block of about 83 kB, taken while Sendspin is on
