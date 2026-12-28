@@ -48,7 +48,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
 | 2 | 1x10 female header, 2.54 mm, and 10 male-male jumper wires, about 10 cm | J3 (main), J1 (buttons) |
 | 4 | 11 mm M3 spacer, threaded at both ends, with its own 8 short screws (5 or 6 mm), for the LCD | not on the schematics |
-| 14 | M3 x 10 mm Phillips pan head screw, head of 6 mm at most: 4 for the main board, 2 for the buttons board, 4 for the speaker, 4 for the back plate | H1 to H4 (main), H1 and H2 (buttons) |
+| 16 | M3 x 10 mm Phillips pan head screw, head of 6 mm at most: 4 for the main board, 4 for the buttons board, 4 for the speaker, 4 for the back plate | H1 to H4 (both boards) |
 | 1 | Phillips screwdriver PH1, with a shaft at least 70 mm long and at most 6 mm thick | not on the schematics |
 | 1 | DC-005 barrel jack, 5.5 x 2.1 mm, about 14 x 9 x 11 mm, 3 through-hole pins | J4 |
 | 1 | **5 V** power supply, 2 A, with a 5.5 x 2.1 mm plug, plus in the centre | not on the schematics |
@@ -78,15 +78,15 @@ The enclosure is 180 x 77 x 66 mm (width, height, depth), and the speaker grille
 6. Turn the clock upside down. Put the caps and the snooze bar in their holes from the inside, in the order of the labels
    on the buttons board. Seen from the front, the back row is Volume down, Volume up, Previous, Play/Stop, Next. The front
    row is Set, the snooze bar, Brightness.
-7. Slide the buttons board straight in, against the two posts of the top wall, until its front edge enters the three slots
-   behind the front wall. Put the screwdriver through the two [holes in the bottom](docs/bottom.png), and screw the back
-   of the board to the posts.
+7. Slide the buttons board straight in, against the posts of the top wall, until its front edge enters the three slots
+   behind the front wall. Put the screwdriver through the four [holes in the bottom](docs/bottom.png), and screw the
+   board to its posts.
 8. Connect the two boards pin to pin: J1 on the buttons board to J3 on the main board, 3V3 to 3V3. Then plug in the ESP32
    (USB towards the speaker) and the amplifier.
 9. Connect the DHT22 module to U5 by the names of the pins: GND, VCC, DATA. Hold it against the right side, behind the
    speaker, with the sensor on the slots and the pins towards the back. Fix the edges of its board with hot glue.
    Set the back plate into the body and screw it in.
-10. Stick the 4 pads in the round recesses under the clock: the two at the back hide the holes of the screws. The recesses
+10. Stick the 4 pads in the round recesses under the clock: they hide the holes of the screws. The recesses
     are 2 mm deep.
 
 ![The caps and the snooze bar](docs/caps.png)
