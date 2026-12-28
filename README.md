@@ -174,7 +174,8 @@ and `Player` (radio, station and their buttons).
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
-is very small, so the sound is limited to 24 kHz and may still skip. The memory cannot hold Music Assistant and
+is very small, so the sound is limited to 16 kHz and may still crackle, skip, or stop for a minute or more. The alarms do not
+use it. The memory cannot hold Music Assistant and
 the direct radio together either: while the clock plays its own stations, or an alarm rings or is snoozed, it
 disappears from Music Assistant, and comes back once the radio stops.
 
