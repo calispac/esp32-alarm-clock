@@ -59,6 +59,12 @@ esp32:
       CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM: "32"
       CONFIG_ESP_WIFI_RX_BA_WIN: "6"
       CONFIG_ESP_WIFI_TX_BA_WIN: "6"
+    components:
+      # The version ESPHome uses (0.10.0) nudges the sound on every timing reading, which can crackle.
+      # shortcut: a fixed commit after 0.10.0; remove once ESPHome ships a newer version.
+      - name: sendspin/sendspin-cpp
+        source: https://github.com/Sendspin/sendspin-cpp.git
+        ref: b919bd4453e412822a684ea9dadd7f11a7eb1244
 
 logger:
 
