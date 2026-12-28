@@ -22,6 +22,7 @@ esphome:
   name: alarm-clock
   friendly_name: Alarm Clock
   includes:
+    - <esp_heap_caps.h>
     - <esp_sntp.h>
     - lcd_text.h
     - alarm_days.h
@@ -99,7 +100,9 @@ speaker:
     buffer_duration: 100ms
 
 # Makes the clock a speaker in Music Assistant (2.11 or newer).
+# Off while the direct radio plays: see play_station.
 sendspin:
+  id: music_assistant_link
 
 # The alarm plays this when the radio does not work.
 audio_file:
@@ -116,7 +119,7 @@ media_source:
   # remove the options below: the defaults are 48 kHz and a 1 MB buffer.
   - platform: sendspin
     id: music_assistant
-    buffer_size: 32000  # one block of about 80 kB, taken at startup
+    buffer_size: 32000  # one block of about 83 kB, taken while Sendspin is on
     sample_rate: 24000
     codecs: [flac, pcm]  # Opus needs more memory than this board has
 
@@ -148,13 +151,43 @@ select:
             - script.execute: play_station
 
 script:
+  # Without PSRAM, the memory cannot hold Music Assistant and the MP3 decoder together:
+  # turn Sendspin off for the radio, then on again once the radio stops.
   - id: play_station
+    mode: restart
     then:
+      - lambda: id(music_assistant_link).set_enabled(false);
+      - wait_until:
+          condition:
+            lambda: return !id(music_assistant_link).is_client_running();
+          timeout: 5s
+      - lambda: |-
+          ESP_LOGI("memory", "Before the radio: %u bytes free, largest block %u",
+                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                   (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
       - media_player.play_media:
           id: radio
           media_url: !lambda |-
             static const char *const URLS[] = {"${stations.values() | join('", "')}"};
             return URLS[id(station).active_index().value_or(0)];
+      # Connecting can take 30 s with the retries.
+      - wait_until:
+          condition:
+            lambda: return id(direct_radio).get_state() == media_source::MediaSourceState::PLAYING;
+          timeout: 35s
+      - wait_until:
+          and:
+            - media_player.is_idle: radio
+            - not:
+                - script.is_running: ring_alarm
+            - not:
+                - script.is_running: snooze_alarm
+      # Also frees the memory of a radio that failed.
+      - media_player.stop: radio
+      # A failed start of Sendspin is final until a reboot, so wait for a block that is large enough.
+      - wait_until:
+          lambda: return heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) > 86000;
+      - lambda: id(music_assistant_link).set_enabled(true);
   - id: toggle_radio
     then:
       - if:
@@ -340,6 +373,7 @@ output:
     id: contrast_pin
     pin: GPIO22
     frequency: 20kHz
+    channel: 2  # channels 0 and 1 share a timer: the backlight would stay almost fully on
 
 number:
   - platform: template
