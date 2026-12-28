@@ -17,16 +17,17 @@ ROWS = {r: y for r, y in zip("abcdefghij", (3, 4, 5, 6, 7, 10, 11, 12, 13, 14))}
 RAILS = {"t-": 0, "t+": 1, "b+": 16, "b-": 17}
 RAIL_COLS = [3 + i + i // 5 for i in range(50)]  # both halves: the rails are cut between 31 and 33
 BOARD_Y = {"A": 0, "B": 46.5}
-ESP_X, ESP_TOP, ESP_BOTTOM = 24, 26.5, 36.5  # column of the VIN / 3V3 pins, rows of J5 and J6
+NANO_X, NANO_TOP, NANO_BOTTOM = 24, 26.5, 36.5  # column of the VIN / TX1 pins, rows of the pins
 SUPPLY = {"+": (17, BOARD_Y["B"] + 21), "−": (13, BOARD_Y["B"] + 21)}
-J5 = "EN VP VN D34 D35 D32 D33 D25 D26 D27 D14 D12 D13 GND VIN".split()
-J6 = "D23 D22 TX0 RX0 D21 D19 D18 D5 D17 D16 D4 D2 D15 GND 3V3".split()
+# Seen from above, with the USB socket on the right: pins 16 to 30 of A1 in the schematic, then 15 to 1.
+ANALOG = "D13 3V3 B0 A0 A1 A2 A3 A4 A5 A6 A7 VBUS B1 GND VIN".split()  # towards board A
+DIGITAL = "D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 GND RST RX0 TX1".split()  # towards board B
 
 RED, ORANGE, BLACK, BOARD = "#d62728", "#f28e1c", "#222222", "#f7f5ef"
 STEPS = {
-    "1-screen": "Step 1: screen",
-    "2-buttons": "Step 2: buttons",
-    "3-sound": "Step 3: sound",
+    "1-sound": "Step 1: sound",
+    "2-screen": "Step 2: screen",
+    "3-buttons": "Step 3: buttons",
     "4-sensor": "Step 4: temperature and humidity",
     "5-supply": "Step 5: 5 V supply",
     "complete": "Complete wiring",
@@ -37,12 +38,12 @@ NOT_PLACED = {"SW9", "SW10", "J3", "R1", "R10", "H1", "H2", "H3", "H4"}
 
 
 def xy(hole):
-    """Position, in pitches, of ("A", "f12"), ("A", "b+", 25), ("ESP", "D34", "J5") or ("J4", "+")."""
+    """Position, in pitches, of ("A", "f12"), ("A", "b+", 25), ("NANO", "GND", "ANALOG") or ("J4", "+")."""
     if hole[0] == "J4":
         return SUPPLY[hole[1]]
-    if hole[0] == "ESP":
-        names, y = (J5, ESP_TOP) if hole[2] == "J5" else (J6, ESP_BOTTOM)
-        return ESP_X + 14 - names.index(hole[1]), y
+    if hole[0] == "NANO":
+        names, y = (ANALOG, NANO_TOP) if hole[2] == "ANALOG" else (DIGITAL, NANO_BOTTOM)
+        return NANO_X + 14 - names.index(hole[1]), y
     if len(hole) == 3:
         return hole[2], BOARD_Y[hole[0]] + RAILS[hole[1]]
     return int(hole[1][1:]), BOARD_Y[hole[0]] + ROWS[hole[1][0]]
@@ -52,8 +53,8 @@ def strip(hole):
     """The metal strip a hole belongs to: holes on the same strip are connected."""
     if hole[0] == "J4":
         return hole
-    if hole[0] == "ESP":
-        return "GND" if hole[1] == "GND" else hole  # the ESP32 joins its two GND pins
+    if hole[0] == "NANO":
+        return "GND" if hole[1] == "GND" else hole  # the Nano joins its two GND pins
     if len(hole) == 3:
         return hole[0], hole[1], hole[2] < 32
     return hole[0], int(hole[1][1:]), hole[1][0] < "f"
@@ -62,8 +63,8 @@ def strip(hole):
 def name(hole):
     if hole[0] == "J4":
         return f"5 V supply {hole[1]}"
-    if hole[0] == "ESP":
-        return f"ESP32 {hole[1]}"
+    if hole[0] == "NANO":
+        return f"Nano {hole[1]}"
     if len(hole) == 3:
         return f"{hole[0]} rail {'+' if hole[1][1] == '+' else '−'} (column {hole[2]})"
     return f"{hole[0]} {hole[1]}"
@@ -77,9 +78,12 @@ class Drawing:
         self.links = []  # holes joined inside a part
         self.used = set()
         self.parts = []  # SVG of the parts
-        for ref, names in (("J5", J5), ("J6", J6)):
-            for i, n in enumerate(names):
-                self.pins[ref, str(i + 1)] = ("ESP", n, ref)
+        self.supply = self.on("5-supply")
+        for i in range(15):
+            self.pins["A1", str(16 + i)] = ("NANO", ANALOG[i], "ANALOG")
+            self.pins["A1", str(15 - i)] = ("NANO", DIGITAL[i], "DIGITAL")
+        if not self.supply:  # on USB, VBUS takes the place of VIN
+            self.pins["A1", "30"] = self.pins.pop(("A1", "27"))
 
     def on(self, *steps):
         return self.step == "complete" or self.step in steps
@@ -194,17 +198,18 @@ def draw_board(board):
     return out + [text(-1.2, y0 + 8.5, f"Board {board}: + rail = {volts}", 18, ORANGE if board == "A" else RED, rotate=-90, bold=True)]
 
 
-def draw_esp():
-    x, y = ESP_X, ESP_TOP
-    out = [rect(x - 3.7, y - 0.7, 20.3, 11.4, "#1d1f24", 0.4),
-           rect(x - 4.4, y + 3.3, 3, 3.4, "#b9bcc2", 0.3), text(x - 2.9, y + 5, "USB", 12, rotate=-90, bold=True),
-           rect(x + 6.4, y + 1.9, 7, 6.2, "#c9ccd1", 0.2), rect(x + 13.4, y + 1.6, 3.1, 6.8, "#33363d", 0.1),
-           text(x + 9.9, y + 5, "ESP-WROOM-32", 13, bold=True), text(x + 2.6, y + 5, "ESP32 DevKit V1", 13, "#fff", bold=True)]
-    for names, py, ty in ((J5, y, y + 0.55), (J6, y + 10, y + 9.45)):
+def draw_nano():
+    x, y = NANO_X, NANO_TOP
+    out = [rect(x - 1.2, y - 0.9, 17, 11.8, "#0b6e78", 0.4),
+           rect(x + 13.4, y + 3.3, 3.2, 3.4, "#b9bcc2", 0.3), text(x + 15, y + 5, "USB", 12, rotate=90, bold=True),
+           rect(x + 0.2, y + 2.6, 5.6, 4.8, "#c9ccd1", 0.2), text(x + 3, y + 5, "NORA-W106", 12, bold=True),
+           text(x + 9.6, y + 5, "Arduino Nano ESP32", 14, "#fff", bold=True)]
+    free = {"A2", "TX1", "B0", "B1", "RST"}
+    for names, py, ty in ((ANALOG, y, y + 0.55), (DIGITAL, y + 10, y + 9.45)):
         for i, n in enumerate(names):
             px = x + 14 - i
-            out += [rect(px - 0.3, py - 0.3, 0.6, 0.6, "#d9b85c", 0.05),
-                    text(px, ty, n, 11, "#fff", "start" if py == y else "end", 90)]
+            out += [rect(px - 0.3, py - 0.3, 0.6, 0.6, "#7f8a8c" if n in free else "#d9b85c", 0.05),
+                    text(px, ty, n, 11, "#8fb9bd" if n in free else "#fff", "start" if py == y else "end", 90)]
     return out
 
 
@@ -230,33 +235,36 @@ def electrolytic(minus, plus, y, radius, ref, value):
 def build(step):
     d = Drawing(step)
     ya, yb = BOARD_Y["A"], BOARD_Y["B"]
-    up = lambda lane: ESP_TOP - 1.6 - lane * 0.8       # lanes between board A and the ESP32
-    down = lambda lane: ESP_BOTTOM + 1.6 + lane * 0.7  # lanes between the ESP32 and board B
-    esp = lambda pin, ref: ("ESP", pin, ref)
+    up = lambda lane: NANO_TOP - 1.6 - lane * 0.8       # lanes between board A and the Nano
+    down = lambda lane: NANO_BOTTOM + 1.6 + lane * 0.7  # lanes between the Nano and board B
 
-    def signal(pin, ref, to, color, lane, label, side=None):
-        """Wire from the ESP32 to a hole: along a lane, or around the board at column `side`."""
-        (x1, _), (x2, _) = xy(esp(pin, ref)), xy(to)
-        first, other = (up, down) if ref == "J5" else (down, up)
-        via = [(x1, first(lane)), (x2, first(lane))] if side is None else [
-            (x1, first(lane)), (side, first(lane)), (side, other(lane)), (x2, other(lane))]
-        d.wire(esp(pin, ref), to, color, via, label)
+    def nano(pin, to, color, lane, label, side=None, far=1):
+        """Wire from the Nano to a hole: along a lane, or around the board at column `side`, back along the lane `far`."""
+        row = "ANALOG" if pin in ANALOG else "DIGITAL"
+        if pin == "GND":
+            row = "ANALOG" if to[0] == "A" else "DIGITAL"
+        start = ("NANO", pin, row)
+        near, other = (up, down) if row == "ANALOG" else (down, up)
+        x1, x2 = xy(start)[0], xy(to)[0]
+        via = [(x1, near(lane)), (x2, near(lane))] if side is None else [
+            (x1, near(lane)), (side, near(lane)), (side, other(far)), (x2, other(far))]
+        d.wire(start, to, color, [] if x1 == x2 else via, label)
 
     def bridge(board, *rails):
         for r in rails:
             color = BLACK if r[1] == "-" else ORANGE if board == "A" else RED
             d.wire((board, r, 31), (board, r, 33), color, label="Joins the two halves of the rail")
 
-    if d.on("1-screen", "3-sound", "5-supply"):  # 5 V board
-        d.wire(esp("VIN", "J5"), ("B", "t+", 19), RED, [(24, up(0)), (19, up(0))], "5 V")
-        d.wire(esp("GND", "J6"), ("B", "t-", 25), BLACK, label="GND")
+    if d.on("2-screen", "1-sound", "5-supply"):  # 5 V board
+        nano("VIN" if d.supply else "VBUS", ("B", "t+", 19), RED, 0, "5 V")
+        nano("GND", ("B", "t-", 25), BLACK, 1, "GND")
         bridge("B", "t+", "t-")
-    if d.on("2-buttons", "4-sensor"):  # 3.3 V board
-        d.wire(esp("3V3", "J6"), ("A", "b+", 18), ORANGE, [(24, down(0)), (18, down(0))], "3.3 V")
-        d.wire(esp("GND", "J5"), ("A", "b-", 25), BLACK, label="GND")
+    if d.on("3-buttons", "4-sensor"):  # 3.3 V board
+        nano("3V3", ("A", "b+", 18), ORANGE, 1, "3.3 V")
+        nano("GND", ("A", "b-", 25), BLACK, 0, "GND")
         bridge("A", "b+", "b-")
 
-    if d.on("1-screen"):
+    if d.on("2-screen"):
         lcd = "VSS VDD VO RS RW E D0 D1 D2 D3 D4 D5 D6 D7 A K".split()
         c0 = 33
         d.place("DS1", "B", **{f"p{i+1}": f"j{c0+i}" for i in range(16)})
@@ -271,16 +279,16 @@ def build(step):
         d.rail("B", "f37", "t-", "LCD RW")
         d.wire(("B", "g33"), ("B", "g37"), BLACK, label="LCD VSS to LCD RW")
         for pin, col, color, lane, n in (
-                ("D19", 36, "#1f77b4", 2, "RS"), ("D18", 38, "#2ca02c", 3, "E"), ("D5", 43, "#9467bd", 4, "D4"),
-                ("D17", 44, "#17a2b8", 5, "D5"), ("D16", 45, "#e377c2", 6, "D6"), ("D4", 46, "#8c564b", 7, "D7")):
-            signal(pin, "J6", ("B", f"f{col}"), color, lane, f"LCD {n}")
+                ("D6", 36, "#1f77b4", 7, "RS"), ("D7", 38, "#2ca02c", 6, "E"), ("D8", 43, "#9467bd", 5, "D4"),
+                ("D9", 44, "#17a2b8", 4, "D5"), ("D10", 45, "#e377c2", 3, "D6"), ("D11", 46, "#8c564b", 2, "D7")):
+            nano(pin, ("B", f"f{col}"), color, lane, f"LCD {n}")
         # Contrast
         d.place("R13", "B", p2="b28", p1="b32")
         d.parts += resistor(28, 32, yb + ROWS["b"], "R13", "220", label_dy=0.75)
         d.place("C8", "B", p2="d26", p1="d28")
         d.parts += electrolytic(26, 28, yb + ROWS["d"], 1, "C8", "10µ")
         d.rail("B", "a26", "t-", "C8 −")
-        signal("D22", "J6", ("B", "a32"), "#4b5fd1", 9, "Contrast (R13)")
+        nano("D5", ("B", "a32"), "#4b5fd1", 8, "Contrast (R13)")
         d.wire(("B", "e28"), ("B", "f35"), "#e0a800", [(28, yb + 8.5), (35, yb + 8.5)], "C8 + and R13 to LCD VO")
         # Backlight
         d.place("R11", "B", p1="c47", p2="c51")
@@ -296,14 +304,14 @@ def build(step):
         d.wire(("B", "e55"), ("B", "f48"), "#7f7f7f", [(55, yb + 8.5), (48, yb + 8.5)], "Q1 C to LCD K")
         d.place("R12", "B", p2="b54", p1="b58")
         d.parts += resistor(54, 58, yb + ROWS["b"], "R12", "1k", label_dy=-0.7)
-        signal("D15", "J6", ("B", "a58"), "#b5006e", 8, "Backlight (R12)")
+        nano("D13", ("B", "a58"), "#b5006e", 0, "Backlight (R12)", side=41.5)
 
-    if d.on("2-buttons"):
-        for col, sw, label, pin, ref, color, lane, side in (
-                (5, 7, "Brightness", "D13", "J5", "#8c564b", 4, None), (13, 5, "Previous", "D14", "J5", "#e377c2", 5, None),
-                (21, 4, "Volume down", "D33", "J5", "#17a2b8", 6, None), (29, 3, "Volume up", "D32", "J5", "#9467bd", 7, None),
-                (37, 2, "Set", "D35", "J5", "#2ca02c", 5, None), (45, 1, "Play/Stop", "D34", "J5", "#1f77b4", 3, None),
-                (53, 6, "Next", "D23", "J6", "#bcbd22", None, 41.5)):
+    if d.on("3-buttons"):
+        for col, sw, label, pin, color, lane, side in (
+                (5, 7, "Brightness", "RX0", "#8c564b", 0, 22), (13, 5, "Previous", "A7", "#e377c2", 3, None),
+                (21, 4, "Volume down", "A6", "#17a2b8", 4, None), (29, 3, "Volume up", "A5", "#9467bd", 5, None),
+                (37, 2, "Set", "A4", "#2ca02c", 5, None), (45, 1, "Play/Stop", "A1", "#1f77b4", 3, None),
+                (53, 6, "Next", "A0", "#bcbd22", 2, None)):
             r = c = sw
             d.place(f"SW{sw}", "A", p1=f"f{col}", p2=f"f{col+2}")
             # TS-D001: the two legs across the gap are the same contact.
@@ -314,16 +322,12 @@ def build(step):
             d.parts += [*(line(x, ya + 7, x, ya + 10, "#aaa", 5) for x in (col, col + 2)),
                         rect(col - 0.4, y - 1.2, 2.8, 2.4, "#3a3d44", 0.2), circle(col + 1, y, 0.75, "#d9dce1"),
                         tag(col + 1, ya + 5.6, f"SW{sw} {label}", 12, True),
-                        text(col + 1, ya + 4.6, f"GPIO{pin[1:]}", 11, "#555", halo=BOARD),
+                        text(col + 1, ya + 4.6, pin, 11, "#555", halo=BOARD),
                         *electrolytic(col + 2, col, ya + 11, 1, f"C{c}", "1µ"),
                         *resistor(col - 4, col, ya + 13, f"R{r+2}", "1k")]
             d.rail("A", f"j{col-4}", "b+", f"R{r+2}")
             d.rail("A", f"j{col+2}", "b-", f"SW{sw}")
-            if side is None:
-                signal(pin, ref, ("A", f"j{col}"), color, lane, label)
-            else:
-                d.wire(esp(pin, ref), ("A", f"j{col}"), color,
-                       [(38, down(0)), (side, down(0)), (side, up(2)), (col, up(2))], label)
+            nano(pin, ("A", f"j{col}"), color, lane, label, side, far=2)
 
         # Snooze, between Set and Play/Stop
         d.place("SW8", "A", p1="f44", p2="f42")
@@ -334,12 +338,12 @@ def build(step):
         d.parts += [*(line(x, ya + 7, x, ya + 10, "#aaa", 5) for x in (42, 44)),
                     rect(41.7, y - 1.2, 2.6, 2.4, "#3a3d44", 0.2), circle(43, y, 0.75, "#d9dce1"),
                     *resistor(40, 44, ya + ROWS["a"], "R10b", "1k"), *electrolytic(42, 44, ya + 4, 1, "C8b", "1µ"),
-                    tag(41.8, ya + 5.8, "SW8 Snooze", 11, True), text(40.5, ya + 4.6, "GPIO36", 11, "#555", halo=BOARD)]
+                    tag(41.8, ya + 5.8, "SW8 Snooze", 11, True), text(40.5, ya + 4.6, "A3", 11, "#555", halo=BOARD)]
         d.rail("A", "e40", "b+", "R10b")
         d.rail("A", "j42", "b-", "SW8")
-        signal("VP", "J5", ("A", "j44"), "#e0a800", 4, "Snooze")
+        nano("A3", ("A", "j44"), "#e0a800", 4, "Snooze")
 
-    if d.on("3-sound"):
+    if d.on("1-sound"):
         d.place("J2", "B", **{f"p{i+1}": f"j{5+i}" for i in range(7)})
         y = yb + ROWS["j"]
         d.parts += [line(7.2, y + 7, 6.2, y + 10, "#555", 3), line(8.8, y + 7, 9.8, y + 10, "#555", 3),
@@ -352,12 +356,9 @@ def build(step):
             d.parts += [circle(5 + i, y, 0.33, "#d9b85c"), text(5 + i, y + 0.6, n, 11, "#fff", "start", 90)]
         d.rail("B", "f5", "t+", "Amplifier VIN")
         d.rail("B", "f6", "t-", "Amplifier GND")
-        for pin, col, color, lane, side, n in (("D25", 9, "#1f77b4", 3, 15.4, "DIN"), ("D27", 10, "#2ca02c", 2, 16.2, "BCLK"),
-                                               ("D26", 11, "#9467bd", 1, 17, "LRC")):
-            x = xy(esp(pin, "J5"))[0]
-            low = down(6 - lane)
-            d.wire(esp(pin, "J5"), ("B", f"f{col}"), color,
-                   [(x, up(lane)), (side, up(lane)), (side, low), (col, low)], f"Amplifier {n}")
+        for pin, col, color, lane, n in (("D2", 9, "#1f77b4", 2, "DIN"), ("D3", 10, "#2ca02c", 3, "BCLK"),
+                                         ("D4", 11, "#9467bd", 4, "LRC")):
+            nano(pin, ("B", f"f{col}"), color, lane, f"Amplifier {n}")
 
     if d.on("4-sensor"):
         d.place("U5", "A", p1="a57", p2="a58", p3="a59")
@@ -373,15 +374,15 @@ def build(step):
         d.rail("A", "e57", "b-", "DHT22 GND")
         d.rail("A", "e58", "b+", "DHT22 VCC")
         d.rail("A", "e63", "b+", "R2")
-        d.wire(esp("D21", "J6"), ("A", "e59"), "#e377c2",
-               [(34, down(1)), (42.5, down(1)), (42.5, up(1)), (59, up(1))], "DHT22 DATA")
+        nano("D12", ("A", "e59"), "#e377c2", 0, "DHT22 DATA", side=42.5)
 
     if d.on("5-supply"):
         d.pins["J4", "1"], d.pins["J4", "2"] = ("J4", "+"), ("J4", "−")
         x, y = 12.1, yb + 20.4
         d.parts += [rect(x, y, 7, 3.6, "#33363d", 0.3), text(x + 3.5, y + 1.7, "J4  5 V supply, 2 A", 13, "#fff", bold=True),
                     text(13, y + 0.6 + 2.2, "−", 16, "#fff", bold=True), text(17, y + 0.6 + 2.2, "+", 16, "#fff", bold=True),
-                    text(x, y + 4.5, "Unplug it before you plug in the USB cable!", 14, RED, "start", bold=True)]
+                    text(x, y + 4.5, "Unplug it before you plug in the USB cable!", 14, RED, "start", bold=True),
+                    text(x, y + 5.4, "First move the red wire of the Nano from VBUS to VIN.", 14, RED, "start", bold=True)]
         d.place("D1", "B", p2="c17", p1="c21")
         y = yb + ROWS["c"]
         d.parts += [line(17, y, 21, y, "#999", 3), rect(17.9, y - 0.4, 2.2, 0.8, "#1c1c1c", 0.1),
@@ -415,11 +416,11 @@ def read_netlist(main_file, buttons_file):
 
 
 def svg(d):
-    boards = [b for b, steps in (("A", ("2-buttons", "4-sensor")), ("B", ("1-screen", "3-sound", "5-supply"))) if d.on(*steps)]
+    boards = [b for b, steps in (("A", ("3-buttons", "4-sensor")), ("B", ("2-screen", "1-sound", "5-supply"))) if d.on(*steps)]
     top = -8 if d.on("4-sensor") else -1.5
     if "A" not in boards:
-        top = ESP_TOP - 3.2
-    bottom = BOARD_Y["B"] + (31 if d.on("3-sound") else 29) if "B" in boards else ESP_BOTTOM + 4
+        top = NANO_TOP - 3.2
+    bottom = BOARD_Y["B"] + (31 if d.on("1-sound") else 29) if "B" in boards else NANO_BOTTOM + 4
     top -= 3
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-2.6*P} {top*P} {68*P} {(bottom-top)*P}" '
            f'width="{68*P}" height="{(bottom-top)*P:.0f}" font-family="Helvetica, Arial, sans-serif">',
@@ -428,7 +429,7 @@ def svg(d):
            text(64.5, top + 1.3, "Red: 5 V · Orange: 3.3 V · Black: GND · Other colours: signals", 14, "#555", "end")]
     for b in boards:
         out += draw_board(b)
-    out += draw_esp() + d.parts
+    out += draw_nano() + d.parts
     out += [route([xy(a), *via, xy(b)], color) for a, b, color, via, _ in d.wires]
     return "\n".join(out + ["</svg>\n"])
 

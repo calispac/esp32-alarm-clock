@@ -8,10 +8,10 @@ The [README](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md)
 ### 1. Check the size of your parts
 
 Print `boards-print-1-to-1.pdf` at **100 %** ("actual size", not "fit to page"). It has the front and the back of each board.
-Measure one of the two ESP32 pin rows: 35.6 mm from the centre of the first pin to the centre of the last one. If it
+Measure one of the two pin rows of the Nano: 35.6 mm from the centre of the first pin to the centre of the last one. If it
 differs, change the print settings.
 
-Then place your real parts on the paper. The pins must fall on the holes, above all for the ESP32, the LCD, the amplifier and
+Then place your real parts on the paper. The pins must fall on the holes, above all for the Nano, the LCD, the amplifier and
 the push buttons. If something does not fit, do not order the boards.
 
 ### 2. Order the boards
@@ -40,7 +40,7 @@ Open each `.3mf` file below in your slicer (PrusaSlicer, Bambu Studio, Cura...).
 
 The body needs a printer bed of at least 180 x 77 mm. Print one cap first and try it on a push button.
 
-### 4. Flash the ESP32
+### 4. Flash the Arduino Nano ESP32
 
 `alarm-clock-esphome.tar.gz` has all the files of the firmware, ready for the ESPHome Device Builder of Home Assistant. It
 needs ESPHome @ESPHOME_VERSION@ or newer.
@@ -59,9 +59,10 @@ needs ESPHome @ESPHOME_VERSION@ or newer.
 4. If you like, change the radio stations and the time zone at the top of `alarm-clock.yaml`.
 5. On `Alarm Clock`, press the install button (an arrow pointing up), then choose **Advanced options**, **Download firmware
    binary** and **Factory image**.
-6. **Unplug the 5 V supply of the clock**, then connect the ESP32 to your computer by USB.
-7. Open [web.esphome.io](https://web.esphome.io) in Chrome or Edge, connect to the ESP32 and install the file you downloaded.
-   If it does not connect, hold the BOOT button of the ESP32 while it tries.
+6. **Unplug the 5 V supply of the clock**, then connect the Nano to your computer by USB. The first time, join its pins **B1**
+   and **GND** with a wire, press its button, then remove the wire: the LED stays purple (yellow on some early boards).
+7. Open [web.esphome.io](https://web.esphome.io) in Chrome or Edge, connect to the Nano and install the file you downloaded.
+   Then press the button of the Nano.
 8. Home Assistant finds the clock on your network. Add it with the key from step 3.
 
 After that, the Device Builder can install over Wi-Fi. To move to a newer release, import its file in the same way and
@@ -71,7 +72,7 @@ If the Device Builder still lists `alarm`, `alarm_day` and `alarms`, they come f
 new files are imported and `alarm-clock.yaml` has the line `alarms: !include alarm-clock/alarms.yaml`.
 
 **Without Home Assistant**, unpack the file, write the three lines above in a new `secrets.yaml` next to `alarm-clock.yaml`,
-then connect the ESP32 as in step 6 and run:
+then connect the Nano as in step 6 and run:
 
 ```sh
 pip install esphome==@ESPHOME_VERSION@
