@@ -170,7 +170,9 @@ The snooze time and the other delays are at the top of `alarm-clock/alarms.yaml`
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
-is very small, so the sound is limited to 24 kHz and may still skip.
+is very small, so the sound is limited to 24 kHz and may still skip. The memory cannot hold Music Assistant and
+the direct radio together either: while the clock plays its own stations, or an alarm rings or is snoozed, it
+disappears from Music Assistant, and comes back once the radio stops.
 
 While it plays, the screen shows the time, the time left in the song, and the title, artist and album as
 scrolling text. The LCD has no accents: `é` becomes `e`, and letters it does not know become `?`.
