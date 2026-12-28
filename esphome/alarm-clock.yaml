@@ -52,6 +52,7 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   reboot_timeout: 0s
+  power_save_mode: none  # the default sleeps between beacons, which slows the radio stream down
   # Second time fallback: ask the router. Its address is only known once connected.
   on_connect:
     - lambda: |-
@@ -114,7 +115,7 @@ media_source:
     id: local_sound
   - platform: audio_http
     id: direct_radio
-    buffer_size: 20000
+    buffer_size: 40000  # 2.5 s of a 128 kbit/s station
   # shortcut: small buffer and 24 kHz sound to fit a board without PSRAM. With PSRAM,
   # remove the options below: the defaults are 48 kHz and a 1 MB buffer.
   - platform: sendspin
@@ -128,8 +129,8 @@ media_player:
   - platform: speaker_source
     id: radio
     name: Radio
-    volume_initial: 20%
-    volume_max: 50%
+    volume_initial: 40%
+    volume_max: 90%  # each 10 % less is about 5 dB less
     media_pipeline:
       speaker: amplifier
       format: MP3
@@ -145,8 +146,11 @@ select:
     on_value:
       - if:
           condition:
-            # Do not interrupt Music Assistant.
-            lambda: return id(direct_radio).get_state() == media_source::MediaSourceState::PLAYING;
+            # Also while it connects, but do not interrupt Music Assistant or start the radio during a snooze.
+            and:
+              - script.is_running: play_station
+              - not:
+                  - script.is_running: snooze_alarm
           then:
             - script.execute: play_station
 
@@ -156,7 +160,13 @@ script:
   - id: play_station
     mode: restart
     then:
+      - script.stop: allow_music_assistant
       - lambda: id(music_assistant_link).set_enabled(false);
+      - media_player.stop: radio
+      - wait_until:
+          condition:
+            lambda: return id(direct_radio).get_state() == media_source::MediaSourceState::IDLE;
+          timeout: 10s
       - wait_until:
           condition:
             lambda: return !id(music_assistant_link).is_client_running();
@@ -175,6 +185,15 @@ script:
           condition:
             lambda: return id(direct_radio).get_state() == media_source::MediaSourceState::PLAYING;
           timeout: 35s
+      # Fill the buffer before the first sound: a live station may send no faster than it plays.
+      - lambda: id(direct_radio).handle_command(media_source::MediaSourceCommand::PAUSE);
+      - delay: 2s
+      - lambda: id(direct_radio).handle_command(media_source::MediaSourceCommand::PLAY);
+      - delay: 1s
+      - lambda: |-
+          ESP_LOGI("memory", "During the radio: %u bytes free, largest block %u",
+                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                   (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
       - wait_until:
           and:
             - media_player.is_idle: radio
@@ -184,6 +203,9 @@ script:
                 - script.is_running: snooze_alarm
       # Also frees the memory of a radio that failed.
       - media_player.stop: radio
+      - script.execute: allow_music_assistant
+  - id: allow_music_assistant
+    then:
       # A failed start of Sendspin is final until a reboot, so wait for a block that is large enough.
       - wait_until:
           lambda: return heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) > 86000;
