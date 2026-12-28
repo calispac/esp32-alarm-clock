@@ -13,6 +13,7 @@ Work in progress: see [Known issues](#known-issues) before building one.
 |---|---|
 | [`esphome/`](esphome) | Firmware (ESPHome), for Home Assistant |
 | [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
+| [`docs/nano-esp32/`](docs/nano-esp32) | Trial of an Arduino Nano ESP32 in place of the ESP32 board, on the breadboard |
 | [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files |
 | [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
