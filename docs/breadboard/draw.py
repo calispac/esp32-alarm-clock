@@ -382,7 +382,7 @@ def build(step):
         d.parts += [rect(x, y, 7, 3.6, "#33363d", 0.3), text(x + 3.5, y + 1.7, "J4  5 V supply, 2 A", 13, "#fff", bold=True),
                     text(13, y + 0.6 + 2.2, "−", 16, "#fff", bold=True), text(17, y + 0.6 + 2.2, "+", 16, "#fff", bold=True),
                     text(x, y + 4.5, "Unplug it before you plug in the USB cable!", 14, RED, "start", bold=True),
-                    text(x, y + 5.4, "First move the red wire of the Nano from VBUS to VIN.", 14, RED, "start", bold=True)]
+                    text(x, y + 5.4, "First move the red wire from VBUS to VIN.", 14, RED, "start", bold=True)]
         d.place("D1", "B", p2="c17", p1="c21")
         y = yb + ROWS["c"]
         d.parts += [line(17, y, 21, y, "#999", 3), rect(17.9, y - 0.4, 2.2, 0.8, "#1c1c1c", 0.1),

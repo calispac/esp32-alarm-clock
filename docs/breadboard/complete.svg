@@ -2133,7 +2133,7 @@
 <text x="260.0" y="1394.0" font-size="16" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">−</text>
 <text x="340.0" y="1394.0" font-size="16" fill="#fff" text-anchor="middle" dy="0.35em" font-weight="bold">+</text>
 <text x="242.0" y="1428.0" font-size="14" fill="#d62728" text-anchor="start" dy="0.35em" font-weight="bold">Unplug it before you plug in the USB cable!</text>
-<text x="242.0" y="1446.0" font-size="14" fill="#d62728" text-anchor="start" dy="0.35em" font-weight="bold">First move the red wire of the Nano from VBUS to VIN.</text>
+<text x="242.0" y="1446.0" font-size="14" fill="#d62728" text-anchor="start" dy="0.35em" font-weight="bold">First move the red wire from VBUS to VIN.</text>
 <line x1="340.0" y1="1030.0" x2="420.0" y2="1030.0" stroke="#999" stroke-width="3" stroke-linecap="round"/>
 <rect x="358.0" y="1022.0" width="44.0" height="16.0" rx="2.0" fill="#1c1c1c" />
 <rect x="391.0" y="1022.0" width="5.0" height="16.0" rx="0.0" fill="#dfe3ea" />
