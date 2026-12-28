@@ -316,169 +316,228 @@
 		)
 		(embedded_fonts no)
 	)
-		(symbol "Connector:Conn_01x02_Pin"
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "J"
-			(at 0 2.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_01x02_Pin"
-			(at 0 -5.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(symbol "Connector:Barrel_Jack_Switch"
+			(pin_names
 				(hide yes)
 			)
-		)
-		(property "Datasheet" "~"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "ki_locked" ""
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "connector"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "ki_fp_filters" "Connector*:*_1x??_*"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "Conn_01x02_Pin_1_1"
-			(rectangle
-				(start 0.8636 0.127)
-				(end 0 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(rectangle
-				(start 0.8636 -2.413)
-				(end 0 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.27 0) (xy 0.8636 0)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.27 -2.54) (xy 0.8636 -2.54)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(pin passive line
-				(at 5.08 0 180)
-				(length 3.81)
-				(name "Pin_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 5.334 0)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
 			)
-			(pin passive line
-				(at 5.08 -2.54 180)
-				(length 3.81)
-				(name "Pin_2"
-					(effects
-						(font
-							(size 1.27 1.27)
+			(property "Value" "Barrel_Jack_Switch"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -1.016 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 1.27 -1.016 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "DC Barrel Jack with an internal switch"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "DC power barrel jack connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "BarrelJack*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Barrel_Jack_Switch_0_1"
+				(rectangle
+					(start -5.08 3.81)
+					(end 5.08 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -2.54) (xy -2.54 -2.54) (xy -1.27 -1.27) (xy 0 -2.54) (xy 2.54 -2.54) (xy 5.08 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -3.302 1.905)
+					(mid -3.9343 2.54)
+					(end -3.302 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -3.302 1.905)
+					(mid -3.9343 2.54)
+					(end -3.302 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.286) (xy 1.905 -1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.683 3.175)
+					(end -3.302 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54) (xy 3.81 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 1.27 0) (xy 1.27 -2.286) (xy 0.635 -1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Barrel_Jack_Switch_1_1"
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
-		(embedded_fonts no)
-	)
 		(symbol "Buttons_Cable"
 			(pin_names
 				(offset 1.016)
@@ -3696,7 +3755,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Sensor:AM2302"
+		(symbol "DHT22_Module"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3752,7 +3811,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "ASAIR*AM2302*P2.54mm*"
+			(property "ki_fp_filters" ""
 				(at 0 0 0)
 				(effects
 					(font
@@ -3761,7 +3820,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "AM2302_0_1"
+			(symbol "DHT22_Module_0_1"
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -5.08)
@@ -3774,11 +3833,29 @@
 					)
 				)
 			)
-			(symbol "AM2302_1_1"
+			(symbol "DHT22_Module_1_1"
 				(pin power_in line
 					(at 0 7.62 270)
 					(length 2.54)
-					(name "VDD"
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3793,10 +3870,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -7.62 90)
+				(pin bidirectional line
+					(at 7.62 0 180)
 					(length 2.54)
-					(name "GND"
+					(name "DATA"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3804,43 +3881,6 @@
 						)
 					)
 					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5952,6 +5992,7 @@
 		)
 	)
 	(symbol
+		(lib_name "DHT22_Module")
 		(lib_id "Sensor:AM2302")
 		(at 144.78 40.64 0)
 		(mirror y)
@@ -5971,7 +6012,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "DHT22"
+		(property "Value" "DHT22 module"
 			(at 151.13 41.9099 0)
 			(effects
 				(font
@@ -5980,7 +6021,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
 			(at 144.78 50.8 0)
 			(effects
 				(font
@@ -5998,7 +6039,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "3.3 to 5.0V, Temperature and humidity module,  DHT22, AM2302"
+		(property "Description" "Header for a DHT22 module with three pins"
 			(at 144.78 40.64 0)
 			(effects
 				(font
@@ -6015,9 +6056,6 @@
 		)
 		(pin "1"
 			(uuid "6daaa916-8b55-4100-8412-34a055d27b9a")
-		)
-		(pin "4"
-			(uuid "3de813bf-0f28-487b-afa4-80c886f60376")
 		)
 		(instances
 			(project ""
@@ -7373,7 +7411,7 @@
 				)
 			)
 		)
-		(property "Value" "2N3904"
+		(property "Value" "2N2222A"
 			(at 227.33 121.92 0)
 			(effects
 				(font
@@ -7390,7 +7428,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/2N3903-D.PDF"
+		(property "Datasheet" "~"
 			(at 219.71 120.65 0)
 			(effects
 				(font
@@ -7399,7 +7437,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "NPN transistor"
+		(property "Description" "NPN transistor, TO-92. Some have the pins in the order C-B-E: follow the letters on the board"
 			(at 219.71 120.65 0)
 			(effects
 				(font
@@ -8356,8 +8394,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 157.48 115.57 0)
+		(lib_id "Connector:Barrel_Jack_Switch")
+		(at 154.94 118.11 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8366,7 +8404,7 @@
 		(fields_autoplaced yes)
 		(uuid "9d9c6de1-b8cf-46bf-9281-f3a94a082b12")
 		(property "Reference" "J4"
-			(at 160.02 106.68 0)
+			(at 152.4 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8375,7 +8413,7 @@
 			)
 		)
 		(property "Value" "5V supply"
-			(at 160.02 109.22 0)
+			(at 152.4 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8383,7 +8421,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.5sqmm_1x02_P4.8mm_D0.9mm_OD2.3mm_Relief"
+		(property "Footprint" "Connector_BarrelJack:BarrelJack_Horizontal"
 			(at 132.842 34.29 90)
 			(effects
 				(font
@@ -8393,7 +8431,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 157.48 115.57 0)
+			(at 154.94 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8401,8 +8439,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Wires of the 5 V supply, soldered: 1 is +5 V, 2 is GND"
-			(at 157.48 115.57 0)
+		(property "Description" "DC-005 barrel jack for the 5 V supply, plus in the centre"
+			(at 154.94 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8415,6 +8453,9 @@
 		)
 		(pin "2"
 			(uuid "e5511636-699c-41e2-b3ab-613ef804eedf")
+		)
+		(pin "3"
+			(uuid "5b0c6a4e-2f0d-4c52-9d0b-0e7c5a3e7d11")
 		)
 		(instances
 			(project ""
@@ -8481,7 +8522,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Stops USB power from flowing into the 5 V supply, and protects against swapped wires"
+		(property "Description" "Stops USB power from flowing into the 5 V supply, and protects against a plug with the minus in the centre"
 			(at 171.45 115.57 0)
 			(effects
 				(font
@@ -8517,7 +8558,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 115.57) (xy 185.42 115.57)
+			(xy 180.34 115.57) (xy 187.96 115.57)
 		)
 		(stroke
 			(width 0)
@@ -8527,7 +8568,7 @@
 	)
 	(global_label "+5V"
 		(shape input)
-		(at 185.42 115.57 0)
+		(at 187.96 115.57 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8537,7 +8578,7 @@
 		)
 		(uuid "d795467c-dc02-487d-9b5f-5c8ee9d5ecc4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 192.276 115.57 0)
+			(at 194.816 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8574,24 +8615,24 @@
 		(fields_autoplaced yes)
 		(uuid "701f077d-da26-43bb-a123-5afc0a75ac3b")
 		(property "Reference" "C9"
-			(at 187.96 120.65 0)
+			(at 177.8 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "470uF"
-			(at 187.96 123.19 0)
+		(property "Value" "220uF"
+			(at 177.8 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 			(at 132.842 34.29 90)
 			(effects
 				(font
@@ -8633,15 +8674,121 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 187.96 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "199cfb21-ddfe-4e1d-807a-d3ec763fafae")
+		(property "Reference" "C10"
+			(at 190.5 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220uF"
+			(at 190.5 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+			(at 132.842 34.29 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 187.96 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 187.96 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f0d90a27-0c30-47d7-b337-b3db43d4b667")
+		)
+		(pin "2"
+			(uuid "baddd4ca-839b-44af-93d0-c072a90fc3e9")
+		)
+		(instances
+			(project ""
+				(path "/224889b9-41c5-4847-8e93-3dfea72fa5a5"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(wire
 		(pts
-			(xy 162.56 118.11) (xy 162.56 130.81)
+			(xy 187.96 115.57) (xy 187.96 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10973390-c33d-43c9-9eb3-5c9f86c259aa")
+	)
+	(wire
+		(pts
+			(xy 187.96 125.73) (xy 187.96 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec332f44-ca25-4979-b478-ed5d409f7b30")
+	)
+	(wire
+		(pts
+			(xy 162.56 118.11) (xy 162.56 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "7d51fc6f-04de-40e4-a0c7-a5bf7aa05147")
+	)
+	(wire
+		(pts
+			(xy 162.56 120.65) (xy 162.56 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1a7f0de-93b4-4b7e-8a55-6d2f1e0b9a27")
+	)
+	(junction
+		(at 162.56 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e2d94b7c-51aa-4f0e-b3c6-7f8a9d6c1b32")
 	)
 	(wire
 		(pts
@@ -8665,7 +8812,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 130.81) (xy 185.42 130.81)
+			(xy 180.34 130.81) (xy 187.96 130.81)
 		)
 		(stroke
 			(width 0)
@@ -8681,7 +8828,7 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 185.42 130.81 0)
+		(at 187.96 130.81 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8691,7 +8838,7 @@
 		)
 		(uuid "0bf558a8-0c34-48d2-9b6c-243280f5d4d7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 192.276 130.81 0)
+			(at 194.816 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)

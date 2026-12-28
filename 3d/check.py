@@ -40,8 +40,6 @@ def check():
         path = os.path.join(HERE, f"alarm-clock-{label}.3mf")
         if os.environ.get("EXPORT"):
             MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.05, AngularDeflection=0.2).write(path)
-            if label == "Body":
-                shape.exportStep(path.replace(".3mf", ".step"))
         mesh = Mesh.Mesh(path)
         if not mesh.isSolid():
             problems.append(f"{label}: the 3MF file has holes in its surface")
