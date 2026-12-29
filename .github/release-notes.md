@@ -1,7 +1,14 @@
 ## Build your own clock
 
-**Not tested on real hardware yet.** Read the [known issues](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md#known-issues)
-before you order or print anything, and keep another alarm clock.
+**Little tested: keep another alarm clock.** Read the [known issues](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md#known-issues)
+before you order or print anything.
+
+- **Tried on a real Arduino Nano ESP32, powered by USB:** the radio, for about 13 minutes without a cut, and Music Assistant.
+- **Experimental:** playing from Music Assistant (Sendspin). The sound may crackle, skip or stop.
+- **Never tried:** the 5 V supply, the two boards and the box. **Do not order the main board yet**, see step 2.
+
+This firmware runs only on the Arduino Nano ESP32. The releases up to v0.2.0-alpha.1 were for an ESP-WROOM-32 board: neither
+their firmware nor their main board fits the Nano.
 
 The [README](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md) of this version has the bill of materials and the assembly steps.
 
@@ -15,6 +22,10 @@ Then place your real parts on the paper. The pins must fall on the holes, above 
 the push buttons. If something does not fit, do not order the boards.
 
 ### 2. Order the boards
+
+**Wait before you order the main board, `pcb-esp-alarm-clock.zip`.** It feeds the Nano with about 4.7 V on VIN, where Arduino
+recommends at least 6 V, and nobody has tried it yet. You can
+[try it on a breadboard](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/docs/breadboard/README.md#5-5-v-supply) first.
 
 Each `pcb-*.zip` below is one board, and you need one of each. Send each zip file, without unpacking it, to a PCB
 manufacturer such as JLCPCB, PCBWay or Aisler, as a separate design. Use these settings:
