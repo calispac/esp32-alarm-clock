@@ -50,7 +50,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 20 | M3 x 10 mm Phillips pan head screw, head of 6 mm at most: 4 for the LCD, 4 for the main board, 4 for the buttons board, 4 for the speaker, 4 for the back plate | H1 to H4 (both boards) |
 | 1 | Phillips screwdriver PH1, with a shaft at least 70 mm long and at most 6 mm thick | not on the schematics |
 | 1 | DC-005 barrel jack, 5.5 x 2.1 mm, about 14 x 9 x 11 mm, 3 through-hole pins | J4 |
-| 1 | **5 V** power supply, 2 A, with a 5.5 x 2.1 mm plug, plus in the centre | not on the schematics |
+| 1 | **5 V** power supply, 2 A or more, never 6 V or 9 V, with a 5.5 x 2.1 mm plug, plus in the centre | not on the schematics |
 | 1 | 3D-printed enclosure: body, closing (back plate), 7 button caps, the snooze bar, the speaker grille and the speaker ring | `3d/*.3mf` |
 | 6 | Adhesive rubber pad, 12 mm in diameter, **3 mm thick or more** | not on the schematics |
 
@@ -68,8 +68,8 @@ clock.
    connector J1 underneath. Lay these 8 capacitors flat in their rectangles, with the plus pin (the long one) at the + sign:
    standing up, they would hit the top of the enclosure. Cut the legs of the buttons to 2 mm at most under the board: the main
    board passes 3 mm below.
-2. The 5 V jack (J4) sits at the edge of the main board, its opening towards the outside. **Never plug in a 9 V or 12 V supply:**
-   the plug is the same, and it would destroy the clock.
+2. The 5 V jack (J4) sits at the edge of the main board, its opening towards the outside. **Never plug in a 6 V, 9 V or 12 V supply:**
+   the plug is the same, but it can destroy the amplifier and the screen, which are directly on this line.
    Check the pins of the transistor Q1 with a multimeter, and place it by the letters E, B and C on the board. With the
    flat side facing you, a 2N2222A is E-B-C or C-B-E, depending on the maker.
 3. **LCD.** Solder the 16-pin male header on its back, the long pins towards the back. Screw the LCD to the four posts behind
@@ -107,10 +107,10 @@ unplug the amplifier if your plug and its cable need more.
 
 ## Build and flash the firmware
 
-The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32, see the [pinout](#pinout). On a real Nano
-powered by USB, the radio played for about 13 minutes without a cut, and Music Assistant for 34 minutes with one short cut at
-the start. The alarms have only been tested on a computer: keep another alarm clock. The last version for the ESP-WROOM-32 board
-is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
+The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32, see the [pinout](#pinout). All its
+functions work on a breadboard with a real Nano. The radio played for an hour, and Music Assistant for 34 minutes with one short
+cut at the start. Nobody has relied on the alarms for long yet: keep another alarm clock. The last version for the ESP-WROOM-32
+board is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
 
 With the ESPHome Device Builder of Home Assistant, import `alarm-clock-esphome.tar.gz` from the
 [release](https://github.com/calispac/esp32-alarm-clock/releases), which has the steps. Or, from the source code:
@@ -273,10 +273,12 @@ instructions of the release are in [`.github/release-notes.md`](.github/release-
 
 ## Known issues
 
-**The boards and the enclosure have not been built or tested yet.** The Nano gets about 4.5 V on VIN, measured on a
-breadboard at full volume, less than the 6 V that Arduino recommends.
-[Try it for an hour](docs/breadboard/README.md#5-5-v-supply) before you order the main board or print the
-body and the back plate, which are made for the 5 V jack. Also print
+**The 5 V supply has not been tested for long at full volume.** The Nano gets about 4.5 V on VIN, less than the 6 V that
+Arduino recommends. [On a breadboard](docs/breadboard/README.md#5-5-v-supply), the radio played for an hour without a restart,
+at 79 % of the volume, but only for a few minutes at full volume. The loudness went up and down during this test,
+with a 2 A supply, and the cause is not known.
+
+**The boards and the enclosure have not been built yet.** Before you order them, print
 `boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your
 parts on the paper. Check above all:
 

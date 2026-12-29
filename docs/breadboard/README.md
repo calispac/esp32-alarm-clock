@@ -54,10 +54,15 @@ The capacitors are optional: the firmware already filters the bounces of the but
 
 ## 5. 5 V supply
 
-The main board feeds the Nano in this way, on VIN. **Try it before you order the main board:** Arduino recommends 6 to
-21 V on VIN, and here it gets about 4.5 V, measured at full volume with a supply of 5.12 V. Its converter, an MP2322, is
-[made for 3 to 22 V](https://www.monolithicpower.com/en/mp2322.html), so it should work: the real test is an hour without a
-restart. For D1, a 1N5819 instead of a 1N5817 goes in the same way and loses a little more voltage.
+The main board feeds the Nano in this way, on VIN. Arduino recommends 6 to 21 V there, and here it gets about 4.5 V,
+measured at full volume with a supply of 5.12 V. Its converter, an MP2322, is
+[made for 3 to 22 V](https://www.monolithicpower.com/en/mp2322.html).
+
+**Tested so far:** an hour of radio without a restart, at 79 % of the volume, with a 2 A supply and a 1N5819 for D1. Full
+volume was only tried for a few minutes at a time. The loudness went up and down, and the cause is not known.
+
+**Use a 5 V supply of 2 A or more, never 6 to 9 V:** the amplifier and the screen are directly on this line and need 5 V. For
+D1, a 1N5819 instead of a 1N5817 goes in the same way and loses a little more voltage.
 
 With the supply and the USB cable unplugged:
 
