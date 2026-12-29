@@ -500,7 +500,7 @@ number:
 display:
   - platform: lcd_gpio
     dimensions: 16x2
-    update_interval: 200ms  # ten per blink of the colon, two per step of the scrolling text
+    update_interval: 200ms  # ten per blink of the colon, four per step of the scrolling text
     rs_pin: GPIO9  # D6
     enable_pin: GPIO10  # D7
     data_pins: [GPIO17, GPIO18, GPIO21, GPIO38]  # D8, D9, D10, D11
@@ -560,7 +560,7 @@ display:
       auto scroll = [](std::string text) {
         if (text.size() > 16) {
           text += "   ";
-          size_t start = millis() / 400 % text.size();
+          size_t start = millis() / 800 % text.size();
           text = (text + text).substr(start, 16);
         }
         return text;
