@@ -176,7 +176,8 @@ On       MTWTF--       M T[W]T F - -
   and again after each snooze. If the radio is silent for 15 seconds, for example without Wi-Fi, the clock beeps
   instead. It stops by itself after one hour.
 - On the clock screen, each alarm that is on has a bell at the bottom right: the last place is alarm 2, the one before
-  it is alarm 1. The bells are hidden while music plays, and while an alarm rings or is snoozed.
+  it is alarm 1. A full bell means that it rings in the next 24 hours, an empty bell that it rings later. The bells are
+  hidden while music plays, and while an alarm rings or is snoozed.
 - The settings survive a power cut, but the time does not: the clock has no battery. After a power cut **it cannot
   ring until it gets the time** from the network. The screen then shows `Waiting for time`.
 - Stopping the radio in Home Assistant does not stop the alarm: use `Stop alarm`.

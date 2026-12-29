@@ -496,8 +496,10 @@ display:
     enable_pin: GPIO10  # D7
     data_pins: [GPIO17, GPIO18, GPIO21, GPIO38]  # D8, D9, D10, D11
     user_characters:
-      - position: 0  # bell
+      - position: 0  # full bell
         data: [0b00100, 0b01110, 0b01110, 0b01110, 0b11111, 0b00000, 0b00100, 0b00000]
+      - position: 1  # empty bell
+        data: [0b00100, 0b01010, 0b01010, 0b01010, 0b11111, 0b00000, 0b00100, 0b00000]
     lambda: |-
       // Alarm settings, opened by the Set button.
       if (id(alarm_page) > 0) {
@@ -578,9 +580,14 @@ display:
       } else {
         // \xDF is the degree sign of the LCD.
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);
-        // One bell (user character 0) per alarm that is switched on: alarm 1 on the left, alarm 2 on the right.
-        if (id(alarm_1).state)
-          it.print(14, 1, "\x08");
-        if (id(alarm_2).state)
-          it.print(15, 1, "\x08");
+        // One bell per alarm that is switched on: full if it rings in the next 24 hours, empty if later.
+        auto bell = [&](int column, bool on, uint8_t days, auto *alarm) {
+          if (!on)
+            return;
+          bool soon = now.is_valid() && alarm_rings_soon(days, alarm->hour * 60 + alarm->minute, now.day_of_week,
+                                                         now.hour * 60 + now.minute);
+          it.print(column, 1, soon ? "\x08" : "\x09");  // user characters 0 and 1
+        };
+        bell(14, id(alarm_1).state, id(alarm_1_days), id(alarm_1_time));
+        bell(15, id(alarm_2).state, id(alarm_2_days), id(alarm_2_time));
       }
