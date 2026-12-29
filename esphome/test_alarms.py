@@ -104,6 +104,46 @@ async def main():
     await asyncio.sleep(3)
     await expect(within=0)
 
+    # Brightness: six levels. From a level set in Home Assistant, the next one below.
+    async def brightness():
+        await asyncio.sleep(0.3)
+        light = states["Backlight"]
+        return round(light.brightness * 100) if light.state else 0
+
+    async def press_brightness():
+        press("Brightness")
+        return await brightness()
+
+    assert await brightness() == 100
+    assert [await press_brightness() for _ in range(7)] == [80, 60, 40, 20, 0, 100, 80]
+    api.light_command(keys["Backlight"], state=True, brightness=0.5)
+    assert await brightness() == 50
+    assert await press_brightness() == 40
+
+    # Full brightness while an alarm rings, then the level from before, also during a snooze.
+    ring_in_2_seconds("Alarm 2 time")
+    await expect("radio", within=4)
+    assert await brightness() == 100
+    press("Snooze alarm")
+    assert await brightness() == 40
+    await expect("stop", "radio", within=4)
+    assert await brightness() == 100
+    press("Snooze alarm")
+    assert await brightness() == 40
+    # Changed during the snooze: stopping the alarm keeps the new level.
+    assert await press_brightness() == 20
+    press("Stop alarm")
+    assert await brightness() == 20
+    await expect("stop", "stop", within=1)
+    # Off before the alarm: off again after it.
+    assert await press_brightness() == 0
+    ring_in_2_seconds("Alarm 2 time")
+    await expect("radio", within=4)
+    assert await brightness() == 100
+    press("Stop alarm")
+    assert await brightness() == 0
+    await expect("stop", within=1)
+
     # The sound rises to the alarm volume (50 %), and starts again from the bottom after a snooze.
     await asyncio.sleep(2)
     volumes.clear()
