@@ -578,7 +578,9 @@ display:
       } else {
         // \xDF is the degree sign of the LCD.
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);
-        // Bell (user character 0), then the alarms that are switched on: "1", "2" or "12".
-        if (id(alarm_1).state || id(alarm_2).state)
-          it.printf(13, 1, "\x08%s%s", id(alarm_1).state ? "1" : "", id(alarm_2).state ? "2" : "");
+        // One bell (user character 0) per alarm that is switched on: alarm 1 on the left, alarm 2 on the right.
+        if (id(alarm_1).state)
+          it.print(14, 1, "\x08");
+        if (id(alarm_2).state)
+          it.print(15, 1, "\x08");
       }
