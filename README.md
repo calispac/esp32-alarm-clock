@@ -24,9 +24,6 @@ to order, enclosure to print and firmware, with the instructions.
 
 Every part is through-hole, so you can solder the boards by hand.
 
-**Resistors:** take small ones, with a body of about 3.6 x 1.6 mm (size 0204, often sold as 1/8 W or 1/6 W). Their holes are
-5.08 mm apart, so the common 1/4 W ones, with a body of about 6.3 mm, cannot lie flat. They work too, but standing up.
-
 | Qty | Part | Reference on the schematics |
 |---|---|---|
 | 1 | Arduino Nano ESP32, **with headers** (ABX00083). Not a Nano 33 IoT, which looks almost the same | A1 |
@@ -35,7 +32,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Speaker, 4 ohm, 3 W, 50 mm in diameter, 26 mm high (JS50-1776-1) | not on the schematics |
 | 10 | Push button TS-D001, 6 x 6 mm, 4 pins, **6 mm high**, round stem | SW1 to SW10 |
-| 9 | 1 kohm resistor | R12 (main), R3 to R10 (buttons) |
+| 9 | 1 kohm resistor, 1/4 W, body of about 6.3 x 2.5 mm like all the resistors | R12 (main), R3 to R10 (buttons) |
 | 0 or 1 | 1 kohm resistor, only for a DHT22 module without its own resistor between VCC and DATA. Otherwise leave its place empty | R2 (main) |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 (main) |
 | 2 | 220 ohm resistor | R11, R13 |
