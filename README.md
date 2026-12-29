@@ -13,7 +13,6 @@ Work in progress: see [Known issues](#known-issues) before building one.
 |---|---|
 | [`esphome/`](esphome) | Firmware (ESPHome), for Home Assistant |
 | [`docs/breadboard/`](docs/breadboard) | Breadboard wiring, step by step |
-| [`firmware/`](firmware) | Source code (PlatformIO, Arduino framework) |
 | [`3d/`](3d) | Enclosure: FreeCAD source, printable 3MF files |
 | [`kicad/`](kicad) | Main board: schematic and PCB (KiCad), see the [schematic as an image](docs/schematic-main.png) |
 | [`kicad/alarm-clock-buttons/`](kicad/alarm-clock-buttons) | Buttons board, see the [schematic as an image](docs/schematic-buttons.png) |
@@ -104,8 +103,8 @@ amplifier if the plug is too long, and **unplug the 5 V supply first**: use one 
 
 ## Build and flash the firmware
 
-The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32. It has not been tried on the
-real board yet: keep another alarm clock for now. See also the [pinout](#pinout). The last version for the ESP-WROOM-32 board
+The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32. On a real
+Nano powered by USB, the radio played for about 13 minutes without a cut. The rest is little tested: keep another alarm clock. See also the [pinout](#pinout). The last version for the ESP-WROOM-32 board
 is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
 
 With the ESPHome Device Builder of Home Assistant, import `alarm-clock-esphome.tar.gz` from the
