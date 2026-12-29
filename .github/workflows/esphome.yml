@@ -23,6 +23,8 @@ jobs:
       - run: pip install esphome==2026.12.2
       - name: Test the LCD text
         run: g++ -Wall test_lcd_text.cpp -o /tmp/test && /tmp/test
+      - name: Test the radio titles
+        run: g++ -Wall test_radio_title.cpp -o /tmp/test && /tmp/test
       - name: Test the alarm days
         run: g++ -Wall test_alarm_days.cpp -o /tmp/test && /tmp/test
       - name: Test the alarms
