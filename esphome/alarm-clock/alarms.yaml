@@ -1,6 +1,6 @@
 # Alarm logic: when to ring, snooze, and the settings from the buttons or Home Assistant.
 # Included by alarm-clock.yaml, which provides the clock, the buttons and the scripts that make sound:
-# wake_up, play_beep, stop_sound and set_volume. test_alarms.yaml replaces those to test this file on a computer.
+# wake_up, play_beep, stop_sound and set_volume. The screen light is in backlight.yaml. test_alarms.yaml replaces those to test this file on a computer.
 
 substitutions:
   snooze_time: 9min
@@ -78,6 +78,7 @@ script:
           id(beeping) = false;
           id(ring_start) = id(last_sound) = millis();
       - script.execute: raise_volume
+      - script.execute: full_brightness
       - script.execute: wake_up
       - while:
           condition:
@@ -129,6 +130,7 @@ script:
           then:
             - script.stop: ring_alarm
             - script.execute: stop_sound
+            - script.execute: restore_brightness
             - delay: ${snooze_time}
             - script.execute: ring_alarm
 
@@ -142,6 +144,7 @@ script:
           then:
             - script.stop: snooze_alarm
             - script.execute: stop_sound
+            - script.execute: restore_brightness
             - script.stop: ring_alarm
 
   # --- What the buttons do while an alarm rings or is on the screen ---

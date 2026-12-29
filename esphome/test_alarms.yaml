@@ -1,4 +1,4 @@
-# alarms.yaml on a computer, with stand-ins for the clock's hardware. Run by test_alarms.py.
+# alarms.yaml and backlight.yaml on a computer, with stand-ins for the clock's hardware. Run by test_alarms.py.
 
 substitutions:
   snooze_time: 2s
@@ -8,6 +8,7 @@ substitutions:
 
 packages:
   alarms: !include alarm-clock/alarms.yaml
+  backlight: !include alarm-clock/backlight.yaml
 
 esphome:
   name: test-alarms
@@ -37,6 +38,13 @@ interval:
   - interval: 200ms
     then:
       - lambda: if (id(radio_on) && id(radio_works)) id(last_sound) = millis();
+
+output:
+  - platform: template
+    id: backlight_pin
+    type: float
+    write_action:
+      - lambda: ""
 
 switch:
   - platform: template
@@ -79,6 +87,10 @@ binary_sensor:
   - {platform: template, id: button_next}
 
 button:
+  - platform: template
+    name: Brightness
+    on_press:
+      - script.execute: next_brightness
   - platform: template
     name: Set
     on_press:

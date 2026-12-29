@@ -1,0 +1,52 @@
+# The light of the screen: its levels, and full brightness while an alarm rings.
+# Included by alarm-clock.yaml and by test_alarms.yaml, which provide the output backlight_pin.
+
+globals:
+  # From 0 (off) to 1. Negative when no alarm has changed the brightness.
+  - id: brightness_before_alarm
+    type: float
+    initial_value: "-1"
+
+light:
+  - platform: monochromatic
+    id: backlight
+    name: Backlight
+    icon: mdi:brightness-6
+    output: backlight_pin
+    restore_mode: ALWAYS_ON
+
+script:
+  - id: set_brightness
+    parameters:
+      level: float
+    then:
+      - lambda: id(backlight).make_call().set_state(level > 0).set_brightness(level).perform();
+
+  # 100, 80, 60, 40, 20, 0 %, then 100 % again. From any other level, set in Home Assistant, to the next one below.
+  - id: next_brightness
+    then:
+      - script.execute:
+          id: set_brightness
+          level: !lambda |-
+            auto &light = id(backlight).remote_values;
+            int percent = light.is_on() ? lroundf(light.get_brightness() * 100) : 0;
+            return percent == 0 ? 1.0f : (percent - 1) / 20 * 0.2f;
+
+  - id: full_brightness
+    then:
+      - lambda: |-
+          auto &light = id(backlight).remote_values;
+          id(brightness_before_alarm) = light.is_on() ? light.get_brightness() : 0;
+      - script.execute: {id: set_brightness, level: 1}
+
+  # Does nothing the second time, when an alarm is stopped during its snooze: the level may have been changed since.
+  - id: restore_brightness
+    then:
+      - if:
+          condition:
+            lambda: return id(brightness_before_alarm) >= 0;
+          then:
+            - script.execute:
+                id: set_brightness
+                level: !lambda return id(brightness_before_alarm);
+            - lambda: id(brightness_before_alarm) = -1;

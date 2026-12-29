@@ -146,7 +146,7 @@ Each button has its own pin and connects it to GND:
 | Volume down | A6 (13) | Quieter |
 | Previous | A7 (14) | Previous station |
 | Next | A0 (1) | Next station |
-| Brightness | RX0 (44) | Dim the screen |
+| Brightness | RX0 (44) | Dim the screen: 100, 80, 60, 40, 20, 0 % (off), then 100 % again |
 | Snooze bar (three buttons in parallel) | A3 (4) | Snooze while an alarm rings |
 
 ### Alarms
@@ -174,6 +174,7 @@ On       MTWTF--       M T[W]T F - -
 - The alarm plays the selected station. The sound rises for one minute, up to the `Alarm volume` set in Home Assistant,
   and again after each snooze. If the radio is silent for 15 seconds, for example without Wi-Fi, the clock beeps
   instead. It stops by itself after one hour.
+- The screen goes to full brightness while an alarm rings, then back to the level it had before, also during a snooze.
 - On the clock screen, each alarm that is on has a bell at the bottom right: the last place is alarm 2, the one before
   it is alarm 1. A full bell means that it rings in the next 24 hours, an empty bell that it rings later. The bells are
   hidden while music plays, and while an alarm rings or is snoozed.

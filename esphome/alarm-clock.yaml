@@ -17,6 +17,7 @@ substitutions:
 packages:
   # In a subfolder, so that the ESPHome Device Builder does not list these files as devices.
   alarms: !include alarm-clock/alarms.yaml
+  backlight: !include alarm-clock/backlight.yaml
 
 esphome:
   name: alarm-clock
@@ -246,9 +247,6 @@ script:
     then:
       # Music Assistant must neither replace the alarm nor, when its connection hangs, keep the radio and the beep waiting.
       - lambda: id(music_assistant_link).set_enabled(false);
-      - light.turn_on:
-          id: backlight
-          brightness: 100%
       - media_player.unmute: radio
       - script.execute: play_station
   - id: set_volume
@@ -359,12 +357,7 @@ binary_sensor:
           then:
             - script.execute: snooze_alarm
           else:
-            - light.turn_on:
-                id: backlight
-                brightness: !lambda |-
-                  // Dim by a quarter, then back to full.
-                  float level = id(backlight).remote_values.get_brightness() - 0.25f;
-                  return level < 0.2f ? 1.0f : level;
+            - script.execute: next_brightness
   # Three push buttons in parallel under a long bar.
   - platform: gpio
     id: button_snooze
@@ -479,14 +472,6 @@ number:
       - output.set_level:
           id: contrast_pin
           level: !lambda return 0.5f * (1.0f - x / 100.0f);
-
-light:
-  - platform: monochromatic
-    id: backlight
-    name: Backlight
-    icon: mdi:brightness-6
-    output: backlight_pin
-    restore_mode: ALWAYS_ON
 
 display:
   - platform: lcd_gpio
