@@ -491,7 +491,7 @@ light:
 display:
   - platform: lcd_gpio
     dimensions: 16x2
-    update_interval: 200ms  # five per blink of the colon, two per step of the scrolling text
+    update_interval: 100ms  # ten per blink of the colon, four per step of the scrolling text
     rs_pin: GPIO9  # D6
     enable_pin: GPIO10  # D7
     data_pins: [GPIO17, GPIO18, GPIO21, GPIO38]  # D8, D9, D10, D11
@@ -534,10 +534,10 @@ display:
       auto now = id(clock_time).now();
       float left = (id(song_duration).state - id(song_position).state) / 1000;
       bool show_left = music && id(song_duration).state > 0 && left >= 0;
-      // The colon blinks once per second: off for one refresh (200 ms) in five.
+      // The colon blinks once per second: on for five refreshes (500 ms), then off for five.
       static int refresh = 0;
-      refresh = (refresh + 1) % 5;
-      bool colon = refresh != 0;
+      refresh = (refresh + 1) % 10;
+      bool colon = refresh < 5;
       if (!now.is_valid()) {
         it.print(0, 0, "Waiting for time");
       } else if (show_left) {
