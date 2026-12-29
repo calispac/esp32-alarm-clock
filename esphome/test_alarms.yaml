@@ -3,6 +3,8 @@
 substitutions:
   snooze_time: 2s
   radio_timeout_s: 3
+  volume_rise_s: 5
+  player_volume: id(volume_now)
 
 packages:
   alarms: !include alarm-clock/alarms.yaml
@@ -28,6 +30,8 @@ globals:
     initial_value: "true"
   - id: radio_on
     type: bool
+  - id: volume_now
+    type: float
 
 interval:
   - interval: 200ms
@@ -50,6 +54,13 @@ script:
     then:
       - lambda: id(radio_on) = true;
       - logger.log: "SOUND radio"
+  - id: set_volume
+    parameters:
+      volume: float
+    then:
+      - lambda: |-
+          id(volume_now) = volume;
+          ESP_LOGD("test", "VOLUME %.0f", volume * 100);
   - id: play_beep
     then:
       - lambda: |-

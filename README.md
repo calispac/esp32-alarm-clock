@@ -159,8 +159,9 @@ On       MTWTF--       M T[W]T F - -
 | Brightness | Dim the screen | Dim the screen | Snooze |
 | Snooze bar | | | Snooze |
 
-- The alarm plays the selected station at the `Alarm volume` set in Home Assistant. If the radio is silent for 15
-  seconds, for example without Wi-Fi, the clock beeps instead. It stops by itself after one hour.
+- The alarm plays the selected station. The sound rises for one minute, up to the `Alarm volume` set in Home Assistant,
+  and again after each snooze. If the radio is silent for 15 seconds, for example without Wi-Fi, the clock beeps
+  instead. It stops by itself after one hour.
 - A bell on the screen means that an alarm will ring in the next 24 hours.
 - The settings survive a power cut, but the time does not: the clock has no battery. After a power cut **it cannot
   ring until it gets the time** from the network. The screen then shows `Waiting for time`.

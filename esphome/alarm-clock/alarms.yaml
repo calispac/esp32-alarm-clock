@@ -1,11 +1,15 @@
 # Alarm logic: when to ring, snooze, and the settings from the buttons or Home Assistant.
 # Included by alarm-clock.yaml, which provides the clock, the buttons and the scripts that make sound:
-# wake_up, play_beep and stop_sound. test_alarms.yaml replaces those to test this file on a computer.
+# wake_up, play_beep, stop_sound and set_volume. test_alarms.yaml replaces those to test this file on a computer.
 
 substitutions:
   snooze_time: 9min
   # Beep if the radio stays silent for this many seconds.
   radio_timeout_s: 15
+  # The sound rises to the alarm volume in this many seconds.
+  volume_rise_s: 60
+  # Where to read the present volume, from 0 to 1.
+  player_volume: id(radio).volume
   # Stop by itself after this many minutes.
   ring_limit_min: 60
 
@@ -73,6 +77,7 @@ script:
           id(alarm_page) = 0;
           id(beeping) = false;
           id(ring_start) = id(last_sound) = millis();
+      - script.execute: raise_volume
       - script.execute: wake_up
       - while:
           condition:
@@ -88,6 +93,33 @@ script:
                   - lambda: id(beeping) = true;
                   - script.execute: play_beep
       - script.execute: stop_alarm
+
+  # Starts from the present volume at each step, so that a change made in Home Assistant counts.
+  - id: raise_volume
+    mode: restart
+    then:
+      - script.execute: {id: set_volume, volume: 0}
+      - while:
+          condition:
+            and:
+              - script.is_running: ring_alarm
+              - lambda: return ${player_volume} < id(alarm_volume).state / 100;
+          then:
+            - script.execute:
+                id: set_volume
+                volume: !lambda |-
+                  float full = id(alarm_volume).state / 100;
+                  return std::min(full, ${player_volume} + full / ${volume_rise_s});
+            - delay: 1s
+      # Stopped early: once the sound has ended, do not leave the radio almost silent.
+      - delay: 1s
+      - if:
+          condition:
+            lambda: return ${player_volume} < id(alarm_volume).state / 100;
+          then:
+            - script.execute:
+                id: set_volume
+                volume: !lambda return id(alarm_volume).state / 100;
 
   - id: snooze_alarm
     then:
