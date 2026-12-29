@@ -193,6 +193,9 @@ which finds it on the network by itself. **This is experimental:** the sound may
 gives it a buffer of 1 MB, for sound in 48 kHz. The alarms do not use it: while an alarm rings or is snoozed, the clock
 disappears from Music Assistant, and comes back once the alarm stops.
 
+After a press on Volume up or down, the second line shows the volume for 3 seconds, such as `Vol 35 %`. An alarm that
+raises the volume by itself does not show it: the screen keeps `Wake up!`.
+
 While Music Assistant plays, the screen shows the time, the time left in the song, and the title, artist and album as
 scrolling text. The LCD has no accents: `é` becomes `e`, and letters it does not know become `?`.
 

@@ -242,6 +242,11 @@ script:
             - script.execute: play_station
           else:
             - media_player.stop: radio
+  # The screen shows the volume while this runs. Not used by the alarm, which raises the volume by itself.
+  - id: show_volume
+    mode: restart
+    then:
+      - delay: 3s
   # The next four are used by alarms.yaml.
   - id: wake_up
     then:
@@ -313,6 +318,7 @@ binary_sensor:
             - script.execute: {id: move_alarm, minutes: 60}
           else:
             - media_player.volume_up: radio
+            - script.execute: show_volume
   - platform: gpio
     id: button_volume_down
     pin: {number: GPIO13, mode: INPUT_PULLUP, inverted: true}  # A6
@@ -324,6 +330,7 @@ binary_sensor:
             - script.execute: {id: move_alarm, minutes: -60}
           else:
             - media_player.volume_down: radio
+            - script.execute: show_volume
   - platform: gpio
     id: button_previous
     pin: {number: GPIO14, mode: INPUT_PULLUP, inverted: true}  # A7
@@ -384,12 +391,14 @@ button:
     device_id: player_group
     on_press:
       - media_player.volume_up: radio
+      - script.execute: show_volume
   - platform: template
     name: Volume down
     icon: mdi:volume-minus
     device_id: player_group
     on_press:
       - media_player.volume_down: radio
+      - script.execute: show_volume
   - platform: template
     name: Next station
     icon: mdi:skip-next
@@ -542,9 +551,11 @@ display:
         return text;
       };
 
-      // Second line: alarm, what is playing, or humidity and temperature.
+      // Second line: alarm, volume, what is playing, or humidity and temperature.
       if (id(ring_alarm).is_running()) {
         it.print(0, 1, "Wake up!");
+      } else if (id(show_volume).is_running()) {
+        it.printf(0, 1, "Vol %.0f %%", id(radio).volume * 100);
       } else if (id(snooze_alarm).is_running()) {
         it.print(0, 1, "Snooze");
       } else if (direct) {
