@@ -553,7 +553,8 @@ display:
 
       // Second line: alarm, volume, what is playing, or humidity and temperature.
       if (id(ring_alarm).is_running()) {
-        it.print(0, 1, "Wake up!");
+        int rung = (millis() - id(ring_start)) / 1000;
+        it.printf(0, 1, "Wake up!   %02d:%02d", rung / 60, rung % 60);
       } else if (id(show_volume).is_running()) {
         it.printf(0, 1, "Vol %.0f %%", id(radio).volume * 100);
       } else if (id(snooze_alarm).is_running()) {
