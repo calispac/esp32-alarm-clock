@@ -64,7 +64,9 @@ With the supply and the USB cable unplugged:
 3. Check that the ring of D1 is at column 21, and the stripes (minus side) of C9 and C10 at columns 42 and 24. A capacitor can burst when it is
    the wrong way round.
 4. Plug in the supply, and measure between the + rail of board B and GND: at least 4.5 V, also with the radio at full volume.
-5. Let the radio play for an hour. In the log, `Reset Reason` must not show a brownout.
+5. Let the radio play for an hour, and follow the log over Wi-Fi. Every 10 seconds it has a `diag` line such as
+   `Up 3600 s (reset reason 1)`. The time after `Up` must never start again from 0. If it does and the reason is 9, the
+   voltage fell too low.
 
 Use the supply **or** the USB cable, never both.
 
