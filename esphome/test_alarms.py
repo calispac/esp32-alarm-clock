@@ -144,6 +144,33 @@ async def main():
     assert await brightness() == 0
     await expect("stop", within=1)
 
+    # The RGB light: a sunrise from red to warm white while an alarm rings, then the light from before.
+    async def rgb():
+        await asyncio.sleep(0.3)
+        light = states["RGB light"]
+        color = light.red, light.green, light.blue, light.brightness
+        return tuple(round(c * 100) for c in color) if light.state else "off"
+
+    assert await rgb() == "off"
+    ring_in_2_seconds("Alarm 2 time")
+    await expect("radio", within=4)
+    assert await rgb() == (100, 0, 0, 30)
+    await asyncio.sleep(1.7)
+    assert await rgb() == (100, 35, 0, 60)
+    await asyncio.sleep(1.7)
+    assert await rgb() == (100, 70, 35, 100)
+    press("Snooze alarm")
+    assert await rgb() == "off"
+    # Changed during the snooze: the next stop goes back to this colour, also in the middle of the sunrise.
+    api.light_command(keys["RGB light"], state=True, rgb=(0, 0, 1), brightness=0.5)
+    assert await rgb() == (0, 0, 100, 50)
+    await expect("stop", "radio", within=4)
+    assert await rgb() == (100, 0, 0, 30)
+    press("Stop alarm")
+    await asyncio.sleep(2)
+    assert await rgb() == (0, 0, 100, 50)
+    await expect("stop", within=1)
+
     # The sound rises to the alarm volume (50 %), and starts again from the bottom after a snooze.
     await asyncio.sleep(2)
     volumes.clear()

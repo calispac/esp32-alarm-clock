@@ -1,0 +1,47 @@
+# The RGB LED: a light in Home Assistant, and a sunrise while an alarm rings.
+# Included by alarm-clock.yaml and by test_alarms.yaml, which provide the outputs led_red, led_green and led_blue.
+
+globals:
+  # Empty when no alarm has changed the light.
+  - id: light_before_alarm
+    type: optional<light::LightColorValues>
+
+light:
+  - platform: rgb
+    id: rgb_light
+    name: RGB light
+    icon: mdi:led-on
+    red: led_red
+    green: led_green
+    blue: led_blue
+    restore_mode: RESTORE_DEFAULT_OFF
+
+script:
+  # Deep red, orange, then warm white, in the same time as the sound. Not saved: a power cut must not leave it on.
+  - id: sunrise
+    mode: restart
+    then:
+      - lambda: |-
+          id(light_before_alarm) = id(rgb_light).remote_values;
+          id(rgb_light).turn_on().set_rgb(1, 0, 0).set_brightness(0.3f)
+              .set_transition_length(${volume_rise_s} * 1000 / 3).set_save(false).perform();
+      - delay: !lambda return ${volume_rise_s} * 1000 / 3;
+      - lambda: |-
+          id(rgb_light).turn_on().set_rgb(1, 0.35f, 0).set_brightness(0.6f)
+              .set_transition_length(${volume_rise_s} * 1000 / 3).set_save(false).perform();
+      - delay: !lambda return ${volume_rise_s} * 1000 / 3;
+      - lambda: |-
+          id(rgb_light).turn_on().set_rgb(1, 0.7f, 0.35f).set_brightness(1)
+              .set_transition_length(${volume_rise_s} * 1000 / 3).set_save(false).perform();
+
+  # Does nothing the second time, when an alarm is stopped during its snooze: the light may have been changed since.
+  - id: restore_light
+    then:
+      - script.stop: sunrise
+      - lambda: |-
+          if (!id(light_before_alarm).has_value())
+            return;
+          auto before = *id(light_before_alarm);
+          id(light_before_alarm).reset();
+          id(rgb_light).make_call().set_state(before.is_on()).set_brightness(before.get_brightness())
+              .set_rgb(before.get_red(), before.get_green(), before.get_blue()).set_save(false).perform();

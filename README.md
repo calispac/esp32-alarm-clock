@@ -182,6 +182,8 @@ On       MTWTF--       M T[W]T F - -
 - While an alarm rings, the second line shows for how long, in minutes and seconds: `Wake up!   02:35`. It starts again
   from `00:00` after each snooze.
 - The screen goes to full brightness while an alarm rings, then back to the level it had before, also during a snooze.
+- The RGB LED of the Nano makes a small sunrise while an alarm rings: red, orange, then warm white, in the same minute as
+  the sound. It stays on until you stop or snooze the alarm, then goes back to what it was before.
 - On the clock screen, each alarm that is on has a bell at the bottom right: the last place is alarm 2, the one before
   it is alarm 1. A full bell means that it rings in the next 24 hours, an empty bell that it rings later. The bells are
   hidden while music plays, and while an alarm rings or is snoozed.
@@ -194,6 +196,12 @@ The snooze time and the other delays are at the top of `alarm-clock/alarms.yaml`
 In Home Assistant, `Alarm 1 days` and `Alarm 2 days` offer the usual choices (every day, Monday to Friday, weekend), and
 one switch per day makes any other choice. The clock also has two smaller devices: `Sensors` (temperature and humidity)
 and `Player` (radio, station and their buttons).
+
+`RGB light` is the RGB LED of the Nano: choose its colour and brightness in Home Assistant, or switch it off. It is off the
+first time. It is one tiny LED at the back of the clock, so it only shows through a translucent enclosure. If green and blue
+are swapped, as on [some early boards](https://support.arduino.cc/hc/en-us/articles/9589073738012), swap their two pins in
+`alarm-clock.yaml`. The orange LED is on the same pin as the backlight of the LCD and follows it. The green one shows the
+power: no program can switch it off.
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
 which finds it on the network by itself. **This is experimental:** the sound may crackle, skip or stop. The PSRAM of the Nano
@@ -256,6 +264,7 @@ instructions of the release are in [`.github/release-notes.md`](.github/release-
 |---|---|---|
 | LCD RS, EN, D4, D5, D6, D7 | D6, D7, D8, D9, D10, D11 | 9, 10, 17, 18, 21, 38 |
 | LCD backlight | D13 | 48 |
+| RGB LED of the Nano: red, green, blue | none | 46, 0, 45 |
 | DHT22 data | D12 | 47 |
 | LCD contrast | D5 | 8 |
 | Amplifier DIN, BCLK, LRC | D2, D3, D4 | 5, 6, 7 |
