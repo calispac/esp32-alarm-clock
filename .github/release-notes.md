@@ -3,17 +3,30 @@
 **Little tested: keep another alarm clock.** Read the [known issues](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md#known-issues)
 before you order or print anything.
 
-- **Tried on a real Arduino Nano ESP32, powered by USB:** the radio, for about 13 minutes without a
-  cut, the titles of the stations, and Music Assistant, for 34 minutes with one short cut at the start.
-- **Experimental:** playing from Music Assistant (Sendspin). The sound may crackle, skip or stop.
-- **Tested on a computer only:** the alarms.
-- **Only measured:** the 5 V supply, on a breadboard. It has not run for an hour yet.
-- **Never tried:** the two boards and the box. **Do not order the main board yet**, see step 2.
+- **Works on a breadboard with a real Arduino Nano ESP32:** all the functions of the firmware. Nobody has relied on the alarms
+  for long yet.
+- **Tried on a 5 V, 2 A supply:** an hour of radio without a restart, at 79 % of the volume. Full volume was only tried for a
+  few minutes. The loudness went up and down, and the cause is not known.
+- **Experimental:** playing from Music Assistant (Sendspin). It played for 34 minutes with one short cut at the start, but the
+  sound may crackle, skip or stop.
+- **Never made:** the two boards and the box.
+
+**Use a 5 V supply of 2 A or more, never 6 to 9 V:** the amplifier and the screen are directly on this line and need 5 V.
 
 This firmware runs only on the Arduino Nano ESP32. The releases up to v0.2.0-alpha.1 were for an ESP-WROOM-32 board: neither
 their firmware nor their main board fits the Nano.
 
 The [README](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md) of this version has the bill of materials and the assembly steps.
+
+### New since v0.3.0-beta.1
+
+- **Boards:** the holes now fit common 1/4 W resistors. Do not order the boards of v0.3.0-beta.1. D1 is a 1N5817.
+- **Box:** `alarm-clock-stl.zip` has one STL file per part, for print services.
+- **Alarms:** the sound rises for one minute, and the RGB LED of the Nano makes a sunrise. The screen goes to full brightness
+  and shows for how long the alarm has been ringing.
+- **Screen:** the title sent by the radio station, one bell per alarm, the volume after a press, 6 brightness levels, a colon
+  that blinks 1 second on and 1 second off, and a slower scrolling text.
+- **Home Assistant:** the RGB LED of the Nano is a light.
 
 ### 1. Check the size of your parts
 
@@ -26,9 +39,10 @@ the push buttons. If something does not fit, do not order the boards.
 
 ### 2. Order the boards
 
-**Wait before you order the main board, `pcb-esp-alarm-clock.zip`.** It feeds the Nano with about 4.5 V on VIN (measured on a
-breadboard at full volume), where Arduino recommends at least 6 V, and it has not run for an hour yet. You can
-[try it on a breadboard](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/docs/breadboard/README.md#5-5-v-supply) first.
+**You can order both boards once your parts fit the paper**, but nobody has made them yet. The main board,
+`pcb-esp-alarm-clock.zip`, feeds the Nano with about 4.5 V on VIN, where Arduino recommends at least 6 V. This worked for an hour
+[on a breadboard](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/docs/breadboard/README.md#5-5-v-supply), but was not
+tested for long at full volume.
 
 Each `pcb-*.zip` below is one board, and you need one of each. Send each zip file, without unpacking it, to a PCB
 manufacturer such as JLCPCB, PCBWay or Aisler, as a separate design. Use these settings:
@@ -41,7 +55,7 @@ Look at the preview before you pay: it must show the outline of the board, its h
 
 ### 3. Print the box
 
-The body and the back plate are made for the 5 V jack of the main board: print them once you have tried the 5 V supply.
+The body and the back plate are made for the 5 V jack of the main board. Nobody has printed the box yet.
 
 **With a print service**, unpack `alarm-clock-stl.zip` and send its 12 files, one of each: many services refuse 3MF files, or
 several parts in one file. The dimensions are in millimetres.
