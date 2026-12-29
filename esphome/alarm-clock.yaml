@@ -510,7 +510,7 @@ light:
 display:
   - platform: lcd_gpio
     dimensions: 16x2
-    update_interval: 400ms  # also the speed of the scrolling text
+    update_interval: 200ms  # five per blink of the colon, two per step of the scrolling text
     rs_pin: GPIO19
     enable_pin: GPIO18
     data_pins: [GPIO5, GPIO17, GPIO16, GPIO4]
@@ -551,13 +551,17 @@ display:
       auto now = id(clock_time).now();
       float left = (id(song_duration).state - id(song_position).state) / 1000;
       bool show_left = music && id(song_duration).state > 0 && left >= 0;
+      // The colon blinks once per second: off for one refresh (200 ms) in five.
+      static int refresh = 0;
+      refresh = (refresh + 1) % 5;
+      bool colon = refresh != 0;
       if (!now.is_valid()) {
         it.print(0, 0, "Waiting for time");
       } else if (show_left) {
-        it.strftime(0, 0, "%H:%M", now);
+        it.strftime(0, 0, colon ? "%H:%M" : "%H %M", now);
         it.printf(8, 0, "%5d:%02d", int(left) / 60, int(left) % 60);
       } else {
-        it.strftime(0, 0, "%d/%m/%Y %H:%M", now);
+        it.strftime(0, 0, colon ? "%d/%m/%Y %H:%M" : "%d/%m/%Y %H %M", now);
       }
 
       // Second line: alarm, what is playing, or humidity and temperature.
