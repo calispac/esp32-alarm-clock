@@ -18,6 +18,7 @@ packages:
   # In a subfolder, so that the ESPHome Device Builder does not list these files as devices.
   alarms: !include alarm-clock/alarms.yaml
   backlight: !include alarm-clock/backlight.yaml
+  rgb_light: !include alarm-clock/rgb_light.yaml
 
 esphome:
   name: alarm-clock
@@ -462,6 +463,20 @@ output:
     pin: GPIO8  # D5
     frequency: 20kHz
     channel: 2  # channels 0 and 1 share a timer: the backlight would stay almost fully on
+  # The RGB LED of the Nano lights up when its pins are low. The chip reads these pins only when it starts.
+  # If green and blue are swapped, as on some early boards, swap GPIO0 and GPIO45.
+  - platform: ledc
+    id: led_red
+    pin: {number: GPIO46, inverted: true, ignore_strapping_warning: true}
+    channel: 4  # see contrast_pin: the automatic channels would share its timer
+  - platform: ledc
+    id: led_green
+    pin: {number: GPIO0, inverted: true, ignore_strapping_warning: true}
+    channel: 5
+  - platform: ledc
+    id: led_blue
+    pin: {number: GPIO45, inverted: true, ignore_strapping_warning: true}
+    channel: 6
 
 number:
   - platform: template

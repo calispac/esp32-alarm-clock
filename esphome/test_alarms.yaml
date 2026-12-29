@@ -1,4 +1,4 @@
-# alarms.yaml and backlight.yaml on a computer, with stand-ins for the clock's hardware. Run by test_alarms.py.
+# alarms.yaml, backlight.yaml and rgb_light.yaml on a computer, with stand-ins for the clock's hardware. Run by test_alarms.py.
 
 substitutions:
   snooze_time: 2s
@@ -9,6 +9,7 @@ substitutions:
 packages:
   alarms: !include alarm-clock/alarms.yaml
   backlight: !include alarm-clock/backlight.yaml
+  rgb_light: !include alarm-clock/rgb_light.yaml
 
 esphome:
   name: test-alarms
@@ -43,8 +44,11 @@ output:
   - platform: template
     id: backlight_pin
     type: float
-    write_action:
+    write_action: &no_hardware
       - lambda: ""
+  - {platform: template, id: led_red, type: float, write_action: *no_hardware}
+  - {platform: template, id: led_green, type: float, write_action: *no_hardware}
+  - {platform: template, id: led_blue, type: float, write_action: *no_hardware}
 
 switch:
   - platform: template
