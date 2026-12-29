@@ -1,4 +1,4 @@
-# Alarm clock on the ESP-WROOM-32 board. The README has the pinout.
+# Alarm clock on the Arduino Nano ESP32. The README has the pinout.
 # Not tried on the real clock yet: keep another alarm clock for now.
 
 substitutions:
@@ -40,36 +40,28 @@ esphome:
   on_boot:
     # Lets the alarm notice that the radio is silent, whatever the reason.
     - lambda: id(amplifier).add_audio_output_callback([](uint32_t, int64_t) { id(last_sound) = millis(); });
-    # Asks Music Assistant for mono: the clock has one speaker, and the small buffer then lasts about twice as long.
-    # shortcut: replaces the formats and buffer_size of the sendspin media_source below, until ESPHome has an option for
-    # mono (https://github.com/esphome/esphome/issues/24686).
-    - lambda: |-
-        sendspin::PlayerRoleConfig config;
-        config.audio_formats = {{sendspin::SendspinCodecFormat::FLAC, 1, 16000, 16},
-                                {sendspin::SendspinCodecFormat::PCM, 1, 16000, 16}};
-        config.audio_buffer_capacity = 32000;
-        id(music_assistant_link).set_player_config(config);
 
 esp32:
-  board: esp32dev
+  board: arduino_nano_esp32
+  flash_size: 16MB
   # Stopping a radio that does not answer can block for several seconds: do not reboot during an alarm.
   watchdog_timeout: 30s
   framework:
     type: esp-idf
     sdkconfig_options:
       CONFIG_LWIP_SNTP_MAX_SERVERS: "2"  # internet server, then router
-      # ESP-IDF defaults. The audio components raise them, which needs PSRAM.
-      CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "10"
-      CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "32"
-      CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM: "32"
-      CONFIG_ESP_WIFI_RX_BA_WIN: "6"
-      CONFIG_ESP_WIFI_TX_BA_WIN: "6"
     components:
       # The version ESPHome uses (0.10.0) nudges the sound on every timing reading, which can crackle.
       # shortcut: a fixed commit after 0.10.0; remove once ESPHome ships a newer version.
       - name: sendspin/sendspin-cpp
         source: https://github.com/Sendspin/sendspin-cpp.git
         ref: b919bd4453e412822a684ea9dadd7f11a7eb1244
+
+# With this memory guaranteed, ESPHome gives large buffers to Wi-Fi and the network. The board does not start without it.
+psram:
+  mode: octal
+  speed: 80MHz
+  ignore_not_found: false
 
 logger:
 
@@ -99,10 +91,6 @@ ota:
   - platform: esphome
     encryption:
 
-# This board has no PSRAM: keep the network buffers small.
-network:
-  enable_high_performance: false
-
 # Time and time zone come from Home Assistant on the local network. When it
 # is down, the clock asks the internet time server, then the router (see wifi).
 time:
@@ -115,20 +103,20 @@ time:
 # --- Sound -------------------------------------------------------------------
 
 i2s_audio:
-  i2s_lrclk_pin: GPIO26
-  i2s_bclk_pin: GPIO27
+  i2s_lrclk_pin: GPIO7  # D4
+  i2s_bclk_pin: GPIO6  # D3
 
 speaker:
   - platform: i2s_audio
     id: amplifier
     dac_type: external
-    i2s_dout_pin: GPIO25
+    i2s_dout_pin: GPIO5  # D2
     sample_rate: 48000
     channel: stereo
     buffer_duration: 100ms
 
 # Makes the clock a speaker in Music Assistant (2.11 or newer).
-# Off while the direct radio plays: see play_station.
+# Off while an alarm rings: see wake_up.
 sendspin:
   id: music_assistant_link
 
@@ -142,15 +130,10 @@ media_source:
     id: local_sound
   - platform: audio_http
     id: direct_radio
-    buffer_size: 40000  # 2.5 s of a 128 kbit/s station
-  # shortcut: small buffer and 16 kHz sound to fit a board without PSRAM. With PSRAM, remove the options below
-  # and the mono lambda in on_boot: the defaults are 48 kHz stereo and a 1 MB buffer.
+    buffer_size: 500000  # 31 s of a 128 kbit/s station, if it sends that much in advance
   - platform: sendspin
     id: music_assistant
-    buffer_size: 32000  # one block of about 83 kB, taken while Sendspin is on
-    # 32000 sounds clearer but halves the time the buffer lasts. The amplifier does not support 22.05 or 24 kHz.
-    sample_rate: 16000
-    codecs: [flac, pcm]  # Opus needs more memory than this board has
+    # The defaults need PSRAM: 48 kHz sound and a buffer of 1 MB.
 
 # Plays one source at a time: the last one started replaces the other.
 media_player:
@@ -208,26 +191,15 @@ interval:
                    (unsigned) heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
 
 script:
-  # Without PSRAM, the memory cannot hold Music Assistant and the MP3 decoder together:
-  # turn Sendspin off for the radio, then on again once the radio stops.
+  # Runs as long as the station plays. Music Assistant stays on: the last one started replaces the other.
   - id: play_station
     mode: restart
     then:
-      - script.stop: allow_music_assistant
-      - lambda: id(music_assistant_link).set_enabled(false);
       - media_player.stop: radio
       - wait_until:
-          condition:
+          condition: &station_is_idle
             lambda: return id(direct_radio).get_state() == media_source::MediaSourceState::IDLE;
           timeout: 10s
-      - wait_until:
-          condition:
-            lambda: return !id(music_assistant_link).is_client_running();
-          timeout: 5s
-      - lambda: |-
-          ESP_LOGI("memory", "Before the radio: %u bytes free, largest block %u",
-                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                   (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
       - media_player.play_media:
           id: radio
           media_url: !lambda |-
@@ -243,26 +215,23 @@ script:
       - delay: 2s
       - lambda: id(direct_radio).handle_command(media_source::MediaSourceCommand::PLAY);
       - delay: 1s
-      - lambda: |-
-          ESP_LOGI("memory", "During the radio: %u bytes free, largest block %u",
-                   (unsigned) heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                   (unsigned) heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+      - if:
+          condition:
+            and:
+              - *station_is_idle
+              - media_player.is_idle: radio  # not when Music Assistant or the beep has taken over
+          then:
+            - media_player.stop: radio  # still connecting: give up
       - wait_until:
-          and:
-            - media_player.is_idle: radio
-            - not:
-                - script.is_running: ring_alarm
-            - not:
-                - script.is_running: snooze_alarm
-      # Also frees the memory of a radio that failed.
-      - media_player.stop: radio
-      - script.execute: allow_music_assistant
-  - id: allow_music_assistant
-    then:
-      # A failed start of Sendspin is final until a reboot, so wait for a block that is large enough.
-      - wait_until:
-          lambda: return heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) > 86000;
-      - lambda: id(music_assistant_link).set_enabled(true);
+          or:
+            - *station_is_idle
+            - lambda: &station_failed return id(direct_radio).get_state() == media_source::MediaSourceState::ERROR;
+      # Lets the next station start after an error. Not after a normal end: Music Assistant may be starting.
+      - if:
+          condition:
+            lambda: *station_failed
+          then:
+            - media_player.stop: radio
   - id: toggle_radio
     then:
       - if:
@@ -275,6 +244,8 @@ script:
   # The next three are used by alarms.yaml.
   - id: wake_up
     then:
+      # Music Assistant must neither replace the alarm nor, when its connection hangs, keep the radio and the beep waiting.
+      - lambda: id(music_assistant_link).set_enabled(false);
       - light.turn_on:
           id: backlight
           brightness: 100%
@@ -292,15 +263,16 @@ script:
   - id: stop_sound
     then:
       - media_player.stop: radio
+      - lambda: id(music_assistant_link).set_enabled(true);
 
 # --- Buttons -----------------------------------------------------------------
 
-# Each button connects its pin to GND. GPIO34, GPIO35 and GPIO36 have no internal pull-up:
-# they need a resistor to 3.3 V (never 5 V).
+# Each button connects its pin to GND. The resistors to 3.3 V are optional: all these pins have an internal pull-up.
+# A2 (GPIO3) and TX1 (GPIO43) stay free: the chip uses them when it starts.
 binary_sensor:
   - platform: gpio
     id: button_play_stop
-    pin: {number: GPIO34, mode: INPUT, inverted: true}
+    pin: {number: GPIO2, mode: INPUT_PULLUP, inverted: true}  # A1
     filters: &debounce
       - delayed_on: 20ms
     on_press:
@@ -321,13 +293,13 @@ binary_sensor:
                   - script.execute: toggle_radio
   - platform: gpio
     id: button_set
-    pin: {number: GPIO35, mode: INPUT, inverted: true}
+    pin: {number: GPIO11, mode: INPUT_PULLUP, inverted: true}  # A4
     filters: *debounce
     on_press:
       - script.execute: next_alarm_page
   - platform: gpio
     id: button_volume_up
-    pin: {number: GPIO32, mode: INPUT_PULLUP, inverted: true}
+    pin: {number: GPIO12, mode: INPUT_PULLUP, inverted: true}  # A5
     filters: *debounce
     on_press:
       - if:
@@ -341,7 +313,7 @@ binary_sensor:
             - media_player.volume_up: radio
   - platform: gpio
     id: button_volume_down
-    pin: {number: GPIO33, mode: INPUT_PULLUP, inverted: true}
+    pin: {number: GPIO13, mode: INPUT_PULLUP, inverted: true}  # A6
     filters: *debounce
     on_press:
       - if:
@@ -352,7 +324,7 @@ binary_sensor:
             - media_player.volume_down: radio
   - platform: gpio
     id: button_previous
-    pin: {number: GPIO14, mode: INPUT_PULLUP, inverted: true}
+    pin: {number: GPIO14, mode: INPUT_PULLUP, inverted: true}  # A7
     filters: *debounce
     on_press:
       - if:
@@ -363,7 +335,7 @@ binary_sensor:
             - select.previous: station
   - platform: gpio
     id: button_next
-    pin: {number: GPIO23, mode: INPUT_PULLUP, inverted: true}
+    pin: {number: GPIO1, mode: INPUT_PULLUP, inverted: true}  # A0
     filters: *debounce
     on_press:
       - if:
@@ -374,7 +346,7 @@ binary_sensor:
             - select.next: station
   - platform: gpio
     id: button_brightness
-    pin: {number: GPIO13, mode: INPUT_PULLUP, inverted: true}
+    pin: {number: GPIO44, mode: INPUT_PULLUP, inverted: true}  # RX0
     filters: *debounce
     on_press:
       - if:
@@ -392,7 +364,7 @@ binary_sensor:
   # Three push buttons in parallel under a long bar.
   - platform: gpio
     id: button_snooze
-    pin: {number: GPIO36, mode: INPUT, inverted: true}
+    pin: {number: GPIO4, mode: INPUT_PULLUP, inverted: true}  # A3
     filters: *debounce
     on_press:
       - if:
@@ -436,7 +408,7 @@ button:
 
 sensor:
   - platform: dht
-    pin: GPIO21
+    pin: GPIO47  # D12
     model: DHT22
     update_interval: 60s
     temperature:
@@ -477,11 +449,11 @@ text_sensor:
 output:
   - platform: ledc
     id: backlight_pin
-    pin: GPIO15
+    pin: GPIO48  # D13
   # A resistor and a capacitor turn this signal into the contrast voltage of the LCD.
   - platform: ledc
     id: contrast_pin
-    pin: GPIO22
+    pin: GPIO8  # D5
     frequency: 20kHz
     channel: 2  # channels 0 and 1 share a timer: the backlight would stay almost fully on
 
@@ -515,10 +487,10 @@ light:
 display:
   - platform: lcd_gpio
     dimensions: 16x2
-    update_interval: 400ms  # also the speed of the scrolling text
-    rs_pin: GPIO19
-    enable_pin: GPIO18
-    data_pins: [GPIO5, GPIO17, GPIO16, GPIO4]
+    update_interval: 200ms  # five per blink of the colon, two per step of the scrolling text
+    rs_pin: GPIO9  # D6
+    enable_pin: GPIO10  # D7
+    data_pins: [GPIO17, GPIO18, GPIO21, GPIO38]  # D8, D9, D10, D11
     user_characters:
       - position: 0  # bell
         data: [0b00100, 0b01110, 0b01110, 0b01110, 0b11111, 0b00000, 0b00100, 0b00000]
@@ -556,13 +528,17 @@ display:
       auto now = id(clock_time).now();
       float left = (id(song_duration).state - id(song_position).state) / 1000;
       bool show_left = music && id(song_duration).state > 0 && left >= 0;
+      // The colon blinks once per second: off for one refresh (200 ms) in five.
+      static int refresh = 0;
+      refresh = (refresh + 1) % 5;
+      bool colon = refresh != 0;
       if (!now.is_valid()) {
         it.print(0, 0, "Waiting for time");
       } else if (show_left) {
-        it.strftime(0, 0, "%H:%M", now);
+        it.strftime(0, 0, colon ? "%H:%M" : "%H %M", now);
         it.printf(8, 0, "%5d:%02d", int(left) / 60, int(left) % 60);
       } else {
-        it.strftime(0, 0, "%d/%m/%Y %H:%M", now);
+        it.strftime(0, 0, colon ? "%d/%m/%Y %H:%M" : "%d/%m/%Y %H %M", now);
       }
 
       // Scrolls a long text one letter at a time, in a loop.

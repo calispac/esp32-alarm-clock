@@ -1,18 +1,20 @@
 # Breadboard wiring
 
-Two 830-point breadboards, with the ESP32 between them. **Board A runs on 3.3 V, board B on 5 V:** never
-join their + rails. They share GND through the ESP32.
+Two 830-point breadboards, with the Arduino Nano ESP32 between them. **Board A runs on 3.3 V, board B on 5 V:** never
+join their + rails. They share GND through the Nano.
 
 Build one step at a time, with the USB cable and the 5 V supply unplugged. Parts and wires keep the same holes in every drawing,
-so each step adds to the previous one. The [list of every wire](wires.md) gives the exact holes.
+so each step adds to the previous one. One wire moves, in step 5. The [list of every wire](wires.md) gives the exact holes.
 
 ## Before you start
 
-- **Firmware:** [flash the clock with ESPHome](../../README.md#build-and-flash-the-firmware) first, over USB.
-- **Power:** use USB **or** the 5 V supply of step 5, never both. Unplug the 5 V supply before you plug in the USB
-  cable: some ESP32 boards would send its current to the computer.
-- **ESP32:** it covers almost every hole of a breadboard, so it sits next to the boards. Use female jumper wires
-  on its pins, or an ESP32 expansion board. Follow the names printed on your board.
+- **Board:** the name printed on it must be "Nano ESP32". A Nano 33 IoT has almost the same shape, but does not work here.
+- **Firmware:** [flash the Nano](../../README.md#build-and-flash-the-firmware) first, over USB, with no wire on it.
+- **Power, steps 1 to 4:** the USB socket of the Nano only. The pin VBUS then gives the 5 V of the USB cable to the screen and the
+  amplifier.
+- **3.3 V only on the other pins of the Nano.** 5 V on any of them can destroy it.
+- **Nano:** it sits next to the boards, on female jumper wires, or on a small breadboard of its own. In the drawings its
+  USB socket is on the right. Follow the names printed on it.
 - **Rails:** some breadboards cut the power rails in the middle. The short jumpers at columns 31 to 33 join both halves.
 - **Buttons:** TS-D001, 6 x 6 mm. Their legs must come out towards rows *e* and *f*, across the gap. Turned by a quarter,
   a button would always be pressed.
@@ -23,23 +25,28 @@ so each step adds to the previous one. The [list of every wire](wires.md) gives 
 - **Amplifier:** drawn as the Adafruit board. Other MAX98357A boards may have another pin order: follow the names. GAIN and SD stay
   free (9 dB gain).
 
-## 1. Screen
+## 1. Sound
+
+Only five wires on the Nano: play a radio station for a while before you go on. If the sound cuts, try another charger and
+cable, then a place closer to the router. If the screen is already on the breadboard, take out the wire between LCD VDD (B f34) and the
++ rail until step 2: without its signals, the screen must stay off.
+
+![Amplifier wiring](1-sound.svg)
+
+## 2. Screen
 
 There is no potentiometer: set the contrast in Home Assistant, with the "Contrast" setting of the clock.
 C8 has a direction: the stripe is the minus side. It is the same for every capacitor of the clock.
+The yellow LED of the Nano is on the same pin as the backlight (D13), so it lights up with it.
 
-![Screen wiring](1-screen.svg)
+![Screen wiring](2-screen.svg)
 
-## 2. Buttons
+## 3. Buttons
 
-The snooze bar of the clock presses three buttons in parallel. One is enough here (SW8), on the pin marked **VP** (GPIO 36).
+The snooze bar of the clock presses three buttons in parallel. One is enough here (SW8).
 The capacitors are optional: the firmware already filters the bounces of the buttons. R10b and C8b are R10 and C8 of the buttons board: the main board has its own R10 and C8.
 
-![Button wiring](2-buttons.svg)
-
-## 3. Sound
-
-![Amplifier wiring](3-sound.svg)
+![Button wiring](3-buttons.svg)
 
 ## 4. Temperature and humidity
 
@@ -47,17 +54,32 @@ The capacitors are optional: the firmware already filters the bounces of the but
 
 ## 5. 5 V supply
 
-Not needed while the clock runs on USB. Check three things before you plug in the supply:
+The main board feeds the Nano in this way, on VIN. **Try it before you order the main board:** Arduino recommends 6 to
+21 V on VIN, and here it gets about 4.7 V. Its converter needs 4.5 V, so it should work, but the margin is small.
 
-- With a multimeter, which wire is +5 V.
-- The ring of D1 is at column 21.
-- The stripes (minus side) of C9 and C10 are at columns 42 and 24. A capacitor can burst when it is the wrong way round.
+With the supply and the USB cable unplugged:
+
+1. **Move the red wire of the Nano from VBUS to VIN.** Never put a supply on VBUS: it would send current to the computer.
+2. Find the +5 V wire of the supply with a multimeter.
+3. Check that the ring of D1 is at column 21, and the stripes (minus side) of C9 and C10 at columns 42 and 24. A capacitor can burst when it is
+   the wrong way round.
+4. Plug in the supply, and measure between the + rail of board B and GND: at least 4.5 V, also with the radio at full volume.
+5. Let the radio play for an hour. In the log, `Reset Reason` must not show a brownout.
+
+Use the supply **or** the USB cable, never both.
 
 ![5 V supply wiring](5-supply.svg)
 
 ## Complete
 
 ![Complete wiring](complete.svg)
+
+## Why these pins
+
+The clock needs 20 pins and the Nano has 22. The two left free are A2 (GPIO3), read by the chip when it starts, and TX1 (GPIO43),
+where the chip writes messages when it starts. B0 and B1 (GPIO46 and GPIO0) also choose
+[how it starts](https://support.arduino.cc/hc/en-us/articles/9625819325212-About-the-B1-and-B0-pins-on-the-Nano-ESP32), so nothing
+is connected to them.
 
 ## Change the drawings
 

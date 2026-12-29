@@ -1,6 +1,6 @@
 # ESP32 Alarm Clock
 
-A Wi-Fi radio alarm clock built around an ESP32. It shows the time (NTP), temperature and
+A Wi-Fi radio alarm clock built around an Arduino Nano ESP32. It shows the time (NTP), temperature and
 humidity on a 16x2 LCD, has two alarms, and plays Swiss web radio stations.
 
 Work in progress: see [Known issues](#known-issues) before building one.
@@ -27,7 +27,7 @@ Every part is through-hole, so you can solder the boards by hand.
 
 | Qty | Part | Reference on the schematics |
 |---|---|---|
-| 1 | ESP32 development board with 2x15 pins (DevKit V1 layout, ESP-WROOM-32, USB-C) | J5, J6 |
+| 1 | Arduino Nano ESP32, **with headers** (ABX00083). Not a Nano 33 IoT, which looks almost the same | A1 |
 | 1 | 16x2 character LCD, HD44780 compatible, 5 V (WC1602A) | DS1 |
 | 1 | DHT22 module, 39 x 22 mm, about 10 mm thick with its board, right-angle pins on a short side: GND, VCC, DATA from left to right, facing the sensor | U5 |
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
@@ -42,7 +42,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | 10 uF electrolytic capacitor, 4 x 7 mm, or 5 mm in diameter (LCD contrast) | C8 (main) |
 | 2 | 220 uF electrolytic capacitor, 5 x 11 mm, 10 V or more | C9, C10 |
 | 1 | 1N5819 Schottky diode | D1 |
-| 2 | 1x15 female header, 2.54 mm | J5, J6 |
+| 2 | 1x15 female header, 2.54 mm | A1 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
 | 1 | 1x3 female header, 2.54 mm, and 3 male-female jumper wires, about 20 cm | U5 |
 | 1 | 1x16 female header, 2.54 mm, 8.5 mm high, and 1x16 male header | DS1 |
@@ -57,6 +57,8 @@ Every part is through-hole, so you can solder the boards by hand.
 ## Assembly
 
 ![Exploded view, with simplified shapes for the parts](docs/exploded.png)
+
+The black board stands for the ESP32 board used before: the Nano is narrower and sits in the same place.
 
 The enclosure is 180 x 77 x 66 mm (width, height, depth), and the speaker grille stands out 3.5 mm at the front. The M3 screws cut their own thread in the plastic.
 
@@ -78,7 +80,7 @@ The enclosure is 180 x 77 x 66 mm (width, height, depth), and the speaker grille
 5. **Speaker.** Put the domed grille in its round opening from the inside: the rim of the speaker holds it, without glue.
    Solder two wires to the speaker and put the ring over its magnet, with the slot over the terminals. Push both straight
    into the round collar behind the grille. Tighten the 4 screws little by little, crosswise, until the speaker no longer moves.
-6. **Main board.** Plug in the ESP32 (USB towards the speaker) and the amplifier, and the 10 jumper wires in J3. Slide the board
+6. **Main board.** Plug in the Nano (USB towards the speaker) and the amplifier, and the 10 jumper wires in J3. Slide the board
    in about 4 mm closer to the speaker than its place, until it almost touches the pins of the LCD. Move it away from the
    speaker, so that the 5 V jack comes to its hole, push it onto the pins, and screw it in.
 7. Connect the wires of J3 to J1 on the buttons board, pin to pin: 3V3 to 3V3. Connect the speaker to the amplifier.
@@ -96,14 +98,15 @@ from turning. **Print one cap first** and try it in its hole. The enclosure is m
 The snooze bar rests on three push buttons in parallel: pressing it anywhere closes at least one.
 
 **Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate, unplug the
-amplifier if the plug is too long, and **unplug the 5 V supply first**: some ESP32 boards would send its current to the computer.
+amplifier if the plug is too long, and **unplug the 5 V supply first**: use one or the other, never both.
 
 **Contrast.** Set it in Home Assistant, with the "Contrast" setting of the clock. There is no potentiometer.
 
 ## Build and flash the firmware
 
-The firmware uses [ESPHome](https://esphome.io) and runs on the ESP-WROOM-32 board. The alarms have not been tried on
-the real clock yet: keep another alarm clock for now. See also the [pinout](#pinout).
+The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32. It has not been tried on the
+real board yet: keep another alarm clock for now. See also the [pinout](#pinout). The last version for the ESP-WROOM-32 board
+is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
 
 With the ESPHome Device Builder of Home Assistant, import `alarm-clock-esphome.tar.gz` from the
 [release](https://github.com/calispac/esp32-alarm-clock/releases), which has the steps. Or, from the source code:
@@ -117,6 +120,15 @@ esphome run alarm-clock.yaml           # first time: with the board plugged in b
 
 `secrets.yaml` is ignored by git. Never commit it.
 
+**The first time only**, the Nano still has the program of Arduino, and must be put in download mode:
+
+1. Connect it by USB, and join its pins **B1** and **GND** with a wire: the LED turns green.
+2. Press its button, then remove the wire: the LED stays purple. On some early boards these colours are blue and yellow.
+3. Install the firmware, then press the button again.
+
+This replaces the program and the bootloader of Arduino. Arduino explains how to
+[put them back](https://support.arduino.cc/hc/en-us/articles/9810414060188-Reset-the-Arduino-bootloader-on-the-Nano-ESP32).
+
 The clock gets its time and time zone from Home Assistant. When it is down, the clock asks an internet
 time server, then your router (if the router provides the time). If you live outside Switzerland, also set
 `timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
@@ -127,16 +139,16 @@ the name of the station, then the title it sends, if any: the song or the progra
 
 Each button has its own pin and connects it to GND:
 
-| Button | GPIO | Action |
+| Button | Pin (GPIO) | Action |
 |---|---|---|
-| Play/Stop | 34 | Start or stop the radio |
-| Set | 35 | Set the alarms, see [Alarms](#alarms) |
-| Volume up | 32 | Louder |
-| Volume down | 33 | Quieter |
-| Previous | 14 | Previous station |
-| Next | 23 | Next station |
-| Brightness | 13 | Dim the screen |
-| Snooze bar (three buttons in parallel) | 36 | Snooze while an alarm rings |
+| Play/Stop | A1 (2) | Start or stop the radio |
+| Set | A4 (11) | Set the alarms, see [Alarms](#alarms) |
+| Volume up | A5 (12) | Louder |
+| Volume down | A6 (13) | Quieter |
+| Previous | A7 (14) | Previous station |
+| Next | A0 (1) | Next station |
+| Brightness | RX0 (44) | Dim the screen |
+| Snooze bar (three buttons in parallel) | A3 (4) | Snooze while an alarm rings |
 
 ### Alarms
 
@@ -174,17 +186,14 @@ one switch per day makes any other choice. The clock also has two smaller device
 and `Player` (radio, station and their buttons).
 
 The clock is also a [Sendspin](https://www.sendspin-audio.com) speaker for Music Assistant 2.11 or newer,
-which finds it on the network by itself. This is experimental on the ESP-WROOM-32: without PSRAM the buffer
-is very small, so the sound is limited to 16 kHz and may still crackle, skip, or stop for a minute or more. The alarms do not
-use it. The memory cannot hold Music Assistant and
-the direct radio together either: while the clock plays its own stations, or an alarm rings or is snoozed, it
-disappears from Music Assistant, and comes back once the radio stops.
+which finds it on the network by itself. **This is experimental:** the sound may crackle, skip or stop. The PSRAM of the Nano
+gives it a buffer of 1 MB, for sound in 48 kHz. The alarms do not use it: while an alarm rings or is snoozed, the clock
+disappears from Music Assistant, and comes back once the alarm stops.
 
 While Music Assistant plays, the screen shows the time, the time left in the song, and the title, artist and album as
 scrolling text. The LCD has no accents: `é` becomes `e`, and letters it does not know become `?`.
 
-GPIO 34, 35 and 36 need an external pull-up resistor to **3.3 V** (never 5 V), such as 10 kohm. The other
-pins use the internal pull-up.
+All the button pins use the internal pull-up. The resistors of the buttons board go to **3.3 V**, never 5 V.
 
 ## Tests
 
@@ -227,22 +236,24 @@ each board, a PDF of the boards at real size, the 3MF files and the firmware for
 
 ## Pinout
 
-| Function | GPIO |
-|---|---|
-| LCD RS, EN, D4, D5, D6, D7 | 19, 18, 5, 17, 16, 4 |
-| LCD backlight | 15 |
-| DHT22 data | 21 |
-| LCD contrast | 22 |
-| Amplifier DOUT, BCLK, LRC | 25, 27, 26 |
-| Buttons | see [above](#build-and-flash-the-firmware) |
+| Function | Pin of the Nano | GPIO |
+|---|---|---|
+| LCD RS, EN, D4, D5, D6, D7 | D6, D7, D8, D9, D10, D11 | 9, 10, 17, 18, 21, 38 |
+| LCD backlight | D13 | 48 |
+| DHT22 data | D12 | 47 |
+| LCD contrast | D5 | 8 |
+| Amplifier DIN, BCLK, LRC | D2, D3, D4 | 5, 6, 7 |
+| 5 V, from D1 | VIN | |
+| Buttons | see [above](#build-and-flash-the-firmware) | |
 
 ## Known issues
 
-**The boards and the enclosure have not been built or tested yet.** Before ordering the boards, print
+**The boards and the enclosure have not been built or tested yet.** The Nano gets about 4.7 V on VIN, less than the 6 V that
+Arduino recommends: [try it on a breadboard](docs/breadboard/README.md#5-5-v-supply) before you order the main board. Also print
 `boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your
 parts on the paper. Check above all:
 
-- The two pin rows of your ESP32 board: they are 25.4 mm apart here. The enclosure has room for a board of 53.5 x 28.5 mm.
+- The two pin rows of the Nano, which are 15.24 mm apart.
 - The LCD: its metal frame must stand 8.9 mm in front of its board at most, and its 4 holes must take an M3 screw.
 - The push buttons: the pins must be 6.5 x 4.5 mm apart, and the buttons 6 mm high, from the board to the top of the stem.
 - The 5 V jack: two pins 6 mm apart, and a third one 4.7 mm to the side between them.
