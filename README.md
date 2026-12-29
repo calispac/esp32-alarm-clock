@@ -107,10 +107,10 @@ unplug the amplifier if your plug and its cable need more.
 
 ## Build and flash the firmware
 
-The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32, see the [pinout](#pinout). On a real Nano
-powered by USB, the radio played for about 13 minutes without a cut, and Music Assistant for 34 minutes with one short cut at
-the start. The alarms have only been tested on a computer: keep another alarm clock. The last version for the ESP-WROOM-32 board
-is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
+The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32, see the [pinout](#pinout). All its
+functions work on a breadboard with a real Nano. The radio played for an hour, and Music Assistant for 34 minutes with one short
+cut at the start. Nobody has relied on the alarms for long yet: keep another alarm clock. The last version for the ESP-WROOM-32
+board is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
 
 With the ESPHome Device Builder of Home Assistant, import `alarm-clock-esphome.tar.gz` from the
 [release](https://github.com/calispac/esp32-alarm-clock/releases), which has the steps. Or, from the source code:
@@ -275,8 +275,8 @@ instructions of the release are in [`.github/release-notes.md`](.github/release-
 
 **The 5 V supply has not been tested for long at full volume.** The Nano gets about 4.5 V on VIN, less than the 6 V that
 Arduino recommends. [On a breadboard](docs/breadboard/README.md#5-5-v-supply), the radio played for an hour without a restart,
-at 79 % of the volume, but only for a few minutes at full volume. The loudness went up and down during this test. The supply was
-probably a 1 A one, and the cause is not known.
+at 79 % of the volume, but only for a few minutes at full volume. The loudness went up and down during this test,
+with a 2 A supply, and the cause is not known.
 
 **The boards and the enclosure have not been built yet.** Before you order them, print
 `boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your

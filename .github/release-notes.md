@@ -3,14 +3,12 @@
 **Little tested: keep another alarm clock.** Read the [known issues](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md#known-issues)
 before you order or print anything.
 
-- **Tried on a real Arduino Nano ESP32, powered by USB:** the radio, for about 13 minutes without a
-  cut, the titles of the stations, and Music Assistant, for 34 minutes with one short cut at the start.
-- **Experimental:** playing from Music Assistant (Sendspin). The sound may crackle, skip or stop.
-- **Tested on a computer only:** the alarms.
-- **Tried on a breadboard, on a 5 V supply:** an hour of radio without a restart, at 79 % of the volume. Full volume was only
-  tried for a few minutes. The loudness went up and down, and the cause is not known.
-- **Not confirmed on a real clock yet:** the 6 brightness levels, the volume and the ringing time on the screen, the sunrise
-  of the RGB LED, and the slower scrolling.
+- **Works on a breadboard with a real Arduino Nano ESP32:** all the functions of the firmware. Nobody has relied on the alarms
+  for long yet.
+- **Tried on a 5 V, 2 A supply:** an hour of radio without a restart, at 79 % of the volume. Full volume was only tried for a
+  few minutes. The loudness went up and down, and the cause is not known.
+- **Experimental:** playing from Music Assistant (Sendspin). It played for 34 minutes with one short cut at the start, but the
+  sound may crackle, skip or stop.
 - **Never made:** the two boards and the box.
 
 **Use a 5 V supply of 2 A or more, never 6 to 9 V:** the amplifier and the screen are directly on this line and need 5 V.
