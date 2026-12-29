@@ -236,7 +236,7 @@ script:
             - script.execute: play_station
           else:
             - media_player.stop: radio
-  # The next three are used by alarms.yaml.
+  # The next four are used by alarms.yaml.
   - id: wake_up
     then:
       # Music Assistant must neither replace the alarm nor, when its connection hangs, keep the radio and the beep waiting.
@@ -245,10 +245,14 @@ script:
           id: backlight
           brightness: 100%
       - media_player.unmute: radio
+      - script.execute: play_station
+  - id: set_volume
+    parameters:
+      volume: float
+    then:
       - media_player.volume_set:
           id: radio
-          volume: !lambda return id(alarm_volume).state / 100;
-      - script.execute: play_station
+          volume: !lambda return volume;
   - id: play_beep
     then:
       - media_player.stop: radio
