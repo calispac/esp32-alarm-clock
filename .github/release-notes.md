@@ -25,7 +25,7 @@ The [README](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md)
 - **Alarms:** the sound rises for one minute, and the RGB LED of the Nano makes a sunrise. The screen goes to full brightness
   and shows for how long the alarm has been ringing.
 - **Screen:** the title sent by the radio station, one bell per alarm, the volume after a press, 6 brightness levels, a colon
-  that blinks 1 second on and 1 second off, and a slower scrolling text.
+  of two centred pixels that blinks 1 second on and 1 second off, and a slower scrolling text.
 - **Home Assistant:** the RGB LED of the Nano is a light.
 
 ### 1. Check the size of your parts

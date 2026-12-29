@@ -509,6 +509,8 @@ display:
         data: [0b00100, 0b01110, 0b01110, 0b01110, 0b11111, 0b00000, 0b00100, 0b00000]
       - position: 1  # empty bell
         data: [0b00100, 0b01010, 0b01010, 0b01010, 0b11111, 0b00000, 0b00100, 0b00000]
+      - position: 2  # colon of the times, two pixels in the center. Print it as \x02, as \x0A is a line break.
+        data: [0b00000, 0b00000, 0b00100, 0b00000, 0b00100, 0b00000, 0b00000, 0b00000]
     lambda: |-
       // Alarm settings, opened by the Set button.
       if (id(alarm_page) > 0) {
@@ -519,7 +521,7 @@ display:
           // Time page, such as "Alarm 1    07:00" and "On       MTWTF--".
           auto *time = second ? id(alarm_2_time) : id(alarm_1_time);
           bool on = second ? id(alarm_2).state : id(alarm_1).state;
-          it.printf(11, 0, "%02d:%02d", time->hour, time->minute);
+          it.printf(11, 0, "%02d\x02%02d", time->hour, time->minute);
           it.print(0, 1, on ? "On" : "Off");
           for (int i = 0; i < 7; i++)
             it.printf(9 + i, 1, "%c", days & alarm_day_bit(i) ? "MTWTFSS"[i] : '-');
@@ -550,10 +552,10 @@ display:
       if (!now.is_valid()) {
         it.print(0, 0, "Waiting for time");
       } else if (show_left) {
-        it.strftime(0, 0, colon ? "%H:%M" : "%H %M", now);
-        it.printf(8, 0, "%5d:%02d", int(left) / 60, int(left) % 60);
+        it.strftime(0, 0, colon ? "%H\x02%M" : "%H %M", now);
+        it.printf(8, 0, "%5d\x02%02d", int(left) / 60, int(left) % 60);
       } else {
-        it.strftime(0, 0, colon ? "%d/%m/%Y %H:%M" : "%d/%m/%Y %H %M", now);
+        it.strftime(0, 0, colon ? "%d/%m/%Y %H\x02%M" : "%d/%m/%Y %H %M", now);
       }
 
       // Scrolls a long text one letter at a time, in a loop.
@@ -569,7 +571,7 @@ display:
       // Second line: alarm, volume, what is playing, or humidity and temperature.
       if (id(ring_alarm).is_running()) {
         int rung = (millis() - id(ring_start)) / 1000;
-        it.printf(0, 1, "Wake up!   %02d:%02d", rung / 60, rung % 60);
+        it.printf(0, 1, "Wake up!   %02d\x02%02d", rung / 60, rung % 60);
       } else if (id(show_volume).is_running()) {
         it.printf(0, 1, "Vol %.0f %%", id(radio).volume * 100);
       } else if (id(snooze_alarm).is_running()) {
