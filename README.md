@@ -40,7 +40,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 8 | 1 uF electrolytic capacitor, 5 x 11 mm. Optional: the firmware already filters the bounces of the buttons | C1 to C8 (buttons) |
 | 1 | 10 uF electrolytic capacitor, 4 x 7 mm, or 5 mm in diameter (LCD contrast) | C8 (main) |
 | 2 | 220 uF electrolytic capacitor, 5 x 11 mm, 10 V or more | C9, C10 |
-| 1 | 1N5819 Schottky diode | D1 |
+| 1 | 1N5817 Schottky diode, DO-41. A 1N5819 also works, but loses up to 0.15 V more | D1 |
 | 2 | Thin flexible wire, about 15 cm, from the speaker to the amplifier | not on the schematics |
 | 2 | 1x15 female header, 2.54 mm | A1 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
@@ -264,8 +264,9 @@ instructions of the release are in [`.github/release-notes.md`](.github/release-
 
 ## Known issues
 
-**The boards and the enclosure have not been built or tested yet.** The Nano gets about 4.7 V on VIN, less than the 6 V that
-Arduino recommends: [try it on a breadboard](docs/breadboard/README.md#5-5-v-supply) before you order the main board or print the
+**The boards and the enclosure have not been built or tested yet.** The Nano gets about 4.5 V on VIN, measured on a
+breadboard at full volume, less than the 6 V that Arduino recommends.
+[Try it for an hour](docs/breadboard/README.md#5-5-v-supply) before you order the main board or print the
 body and the back plate, which are made for the 5 V jack. Also print
 `boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your
 parts on the paper. Check above all:

@@ -7,7 +7,8 @@ before you order or print anything.
   cut, the titles of the stations, and Music Assistant, for 34 minutes with one short cut at the start.
 - **Experimental:** playing from Music Assistant (Sendspin). The sound may crackle, skip or stop.
 - **Tested on a computer only:** the alarms.
-- **Never tried:** the 5 V supply, the two boards and the box. **Do not order the main board yet**, see step 2.
+- **Only measured:** the 5 V supply, on a breadboard. It has not run for an hour yet.
+- **Never tried:** the two boards and the box. **Do not order the main board yet**, see step 2.
 
 This firmware runs only on the Arduino Nano ESP32. The releases up to v0.2.0-alpha.1 were for an ESP-WROOM-32 board: neither
 their firmware nor their main board fits the Nano.
@@ -25,8 +26,8 @@ the push buttons. If something does not fit, do not order the boards.
 
 ### 2. Order the boards
 
-**Wait before you order the main board, `pcb-esp-alarm-clock.zip`.** It feeds the Nano with about 4.7 V on VIN, where Arduino
-recommends at least 6 V, and nobody has tried it yet. You can
+**Wait before you order the main board, `pcb-esp-alarm-clock.zip`.** It feeds the Nano with about 4.5 V on VIN (measured on a
+breadboard at full volume), where Arduino recommends at least 6 V, and it has not run for an hour yet. You can
 [try it on a breadboard](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/docs/breadboard/README.md#5-5-v-supply) first.
 
 Each `pcb-*.zip` below is one board, and you need one of each. Send each zip file, without unpacking it, to a PCB

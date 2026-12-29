@@ -387,7 +387,7 @@ def build(step):
         y = yb + ROWS["c"]
         d.parts += [line(17, y, 21, y, "#999", 3), rect(17.9, y - 0.4, 2.2, 0.8, "#1c1c1c", 0.1),
                     rect(19.55, y - 0.4, 0.25, 0.8, "#dfe3ea", 0),
-                    text(19, y + 0.85, "D1 1N5819", 11, bold=True, halo=BOARD), text(20.3, y + 1.65, "ring at column 21", 11, "#555", halo=BOARD)]
+                    text(19, y + 0.85, "D1 1N5817", 11, bold=True, halo=BOARD), text(20.3, y + 1.65, "ring at column 21", 11, "#555", halo=BOARD)]
         d.wire(("J4", "+"), ("B", "e17"), RED, label="5 V supply to D1")
         d.wire(("J4", "−"), ("B", "e13"), BLACK, label="GND of the 5 V supply")
         d.rail("B", "a13", "t-", "GND of the 5 V supply")
