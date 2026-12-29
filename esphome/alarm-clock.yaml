@@ -589,12 +589,7 @@ display:
       } else {
         // \xDF is the degree sign of the LCD.
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);
-        // Bell: an alarm will ring in the next 24 hours.
-        int minutes = now.hour * 60 + now.minute;
-        auto soon = [&](uint8_t days, auto *alarm) {
-          return alarm_rings_soon(days, alarm->hour * 60 + alarm->minute, now.day_of_week, minutes);
-        };
-        if (now.is_valid() && ((id(alarm_1).state && soon(id(alarm_1_days), id(alarm_1_time))) ||
-                               (id(alarm_2).state && soon(id(alarm_2_days), id(alarm_2_time)))))
-          it.print(15, 1, "\x08");  // user character 0
+        // Bell (user character 0), then the alarms that are switched on: "1", "2" or "12".
+        if (id(alarm_1).state || id(alarm_2).state)
+          it.printf(13, 1, "\x08%s%s", id(alarm_1).state ? "1" : "", id(alarm_2).state ? "2" : "");
       }
