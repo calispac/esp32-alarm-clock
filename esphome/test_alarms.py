@@ -22,7 +22,7 @@ async def main():
         except Exception:
             await asyncio.sleep(0.2)
 
-    keys, states, sounds = {}, {}, []
+    keys, states, sounds, volumes = {}, {}, [], []
     for entity in (await api.list_entities_services())[0]:
         keys[entity.name] = entity.key
     names = {key: name for name, key in keys.items()}
@@ -32,6 +32,8 @@ async def main():
         text = message.message.decode()
         if "SOUND " in text:
             sounds.append(text.split("SOUND ")[1].split("\x1b")[0].strip())
+        if "VOLUME " in text:
+            volumes.append(int(text.split("VOLUME ")[1].split("\x1b")[0]))
 
     api.subscribe_logs(log, log_level=LogLevel.LOG_LEVEL_DEBUG)
 
@@ -101,6 +103,24 @@ async def main():
     await expect("stop", within=1)
     await asyncio.sleep(3)
     await expect(within=0)
+
+    # The sound rises to the alarm volume (50 %), and starts again from the bottom after a snooze.
+    await asyncio.sleep(2)
+    volumes.clear()
+    ring_in_2_seconds("Alarm 2 time")
+    await expect("radio", within=4)
+    await asyncio.sleep(6)
+    assert volumes == [0, 10, 20, 30, 40, 50], volumes
+    volumes.clear()
+    press("Snooze alarm")
+    await expect("stop", "radio", within=4)
+    await asyncio.sleep(1.5)
+    assert volumes == [0, 10, 20], volumes
+    # Stopped early: the radio gets the alarm volume back.
+    press("Stop alarm")
+    await expect("stop", within=1)
+    await asyncio.sleep(2.5)
+    assert volumes == [0, 10, 20, 50], volumes
 
     # The radio stops working while it rings: beeps, again and again.
     ring_in_2_seconds("Alarm 2 time")
