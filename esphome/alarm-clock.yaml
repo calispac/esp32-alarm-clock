@@ -30,8 +30,13 @@ esphome:
     - <esp_sntp.h>
     - <esp_system.h>
     - lcd_text.h
+    - radio_title.h
     - alarm_days.h
     - diagnostics.h
+  # Lets radio_title.h read the titles of the radio stations.
+  build_flags:
+    - -Wl,--wrap=esp_http_client_init
+    - -Wl,--wrap=esp_http_client_read
   on_boot:
     # Lets the alarm notice that the radio is silent, whatever the reason.
     - lambda: id(amplifier).add_audio_output_callback([](uint32_t, int64_t) { id(last_sound) = millis(); });
@@ -542,13 +547,27 @@ display:
         it.strftime(0, 0, colon ? "%d/%m/%Y %H:%M" : "%d/%m/%Y %H %M", now);
       }
 
+      // Scrolls a long text one letter at a time, in a loop.
+      auto scroll = [](std::string text) {
+        if (text.size() > 16) {
+          text += "   ";
+          size_t start = millis() / 400 % text.size();
+          text = (text + text).substr(start, 16);
+        }
+        return text;
+      };
+
       // Second line: alarm, what is playing, or humidity and temperature.
       if (id(ring_alarm).is_running()) {
         it.print(0, 1, "Wake up!");
       } else if (id(snooze_alarm).is_running()) {
         it.print(0, 1, "Snooze");
       } else if (direct) {
-        it.print(0, 1, lcd_text(id(station).current_option()).c_str());
+        std::string text = lcd_text(id(station).current_option());
+        std::string title = radio_title.get();
+        if (!title.empty())
+          text += " - " + lcd_text(title);
+        it.print(0, 1, scroll(text).c_str());
       } else if (music) {
         std::string song;
         for (const auto &part : {id(song_title).state, id(song_artist).state, id(song_album).state}) {
@@ -557,13 +576,7 @@ display:
         }
         if (song.empty())
           song = "Music Assistant";
-        if (song.size() > 16) {
-          // Scroll one letter at a time, in a loop.
-          song += "   ";
-          size_t start = millis() / 400 % song.size();
-          song = (song + song).substr(start, 16);
-        }
-        it.print(0, 1, song.c_str());
+        it.print(0, 1, scroll(song).c_str());
       } else {
         // \xDF is the degree sign of the LCD.
         it.printf(0, 1, "%.1f%% %.1f\xDF" "C", id(humidity).state, id(temperature).state);

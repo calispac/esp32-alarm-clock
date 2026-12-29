@@ -133,7 +133,8 @@ time server, then your router (if the router provides the time). If you live out
 `timezone` at the top of `alarm-clock.yaml`: it is used when Home Assistant is not available.
 
 To choose your radio stations, edit the `stations` list at the top of `alarm-clock.yaml` before you flash:
-one line per station, with its name and the address of its MP3 stream. The list can have any length.
+one line per station, with its name and the address of its MP3 stream. The list can have any length. The screen shows
+the name of the station, then the title it sends, if any: the song or the programme.
 
 Each button has its own pin and connects it to GND:
 
@@ -191,7 +192,7 @@ which finds it on the network by itself. **This is experimental:** the sound may
 gives it a buffer of 1 MB, for sound in 48 kHz. The alarms do not use it: while an alarm rings or is snoozed, the clock
 disappears from Music Assistant, and comes back once the alarm stops.
 
-While it plays, the screen shows the time, the time left in the song, and the title, artist and album as
+While Music Assistant plays, the screen shows the time, the time left in the song, and the title, artist and album as
 scrolling text. The LCD has no accents: `é` becomes `e`, and letters it does not know become `?`.
 
 All the button pins use the internal pull-up. The resistors of the buttons board go to **3.3 V**, never 5 V.
@@ -203,6 +204,7 @@ The tests run on your computer, without a board. You need a C++ compiler (such a
 ```sh
 cd esphome
 g++ -Wall test_lcd_text.cpp -o /tmp/test && /tmp/test
+g++ -Wall test_radio_title.cpp -o /tmp/test && /tmp/test
 g++ -Wall test_alarm_days.cpp -o /tmp/test && /tmp/test
 ```
 
