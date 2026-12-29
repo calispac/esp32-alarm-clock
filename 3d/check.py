@@ -2,6 +2,7 @@
 
 freecadcmd 3d/check.py             check that every part is valid and matches its exported file
 EXPORT=1 freecadcmd 3d/check.py    write the exported files again
+STL=folder freecadcmd 3d/check.py  also write one STL file per part, for the print services that refuse 3MF
 """
 import os
 import sys
@@ -19,6 +20,10 @@ PARTS = {"Body": ["Body"], "Closing": ["Body001"], "Caps": ["Cap" + name for nam
          "SpeakerRing": ["SpeakerRing"], "SpeakerGrille": ["SpeakerGrille"]}
 
 
+def to_mesh(shape):
+    return MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.05, AngularDeflection=0.2)
+
+
 def check():
     problems = []
     doc = FreeCAD.openDocument(os.path.join(HERE, "alarm-clock.FCStd"))
@@ -33,13 +38,16 @@ def check():
         if any(s.isNull() or not s.isValid() or len(s.Solids) != 1 for s in shapes):
             problems.append(f"{label}: each part must be one valid solid")
             continue
+        if os.environ.get("STL"):
+            for name, s in zip(names, shapes):
+                to_mesh(s).write(os.path.join(os.environ["STL"], f"{label if len(names) == 1 else name}.stl"))
         shape = Part.makeCompound(shapes)
         # Turn the parts the way they are printed, without support: logos down, flat side of the ring and the grille down.
         angle = {"Caps": 180, "SpeakerRing": -90, "SpeakerGrille": -90}.get(label, 0)
         shape.rotate(FreeCAD.Vector(), FreeCAD.Vector(1, 0, 0), angle)
         path = os.path.join(HERE, f"alarm-clock-{label}.3mf")
         if os.environ.get("EXPORT"):
-            MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.05, AngularDeflection=0.2).write(path)
+            to_mesh(shape).write(path)
         mesh = Mesh.Mesh(path)
         if not mesh.isSolid():
             problems.append(f"{label}: the 3MF file has holes in its surface")

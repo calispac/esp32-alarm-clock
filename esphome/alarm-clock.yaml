@@ -1,5 +1,5 @@
 # Alarm clock on the Arduino Nano ESP32. The README has the pinout.
-# Not tried on the real clock yet: keep another alarm clock for now.
+# Little tested: keep another alarm clock for now.
 
 substitutions:
   # Your time zone, used until Home Assistant sends its own.

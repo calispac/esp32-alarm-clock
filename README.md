@@ -32,7 +32,7 @@ Every part is through-hole, so you can solder the boards by hand.
 | 1 | Adafruit MAX98357A I2S amplifier breakout | J2 |
 | 1 | Speaker, 4 ohm, 3 W, 50 mm in diameter, 26 mm high (JS50-1776-1) | not on the schematics |
 | 10 | Push button TS-D001, 6 x 6 mm, 4 pins, **6 mm high**, round stem | SW1 to SW10 |
-| 9 | 1 kohm resistor | R12 (main), R3 to R10 (buttons) |
+| 9 | 1 kohm resistor, 1/4 W, body of about 6.3 x 2.5 mm like all the resistors | R12 (main), R3 to R10 (buttons) |
 | 0 or 1 | 1 kohm resistor, only for a DHT22 module without its own resistor between VCC and DATA. Otherwise leave its place empty | R2 (main) |
 | 0 or 1 | 100 kohm resistor, sets the amplifier gain: R1 for 3 dB, R10 for 15 dB, neither for 9 dB | R1, R10 (main) |
 | 2 | 220 ohm resistor | R11, R13 |
@@ -40,7 +40,8 @@ Every part is through-hole, so you can solder the boards by hand.
 | 8 | 1 uF electrolytic capacitor, 5 x 11 mm. Optional: the firmware already filters the bounces of the buttons | C1 to C8 (buttons) |
 | 1 | 10 uF electrolytic capacitor, 4 x 7 mm, or 5 mm in diameter (LCD contrast) | C8 (main) |
 | 2 | 220 uF electrolytic capacitor, 5 x 11 mm, 10 V or more | C9, C10 |
-| 1 | 1N5819 Schottky diode | D1 |
+| 1 | 1N5817 Schottky diode, DO-41. A 1N5819 also works, but loses up to 0.15 V more | D1 |
+| 2 | Thin flexible wire, about 15 cm, from the speaker to the amplifier | not on the schematics |
 | 2 | 1x15 female header, 2.54 mm | A1 |
 | 1 | 1x7 female header, 2.54 mm | J2 |
 | 1 | 1x3 female header, 2.54 mm, and 3 male-female jumper wires, about 20 cm | U5 |
@@ -57,14 +58,16 @@ Every part is through-hole, so you can solder the boards by hand.
 
 ![Exploded view, with simplified shapes for the parts](docs/exploded.png)
 
-The black board stands for the ESP32 board used before: the Nano is narrower and sits in the same place.
-
 The enclosure is 180 x 77 x 66 mm (width, height, depth), and the speaker grille stands out 3.5 mm at the front. The M3 screws cut their own thread in the plastic.
+
+Before you start, [flash the Nano](#build-and-flash-the-firmware): its pins and its USB socket are easier to reach outside the
+clock.
 
 1. Solder both [boards](docs/boards.png). On the main board, the 16-pin female header of the LCD goes on the front, all the
    other parts on the back. On the buttons board, the buttons and the capacitors go on the top, the resistors and the
    connector J1 underneath. Lay these 8 capacitors flat in their rectangles, with the plus pin (the long one) at the + sign:
-   standing up, they would hit the top of the enclosure.
+   standing up, they would hit the top of the enclosure. Cut the legs of the buttons to 2 mm at most under the board: the main
+   board passes 3 mm below.
 2. The 5 V jack (J4) sits at the edge of the main board, its opening towards the outside. **Never plug in a 9 V or 12 V supply:**
    the plug is the same, and it would destroy the clock.
    Check the pins of the transistor Q1 with a multimeter, and place it by the letters E, B and C on the board. With the
@@ -96,15 +99,17 @@ from turning. **Print one cap first** and try it in its hole. The enclosure is m
 
 The snooze bar rests on three push buttons in parallel: pressing it anywhere closes at least one.
 
-**Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, remove the back plate, unplug the
-amplifier if the plug is too long, and **unplug the 5 V supply first**: use one or the other, never both.
+**Power and updates.** After the first upload by USB, ESPHome updates over Wi-Fi. For USB, **unplug the 5 V supply first**: use
+one or the other, never both. Then remove the back plate. There are about 28 mm between the USB socket and the amplifier:
+unplug the amplifier if your plug and its cable need more.
 
 **Contrast.** Set it in Home Assistant, with the "Contrast" setting of the clock. There is no potentiometer.
 
 ## Build and flash the firmware
 
-The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32. On a real
-Nano powered by USB, the radio played for about 13 minutes without a cut. The rest is little tested: keep another alarm clock. See also the [pinout](#pinout). The last version for the ESP-WROOM-32 board
+The firmware uses [ESPHome](https://esphome.io) and runs on the Arduino Nano ESP32, see the [pinout](#pinout). On a real Nano
+powered by USB, the radio played for about 13 minutes without a cut, and Music Assistant for 34 minutes with one short cut at
+the start. The alarms have only been tested on a computer: keep another alarm clock. The last version for the ESP-WROOM-32 board
 is in the [history](https://github.com/calispac/esp32-alarm-clock/tree/9259bae) of this repository.
 
 With the ESPHome Device Builder of Home Assistant, import `alarm-clock-esphome.tar.gz` from the
@@ -195,6 +200,8 @@ which finds it on the network by itself. **This is experimental:** the sound may
 gives it a buffer of 1 MB, for sound in 48 kHz. The alarms do not use it: while an alarm rings or is snoozed, the clock
 disappears from Music Assistant, and comes back once the alarm stops.
 
+The colon of the time blinks: 1 second on, 1 second off.
+
 After a press on Volume up or down, the second line shows the volume for 3 seconds, such as `Vol 35 %`. An alarm that
 raises the volume by itself does not show it: the screen keeps `Wake up!`.
 
@@ -239,8 +246,9 @@ git push origin v1.0
 ```
 
 After about 10 minutes, GitHub Actions publishes a release with the files built from that tag: the Gerber and drill files of
-each board, a PDF of the boards at real size, the 3MF files and the firmware for the ESPHome Device Builder. A pre-release also has a PDF of the breadboard drawings. If a check fails, nothing is published. The instructions of the release are in
-[`.github/release-notes.md`](.github/release-notes.md).
+each board, a PDF of the boards at real size, the enclosure (3MF files, and one STL file per part) and the firmware for the
+ESPHome Device Builder. A pre-release also has a PDF of the breadboard drawings. If a check fails, nothing is published. The
+instructions of the release are in [`.github/release-notes.md`](.github/release-notes.md).
 
 ## Pinout
 
@@ -256,12 +264,15 @@ each board, a PDF of the boards at real size, the 3MF files and the firmware for
 
 ## Known issues
 
-**The boards and the enclosure have not been built or tested yet.** The Nano gets about 4.7 V on VIN, less than the 6 V that
-Arduino recommends: [try it on a breadboard](docs/breadboard/README.md#5-5-v-supply) before you order the main board. Also print
+**The boards and the enclosure have not been built or tested yet.** The Nano gets about 4.5 V on VIN, measured on a
+breadboard at full volume, less than the 6 V that Arduino recommends.
+[Try it for an hour](docs/breadboard/README.md#5-5-v-supply) before you order the main board or print the
+body and the back plate, which are made for the 5 V jack. Also print
 `boards-print-1-to-1.pdf` of the [release](https://github.com/calispac/esp32-alarm-clock/releases) at 100 % scale and place your
 parts on the paper. Check above all:
 
 - The two pin rows of the Nano, which are 15.24 mm apart.
+- The amplifier: seven pins in a row, in the order Vin, GND, SD, GAIN, DIN, BCLK, LRC. Copies of the Adafruit board may differ.
 - The LCD: its metal frame must stand 8.9 mm in front of its board at most, and its 4 holes must take an M3 screw.
 - The push buttons: the pins must be 6.5 x 4.5 mm apart, and the buttons 6 mm high, from the board to the top of the stem.
 - The 5 V jack: two pins 6 mm apart, and a third one 4.7 mm to the side between them.

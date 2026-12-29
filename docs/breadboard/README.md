@@ -55,7 +55,9 @@ The capacitors are optional: the firmware already filters the bounces of the but
 ## 5. 5 V supply
 
 The main board feeds the Nano in this way, on VIN. **Try it before you order the main board:** Arduino recommends 6 to
-21 V on VIN, and here it gets about 4.7 V. Its converter needs 4.5 V, so it should work, but the margin is small.
+21 V on VIN, and here it gets about 4.5 V, measured at full volume with a supply of 5.12 V. Its converter, an MP2322, is
+[made for 3 to 22 V](https://www.monolithicpower.com/en/mp2322.html), so it should work: the real test is an hour without a
+restart. For D1, a 1N5819 instead of a 1N5817 goes in the same way and loses a little more voltage.
 
 With the supply and the USB cable unplugged:
 
@@ -63,8 +65,11 @@ With the supply and the USB cable unplugged:
 2. Find the +5 V wire of the supply with a multimeter.
 3. Check that the ring of D1 is at column 21, and the stripes (minus side) of C9 and C10 at columns 42 and 24. A capacitor can burst when it is
    the wrong way round.
-4. Plug in the supply, and measure between the + rail of board B and GND: at least 4.5 V, also with the radio at full volume.
-5. Let the radio play for an hour. In the log, `Reset Reason` must not show a brownout.
+4. Plug in the supply, and measure between the + rail of board B and GND, with the radio at full volume: about 4.5 V. If it
+   is much lower, try another supply or shorter wires. The screen may turn pale before the Nano has any trouble.
+5. Let the radio play for an hour at full volume, and follow the log over Wi-Fi. Every 10 seconds it has a `diag` line such as
+   `Up 3600 s (reset reason 1)`. The time after `Up` must never start again from 0. If it does and the reason is 9, the
+   voltage fell too low.
 
 Use the supply **or** the USB cable, never both.
 

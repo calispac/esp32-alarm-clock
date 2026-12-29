@@ -59,8 +59,10 @@ jobs:
       - name: Export the enclosure
         run: |
           rm 3d/*.3mf
-          EXPORT=1 "$RUNNER_TEMP/micromamba" run -r "$RUNNER_TEMP/mamba" -n freecad freecadcmd 3d/check.py
+          mkdir stl
+          EXPORT=1 STL=stl "$RUNNER_TEMP/micromamba" run -r "$RUNNER_TEMP/mamba" -n freecad freecadcmd 3d/check.py
           cp 3d/*.3mf dist/
+          zip -j dist/alarm-clock-stl.zip stl/*.stl
 
       - name: Pack the ESPHome files
         run: |

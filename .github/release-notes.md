@@ -3,9 +3,12 @@
 **Little tested: keep another alarm clock.** Read the [known issues](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/README.md#known-issues)
 before you order or print anything.
 
-- **Tried on a real Arduino Nano ESP32, powered by USB:** the radio, for about 13 minutes without a cut, and Music Assistant.
+- **Tried on a real Arduino Nano ESP32, powered by USB:** the radio, for about 13 minutes without a
+  cut, the titles of the stations, and Music Assistant, for 34 minutes with one short cut at the start.
 - **Experimental:** playing from Music Assistant (Sendspin). The sound may crackle, skip or stop.
-- **Never tried:** the 5 V supply, the two boards and the box. **Do not order the main board yet**, see step 2.
+- **Tested on a computer only:** the alarms.
+- **Only measured:** the 5 V supply, on a breadboard. It has not run for an hour yet.
+- **Never tried:** the two boards and the box. **Do not order the main board yet**, see step 2.
 
 This firmware runs only on the Arduino Nano ESP32. The releases up to v0.2.0-alpha.1 were for an ESP-WROOM-32 board: neither
 their firmware nor their main board fits the Nano.
@@ -23,8 +26,8 @@ the push buttons. If something does not fit, do not order the boards.
 
 ### 2. Order the boards
 
-**Wait before you order the main board, `pcb-esp-alarm-clock.zip`.** It feeds the Nano with about 4.7 V on VIN, where Arduino
-recommends at least 6 V, and nobody has tried it yet. You can
+**Wait before you order the main board, `pcb-esp-alarm-clock.zip`.** It feeds the Nano with about 4.5 V on VIN (measured on a
+breadboard at full volume), where Arduino recommends at least 6 V, and it has not run for an hour yet. You can
 [try it on a breadboard](https://github.com/calispac/esp32-alarm-clock/blob/@TAG@/docs/breadboard/README.md#5-5-v-supply) first.
 
 Each `pcb-*.zip` below is one board, and you need one of each. Send each zip file, without unpacking it, to a PCB
@@ -38,7 +41,12 @@ Look at the preview before you pay: it must show the outline of the board, its h
 
 ### 3. Print the box
 
-Open each `.3mf` file below in your slicer (PrusaSlicer, Bambu Studio, Cura...). PLA or PETG, 0.2 mm layers, 3 walls and
+The body and the back plate are made for the 5 V jack of the main board: print them once you have tried the 5 V supply.
+
+**With a print service**, unpack `alarm-clock-stl.zip` and send its 12 files, one of each: many services refuse 3MF files, or
+several parts in one file. The dimensions are in millimetres.
+
+**With your own printer**, open each `.3mf` file below in your slicer (PrusaSlicer, Bambu Studio, Cura...). PLA or PETG, 0.2 mm layers, 3 walls and
 15 % infill are a good start.
 
 | File | How to place it |
